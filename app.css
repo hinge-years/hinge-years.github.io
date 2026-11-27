@@ -1,0 +1,1392 @@
+@font-face {
+  font-family: "HY Didot Trial"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/hy-didot-trial-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bodoni Moda"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bodoni-moda-400-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bodoni Moda"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bodoni-moda-400-700-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "UnifrakturCook"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/UnifrakturCook/UnifrakturCook-Bold.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-400.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-400-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-400-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-400-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-500.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-500-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-500-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-500-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-600.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-600-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-600-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/spectral-600-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IM Fell English"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/IM_Fell_English/IMFellEnglish-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Bilbo"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bilbo-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bilbo"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bilbo-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Italianno"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/italianno-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Italianno"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/italianno-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Meddon"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/meddon-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Meddon"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/meddon-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Kristi"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/kristi-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Rouge Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Rouge_Script/RougeScript-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Pinyon Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/pinyon-script-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pinyon Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/pinyon-script-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-500.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-500-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-500-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-500-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-600.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-600-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-600-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cormorant-garamond-600-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Tangerine"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/tangerine-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Mrs Saint Delafield"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Mrs_Saint_Delafield/MrsSaintDelafield-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Alfa Slab One"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Alfa_Slab_One/AlfaSlabOne-Regular.ttf") format("truetype");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Alfa Slab One"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Alfa_Slab_One/AlfaSlabOne-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "La Belle Aurore"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/la-belle-aurore-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "La Belle Aurore"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/la-belle-aurore-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cedarville Cursive"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/cedarville-cursive-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Petit Formal Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Petit_Formal_Script/PetitFormalScript-Regular.ttf") format("truetype");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Petit Formal Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Petit_Formal_Script/PetitFormalScript-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Text"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/libre-caslon-text-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Caslon Text"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/libre-caslon-text-400-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Text"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/libre-caslon-text-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Caslon Text"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/libre-caslon-text-700-2.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-400-2.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-400-3.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-500-2.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Nastaliq Urdu"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-nastaliq-urdu-500-3.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-devanagari-500.woff2") format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-devanagari-500-2.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-devanagari-500-3.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Kalam"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/kalam-400.woff2") format("woff2");
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: "Kalam"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/kalam-400-2.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Kalam"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/kalam-400-3.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Mr De Haviland"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Mr_De_Haviland/MrDeHaviland-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600.woff2") format("woff2");
+  unicode-range: U+8b2d,U+8b30,U+8b37,U+8b3c,U+8b3e,U+8b41-8b46,U+8b48-8b49,U+8b4c-8b4f,U+8b51-8b54,U+8b56,U+8b59,U+8b5b,U+8b5e-8b5f,U+8b63,U+8b69,U+8b6b-8b6d,U+8b6f,U+8b71,U+8b74,U+8b76,U+8b78-8b79,U+8b7c-8b81,U+8b84-8b85,U+8b8a-8b8f,U+8b92-8b96,U+8b99-8b9a,U+8b9c-8ba0,U+8c38-8c3a,U+8c3d-8c3f,U+8c41,U+8c45,U+8c47-8c49,U+8c4b-8c4c,U+8c4e-8c51,U+8c53-8c55,U+8c57-8c59,U+8c5b,U+8c5d,U+8c62-8c64,U+8c66,U+8c68-8c69,U+8c6b-8c6d,U+8c73,U+8c75-8c76,U+8c78,U+8c7a-8c7c,U+8c7e,U+8c82,U+8c85-8c87,U+8c89-8c8b,U+8c8d-8c8e,U+8c90,U+8c92-8c94,U+8c98-8c99,U+8c9b-8c9c,U+8c9f,U+8ca4,U+8cad-8cae,U+8cb2-8cb3,U+8cb6,U+8cb9-8cba,U+8cbd,U+8cc1-8cc2,U+8cc4-8cc6,U+8cc8-8cc9,U+8ccb,U+8ccd-8ccf,U+8cd2,U+8cd5-8cd6,U+8cd9-8cda,U+8cdd,U+8ce1,U+8ce3-8ce4,U+8ce6,U+8ce8,U+8cec,U+8cef-8cf2,U+8cf4-8cf5,U+8cf7-8cf8,U+8cfa-8cfb,U+8cfd-8cff,U+8d01,U+8d03-8d04,U+8d07,U+8d09-8d0b,U+8d0d-8d10,U+8d12-8d14,U+8d16-8d17,U+8d1b-8d1d,U+8d65,U+8d67,U+8d69,U+8d6b-8d6e,U+8d71,U+8d73,U+8d76,U+8d7f,U+8d81-8d82,U+8d84,U+8d88,U+8d8d,U+8d90-8d91,U+8d95,U+8d99,U+8d9e-8da0,U+8da6,U+8da8,U+8dab-8dac,U+8daf,U+8db2,U+8db5,U+8db7,U+8db9-8dbc,U+8dbe;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-2.woff2") format("woff2");
+  unicode-range: U+a1-a4,U+a6-a7,U+aa,U+ac-ad,U+b5-b6,U+b8-ba,U+bc-c8,U+ca-cc,U+ce-d5,U+d9-db,U+dd-df,U+e6,U+ee,U+f0,U+f5,U+f7,U+f9,U+fb,U+fe-102,U+110-113,U+11a-11b,U+128-12b,U+143-144,U+147-148,U+14c,U+14e-14f,U+152-153,U+168-16d,U+192,U+1a0-1a1,U+1af,U+1cd-1dc,U+1f8-1f9,U+251,U+261,U+2bb,U+2c7,U+2c9,U+2ea-2eb,U+304,U+307,U+30c,U+1e3e-1e3f,U+1ea0-1ebe,U+1ec0-1ec6,U+1ec8-1ef9,U+2011-2012,U+2016,U+2018-201a,U+201e,U+2021,U+2030,U+2033,U+2035,U+2042,U+2047,U+2051,U+2074,U+20a9,U+20ab-20ac,U+20dd-20de,U+2100;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-3.woff2") format("woff2");
+  unicode-range: U+2467,U+4ece,U+4ed4,U+4f91,U+4fae,U+534d,U+53c9,U+54b3,U+586b,U+5944,U+5b78,U+5df7,U+5f77,U+6101,U+6167-6168,U+61a4,U+62d9,U+698a,U+699b,U+6a59,U+6cc4,U+6e07,U+7099,U+75d2,U+77ad,U+7953,U+7984,U+7a92,U+7baa,U+7dbb,U+817f,U+82ad,U+85e9,U+868a,U+8caa,U+8f44,U+9017,U+907c,U+908a,U+92f3,U+936e,U+9435,U+978d,U+9838,U+9a28,U+9b41,U+9ba8,U+9c57,U+9eb9;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-4.woff2") format("woff2");
+  unicode-range: U+2003,U+2312,U+266c,U+4f86,U+51ea,U+5243,U+5256,U+541f,U+5841,U+59dc,U+5df3,U+601c,U+60e7,U+632b,U+638c,U+64ad,U+6881,U+697c,U+69cd,U+6c50,U+6d2a,U+6fc1,U+7027,U+7058,U+70f9,U+714e,U+7345,U+751a,U+760d,U+764c,U+77db,U+7d79,U+7e8f,U+80ce,U+814e,U+81fc,U+8247,U+8278,U+85a9,U+8a03,U+90ed,U+9784,U+9801,U+984e,U+99b3,U+9bc9,U+9bdb,U+9be8,U+9e78,U+ff6b;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-5.woff2") format("woff2");
+  unicode-range: U+2500,U+3008-3009,U+4ead,U+4f0f,U+4fca,U+53eb,U+543e,U+57a2,U+5cf0,U+5e8f,U+5fe0,U+61b2,U+62d8,U+6442,U+64b2,U+6589,U+659c,U+67f1,U+68c4,U+6cb8,U+6d12,U+6de1,U+6fe1,U+70c8,U+723d,U+73e0,U+7656,U+773a,U+7948,U+7b87,U+7c92,U+7d3a,U+7e1b,U+7e4a,U+819a,U+8358,U+83c5,U+84bc,U+864e,U+8912,U+8c9e,U+8d05,U+92fc,U+9396,U+98fd,U+99d2,U+ff64,U+ff7a,U+ff83;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-6.woff2") format("woff2");
+  unicode-range: U+3014-3015,U+4e3c,U+5036,U+5075,U+533f,U+53e9,U+5531,U+5642,U+5984,U+59e6,U+5a01,U+5b6b,U+5c0b,U+5f25,U+6069,U+60a0,U+614e,U+62b5,U+62d2-62d3,U+6597,U+660c,U+674f,U+67cf,U+6841,U+6905,U+6cf3,U+6d32,U+6d69,U+6f64,U+716e,U+7761,U+7b52,U+7be0,U+7dbf,U+7de9,U+7f36,U+81d3,U+8302,U+8389,U+846c,U+84ee,U+8a69,U+9038,U+9d8f,U+ff47,U+ff4b,U+ff76,U+ff9b;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-7.woff2") format("woff2");
+  unicode-range: U+25bd,U+4e59,U+4ec1,U+4ff3,U+515a,U+518a,U+525b,U+5375,U+552f,U+57a3,U+5b9c,U+5c3d,U+5e3d,U+5e7b,U+5f0a,U+6094,U+6458,U+654f,U+67f3,U+6b8a,U+6bd2,U+6c37,U+6ce1,U+6e56,U+6e7f,U+6ed1,U+6ede,U+6f0f,U+70ad,U+7267,U+7363,U+786c,U+7a42,U+7db2,U+7f85,U+8178,U+829d,U+8896,U+8c5a,U+8cb0,U+8ce2,U+8ed2,U+9047,U+9177,U+970a,U+9ea6,U+ff1b,U+ff31,U+ff39,U+ff80;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-8.woff2") format("woff2");
+  unicode-range: U+2193,U+25b2,U+4e4b,U+516d,U+51c4,U+529f,U+52c9,U+5360,U+5442,U+5857,U+5915,U+59eb,U+5a9b,U+5c3b,U+6012,U+61b6,U+62b1,U+6311,U+6577,U+65e2,U+65ec,U+6613,U+6790,U+6cb9,U+7372,U+76ae,U+7d5e,U+7fcc,U+88ab,U+88d5,U+8caf,U+8ddd,U+8ecd,U+8f38,U+8f9e,U+8feb,U+9063,U+90f5,U+93e1,U+968a,U+968f,U+98fe,U+9ec4,U+ff1d,U+ff27,U+ff2a,U+ff36,U+ff3b,U+ff3d,U+ffe5;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-9.woff2") format("woff2");
+  unicode-range: U+25bc,U+3012,U+4ef2,U+4f0a,U+516b,U+5373,U+539a,U+53b3,U+559c,U+56f0,U+5727,U+5742,U+5965,U+59ff,U+5bc6,U+5dfb,U+5e45,U+5ead,U+5fb3,U+6211,U+6253,U+639b,U+63a8,U+6545,U+6575,U+6628,U+672d,U+68a8,U+6bdb,U+6d25,U+707d,U+767e,U+7834,U+7b46,U+7bc9,U+8074,U+82e6,U+8349,U+8a2a,U+8d70,U+8da3,U+8fce,U+91cc,U+967d,U+97ff,U+9996,U+ff1c,U+ff2f,U+ff32,U+ff34;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-10.woff2") format("woff2");
+  unicode-range: U+3d,U+5e,U+25cf,U+4e0e,U+4e5d,U+4e73,U+4e94,U+4f3c,U+5009,U+5145,U+51ac,U+5238,U+524a,U+53f3,U+547c,U+5802,U+5922,U+5a66,U+5c0e,U+5de6,U+5fd8,U+5feb,U+6797,U+685c,U+6b7b,U+6c5f-6c60,U+6cc9,U+6ce2,U+6d17,U+6e21,U+7167,U+7642,U+76db,U+8001,U+821e,U+8857,U+89d2,U+8b1b,U+8b70,U+8cb4,U+8cde,U+8f03,U+8f2a,U+968e,U+9b54,U+9e7f,U+9ebb,U+ff05,U+ff33;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-11.woff2") format("woff2");
+  unicode-range: U+500d,U+5074,U+50cd,U+5175,U+52e2,U+5352,U+5354,U+53f2,U+5409,U+56fa,U+5a18,U+5b88,U+5bdd,U+5ca9,U+5f92,U+5fa9,U+60a9,U+623f,U+6483,U+653f,U+666f,U+66ae,U+66f2,U+6a21,U+6b66,U+6bcd,U+6d5c,U+796d,U+7a4d,U+7aef,U+7b56,U+7b97,U+7c4d,U+7e04,U+7fa9,U+8377,U+83dc,U+83ef,U+8535,U+8863,U+88cf,U+88dc,U+8907,U+8acb,U+90ce,U+91dd,U+ff0b,U+ff0d,U+ff19,U+ff65;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-12.woff2") format("woff2");
+  unicode-range: U+25,U+25a0,U+4e26,U+4f4e,U+5341,U+56f2,U+5bbf,U+5c45,U+5c55,U+5c5e,U+5dee,U+5e9c,U+5f7c,U+6255,U+627f,U+62bc,U+65cf,U+661f,U+666e,U+66dc,U+67fb,U+6975,U+6a4b,U+6b32,U+6df1,U+6e29,U+6fc0,U+738b,U+7686,U+7a76,U+7a81,U+7c73,U+7d75,U+7dd2,U+82e5,U+82f1,U+85ac,U+888b,U+899a,U+8a31,U+8a8c,U+8ab0,U+8b58,U+904a,U+9060,U+9280,U+95b2,U+984d,U+9ce5,U+ff18;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-13.woff2") format("woff2");
+  unicode-range: U+23,U+3c,U+2192,U+4e45,U+4efb,U+4f50,U+4f8b,U+4fc2,U+5024,U+5150,U+5272,U+5370,U+53bb,U+542b,U+56db,U+56e3,U+57ce,U+5bc4,U+5bcc,U+5f71,U+60aa,U+6238,U+6280,U+629c,U+6539,U+66ff,U+670d,U+677e-677f,U+6839,U+69cb,U+6b4c,U+6bb5,U+6e96,U+6f14,U+72ec,U+7389,U+7814,U+79cb,U+79d1,U+79fb,U+7a0e,U+7d0d,U+85e4,U+8d64,U+9632,U+96e2,U+9805,U+99ac,U+ff1e;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-14.woff2") format("woff2");
+  unicode-range: U+2b,U+d7,U+300e-300f,U+4e07,U+4e8c,U+512a,U+5149,U+518d,U+5236,U+52b9,U+52d9,U+5468,U+578b,U+57fa,U+5b8c,U+5ba2,U+5c02,U+5de5,U+5f37,U+5f62,U+623b,U+63d0,U+652f,U+672a,U+6848,U+6d41,U+7136,U+7537,U+754c,U+76f4,U+79c1,U+7ba1,U+7d44,U+7d4c,U+7dcf,U+7dda,U+7de8,U+82b1,U+897f,U+8ca9,U+8cfc,U+904e,U+9664,U+982d,U+9858,U+98a8,U+9a13,U+ff13,U+ff5c;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-15.woff2") format("woff2");
+  unicode-range: U+4e16,U+4e3b,U+4ea4,U+4ee4,U+4f4d,U+4f4f,U+4f55,U+4f9b,U+5317,U+5358,U+53c2,U+53e4,U+548c,U+571f,U+59cb,U+5cf6,U+5e38,U+63a2,U+63b2,U+6559,U+662d,U+679c,U+6c7a,U+72b6,U+7523,U+767d,U+770c,U+7a2e,U+7a3f,U+7a7a,U+7b2c,U+7b49,U+7d20,U+7d42,U+8003,U+8272,U+8a08,U+8aac,U+8cb7,U+8eab,U+8ee2,U+9054-9055,U+90fd,U+914d,U+91cd,U+969b,U+97f3,U+984c,U+ff06;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-16.woff2") format("woff2");
+  unicode-range: U+26,U+5f,U+2026,U+203b,U+4e09,U+4eac,U+4ed5,U+4fa1,U+5143,U+5199,U+5207,U+539f,U+53e3,U+53f7,U+5411,U+5473,U+5546,U+55b6,U+5929,U+597d,U+5bb9,U+5c11,U+5c4b,U+5ddd,U+5f97,U+5fc5,U+6295,U+6301,U+6307,U+671b,U+76f8,U+78ba,U+795e,U+7d30,U+7d39,U+7d9a,U+89e3,U+8a00,U+8a73,U+8a8d,U+8a9e,U+8aad,U+8abf,U+8cea,U+8eca,U+8ffd,U+904b,U+9650,U+ff11-ff12;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-17.woff2") format("woff2");
+  unicode-range: U+a9,U+3010-3011,U+30e2,U+4e0b,U+4eca,U+4ed6,U+4ed8,U+4f53,U+4f5c,U+4f7f,U+53d6,U+540d,U+54c1,U+5730,U+5916,U+5b50,U+5c0f,U+5f8c,U+624b,U+6570,U+6587,U+6599,U+691c,U+696d,U+6cd5,U+7269,U+7279,U+7406,U+767a-767b,U+77e5,U+7d04,U+7d22,U+8005,U+80fd,U+81ea,U+8868,U+8981,U+89a7,U+901a,U+9023,U+90e8,U+91d1,U+9332,U+958b,U+96c6,U+9ad8,U+ff1a,U+ff1f;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-18.woff2") format("woff2");
+  unicode-range: U+4e,U+a0,U+3000,U+300c-300d,U+4e00,U+4e0a,U+4e2d,U+4e8b,U+4eba,U+4f1a,U+5165,U+5168,U+5185,U+51fa,U+5206,U+5229,U+524d,U+52d5,U+5408,U+554f,U+5831,U+5834,U+5927,U+5b9a,U+5e74,U+5f0f,U+60c5,U+65b0,U+65b9,U+6642,U+6700,U+672c,U+682a,U+6b63,U+6c17,U+7121,U+751f,U+7528,U+753b,U+76ee,U+793e,U+884c,U+898b,U+8a18,U+9593,U+95a2,U+ff01,U+ff08-ff09;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-19.woff2") format("woff2");
+  unicode-range: U+21-22,U+27-2a,U+2c-3b,U+3f,U+41-4d,U+4f-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+b7,U+bb,U+c9,U+cd,U+d6,U+d8,U+dc,U+e0-e5,U+e7-ed,U+ef,U+f1-f4,U+f6,U+f8,U+fa,U+fc-fd,U+103,U+14d,U+1b0,U+300-301,U+1ebf,U+1ec7,U+2013-2014,U+201c-201d,U+2039-203a,U+203c,U+2048-2049,U+2113,U+2122,U+65e5,U+6708,U+70b9;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-20.woff2") format("woff2");
+  unicode-range: U+20,U+2027,U+3001-3002,U+3041-307f,U+3081-308f,U+3091-3093,U+3099-309a,U+309d-309e,U+30a1-30e1,U+30e3-30ed,U+30ef-30f0,U+30f2-30f4,U+30fb-30fe,U+ff0c,U+ff0e;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-600-21.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800.woff2") format("woff2");
+  unicode-range: U+8b2d,U+8b30,U+8b37,U+8b3c,U+8b3e,U+8b41-8b46,U+8b48-8b49,U+8b4c-8b4f,U+8b51-8b54,U+8b56,U+8b59,U+8b5b,U+8b5e-8b5f,U+8b63,U+8b69,U+8b6b-8b6d,U+8b6f,U+8b71,U+8b74,U+8b76,U+8b78-8b79,U+8b7c-8b81,U+8b84-8b85,U+8b8a-8b8f,U+8b92-8b96,U+8b99-8b9a,U+8b9c-8ba0,U+8c38-8c3a,U+8c3d-8c3f,U+8c41,U+8c45,U+8c47-8c49,U+8c4b-8c4c,U+8c4e-8c51,U+8c53-8c55,U+8c57-8c59,U+8c5b,U+8c5d,U+8c62-8c64,U+8c66,U+8c68-8c69,U+8c6b-8c6d,U+8c73,U+8c75-8c76,U+8c78,U+8c7a-8c7c,U+8c7e,U+8c82,U+8c85-8c87,U+8c89-8c8b,U+8c8d-8c8e,U+8c90,U+8c92-8c94,U+8c98-8c99,U+8c9b-8c9c,U+8c9f,U+8ca4,U+8cad-8cae,U+8cb2-8cb3,U+8cb6,U+8cb9-8cba,U+8cbd,U+8cc1-8cc2,U+8cc4-8cc6,U+8cc8-8cc9,U+8ccb,U+8ccd-8ccf,U+8cd2,U+8cd5-8cd6,U+8cd9-8cda,U+8cdd,U+8ce1,U+8ce3-8ce4,U+8ce6,U+8ce8,U+8cec,U+8cef-8cf2,U+8cf4-8cf5,U+8cf7-8cf8,U+8cfa-8cfb,U+8cfd-8cff,U+8d01,U+8d03-8d04,U+8d07,U+8d09-8d0b,U+8d0d-8d10,U+8d12-8d14,U+8d16-8d17,U+8d1b-8d1d,U+8d65,U+8d67,U+8d69,U+8d6b-8d6e,U+8d71,U+8d73,U+8d76,U+8d7f,U+8d81-8d82,U+8d84,U+8d88,U+8d8d,U+8d90-8d91,U+8d95,U+8d99,U+8d9e-8da0,U+8da6,U+8da8,U+8dab-8dac,U+8daf,U+8db2,U+8db5,U+8db7,U+8db9-8dbc,U+8dbe;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-2.woff2") format("woff2");
+  unicode-range: U+a1-a4,U+a6-a7,U+aa,U+ac-ad,U+b5-b6,U+b8-ba,U+bc-c8,U+ca-cc,U+ce-d5,U+d9-db,U+dd-df,U+e6,U+ee,U+f0,U+f5,U+f7,U+f9,U+fb,U+fe-102,U+110-113,U+11a-11b,U+128-12b,U+143-144,U+147-148,U+14c,U+14e-14f,U+152-153,U+168-16d,U+192,U+1a0-1a1,U+1af,U+1cd-1dc,U+1f8-1f9,U+251,U+261,U+2bb,U+2c7,U+2c9,U+2ea-2eb,U+304,U+307,U+30c,U+1e3e-1e3f,U+1ea0-1ebe,U+1ec0-1ec6,U+1ec8-1ef9,U+2011-2012,U+2016,U+2018-201a,U+201e,U+2021,U+2030,U+2033,U+2035,U+2042,U+2047,U+2051,U+2074,U+20a9,U+20ab-20ac,U+20dd-20de,U+2100;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-3.woff2") format("woff2");
+  unicode-range: U+2467,U+4ece,U+4ed4,U+4f91,U+4fae,U+534d,U+53c9,U+54b3,U+586b,U+5944,U+5b78,U+5df7,U+5f77,U+6101,U+6167-6168,U+61a4,U+62d9,U+698a,U+699b,U+6a59,U+6cc4,U+6e07,U+7099,U+75d2,U+77ad,U+7953,U+7984,U+7a92,U+7baa,U+7dbb,U+817f,U+82ad,U+85e9,U+868a,U+8caa,U+8f44,U+9017,U+907c,U+908a,U+92f3,U+936e,U+9435,U+978d,U+9838,U+9a28,U+9b41,U+9ba8,U+9c57,U+9eb9;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-4.woff2") format("woff2");
+  unicode-range: U+2003,U+2312,U+266c,U+4f86,U+51ea,U+5243,U+5256,U+541f,U+5841,U+59dc,U+5df3,U+601c,U+60e7,U+632b,U+638c,U+64ad,U+6881,U+697c,U+69cd,U+6c50,U+6d2a,U+6fc1,U+7027,U+7058,U+70f9,U+714e,U+7345,U+751a,U+760d,U+764c,U+77db,U+7d79,U+7e8f,U+80ce,U+814e,U+81fc,U+8247,U+8278,U+85a9,U+8a03,U+90ed,U+9784,U+9801,U+984e,U+99b3,U+9bc9,U+9bdb,U+9be8,U+9e78,U+ff6b;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-5.woff2") format("woff2");
+  unicode-range: U+2500,U+3008-3009,U+4ead,U+4f0f,U+4fca,U+53eb,U+543e,U+57a2,U+5cf0,U+5e8f,U+5fe0,U+61b2,U+62d8,U+6442,U+64b2,U+6589,U+659c,U+67f1,U+68c4,U+6cb8,U+6d12,U+6de1,U+6fe1,U+70c8,U+723d,U+73e0,U+7656,U+773a,U+7948,U+7b87,U+7c92,U+7d3a,U+7e1b,U+7e4a,U+819a,U+8358,U+83c5,U+84bc,U+864e,U+8912,U+8c9e,U+8d05,U+92fc,U+9396,U+98fd,U+99d2,U+ff64,U+ff7a,U+ff83;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-6.woff2") format("woff2");
+  unicode-range: U+3014-3015,U+4e3c,U+5036,U+5075,U+533f,U+53e9,U+5531,U+5642,U+5984,U+59e6,U+5a01,U+5b6b,U+5c0b,U+5f25,U+6069,U+60a0,U+614e,U+62b5,U+62d2-62d3,U+6597,U+660c,U+674f,U+67cf,U+6841,U+6905,U+6cf3,U+6d32,U+6d69,U+6f64,U+716e,U+7761,U+7b52,U+7be0,U+7dbf,U+7de9,U+7f36,U+81d3,U+8302,U+8389,U+846c,U+84ee,U+8a69,U+9038,U+9d8f,U+ff47,U+ff4b,U+ff76,U+ff9b;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-7.woff2") format("woff2");
+  unicode-range: U+25bd,U+4e59,U+4ec1,U+4ff3,U+515a,U+518a,U+525b,U+5375,U+552f,U+57a3,U+5b9c,U+5c3d,U+5e3d,U+5e7b,U+5f0a,U+6094,U+6458,U+654f,U+67f3,U+6b8a,U+6bd2,U+6c37,U+6ce1,U+6e56,U+6e7f,U+6ed1,U+6ede,U+6f0f,U+70ad,U+7267,U+7363,U+786c,U+7a42,U+7db2,U+7f85,U+8178,U+829d,U+8896,U+8c5a,U+8cb0,U+8ce2,U+8ed2,U+9047,U+9177,U+970a,U+9ea6,U+ff1b,U+ff31,U+ff39,U+ff80;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-8.woff2") format("woff2");
+  unicode-range: U+2193,U+25b2,U+4e4b,U+516d,U+51c4,U+529f,U+52c9,U+5360,U+5442,U+5857,U+5915,U+59eb,U+5a9b,U+5c3b,U+6012,U+61b6,U+62b1,U+6311,U+6577,U+65e2,U+65ec,U+6613,U+6790,U+6cb9,U+7372,U+76ae,U+7d5e,U+7fcc,U+88ab,U+88d5,U+8caf,U+8ddd,U+8ecd,U+8f38,U+8f9e,U+8feb,U+9063,U+90f5,U+93e1,U+968a,U+968f,U+98fe,U+9ec4,U+ff1d,U+ff27,U+ff2a,U+ff36,U+ff3b,U+ff3d,U+ffe5;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-9.woff2") format("woff2");
+  unicode-range: U+25bc,U+3012,U+4ef2,U+4f0a,U+516b,U+5373,U+539a,U+53b3,U+559c,U+56f0,U+5727,U+5742,U+5965,U+59ff,U+5bc6,U+5dfb,U+5e45,U+5ead,U+5fb3,U+6211,U+6253,U+639b,U+63a8,U+6545,U+6575,U+6628,U+672d,U+68a8,U+6bdb,U+6d25,U+707d,U+767e,U+7834,U+7b46,U+7bc9,U+8074,U+82e6,U+8349,U+8a2a,U+8d70,U+8da3,U+8fce,U+91cc,U+967d,U+97ff,U+9996,U+ff1c,U+ff2f,U+ff32,U+ff34;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-10.woff2") format("woff2");
+  unicode-range: U+3d,U+5e,U+25cf,U+4e0e,U+4e5d,U+4e73,U+4e94,U+4f3c,U+5009,U+5145,U+51ac,U+5238,U+524a,U+53f3,U+547c,U+5802,U+5922,U+5a66,U+5c0e,U+5de6,U+5fd8,U+5feb,U+6797,U+685c,U+6b7b,U+6c5f-6c60,U+6cc9,U+6ce2,U+6d17,U+6e21,U+7167,U+7642,U+76db,U+8001,U+821e,U+8857,U+89d2,U+8b1b,U+8b70,U+8cb4,U+8cde,U+8f03,U+8f2a,U+968e,U+9b54,U+9e7f,U+9ebb,U+ff05,U+ff33;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-11.woff2") format("woff2");
+  unicode-range: U+500d,U+5074,U+50cd,U+5175,U+52e2,U+5352,U+5354,U+53f2,U+5409,U+56fa,U+5a18,U+5b88,U+5bdd,U+5ca9,U+5f92,U+5fa9,U+60a9,U+623f,U+6483,U+653f,U+666f,U+66ae,U+66f2,U+6a21,U+6b66,U+6bcd,U+6d5c,U+796d,U+7a4d,U+7aef,U+7b56,U+7b97,U+7c4d,U+7e04,U+7fa9,U+8377,U+83dc,U+83ef,U+8535,U+8863,U+88cf,U+88dc,U+8907,U+8acb,U+90ce,U+91dd,U+ff0b,U+ff0d,U+ff19,U+ff65;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-12.woff2") format("woff2");
+  unicode-range: U+25,U+25a0,U+4e26,U+4f4e,U+5341,U+56f2,U+5bbf,U+5c45,U+5c55,U+5c5e,U+5dee,U+5e9c,U+5f7c,U+6255,U+627f,U+62bc,U+65cf,U+661f,U+666e,U+66dc,U+67fb,U+6975,U+6a4b,U+6b32,U+6df1,U+6e29,U+6fc0,U+738b,U+7686,U+7a76,U+7a81,U+7c73,U+7d75,U+7dd2,U+82e5,U+82f1,U+85ac,U+888b,U+899a,U+8a31,U+8a8c,U+8ab0,U+8b58,U+904a,U+9060,U+9280,U+95b2,U+984d,U+9ce5,U+ff18;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-13.woff2") format("woff2");
+  unicode-range: U+23,U+3c,U+2192,U+4e45,U+4efb,U+4f50,U+4f8b,U+4fc2,U+5024,U+5150,U+5272,U+5370,U+53bb,U+542b,U+56db,U+56e3,U+57ce,U+5bc4,U+5bcc,U+5f71,U+60aa,U+6238,U+6280,U+629c,U+6539,U+66ff,U+670d,U+677e-677f,U+6839,U+69cb,U+6b4c,U+6bb5,U+6e96,U+6f14,U+72ec,U+7389,U+7814,U+79cb,U+79d1,U+79fb,U+7a0e,U+7d0d,U+85e4,U+8d64,U+9632,U+96e2,U+9805,U+99ac,U+ff1e;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-14.woff2") format("woff2");
+  unicode-range: U+2b,U+d7,U+300e-300f,U+4e07,U+4e8c,U+512a,U+5149,U+518d,U+5236,U+52b9,U+52d9,U+5468,U+578b,U+57fa,U+5b8c,U+5ba2,U+5c02,U+5de5,U+5f37,U+5f62,U+623b,U+63d0,U+652f,U+672a,U+6848,U+6d41,U+7136,U+7537,U+754c,U+76f4,U+79c1,U+7ba1,U+7d44,U+7d4c,U+7dcf,U+7dda,U+7de8,U+82b1,U+897f,U+8ca9,U+8cfc,U+904e,U+9664,U+982d,U+9858,U+98a8,U+9a13,U+ff13,U+ff5c;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-15.woff2") format("woff2");
+  unicode-range: U+4e16,U+4e3b,U+4ea4,U+4ee4,U+4f4d,U+4f4f,U+4f55,U+4f9b,U+5317,U+5358,U+53c2,U+53e4,U+548c,U+571f,U+59cb,U+5cf6,U+5e38,U+63a2,U+63b2,U+6559,U+662d,U+679c,U+6c7a,U+72b6,U+7523,U+767d,U+770c,U+7a2e,U+7a3f,U+7a7a,U+7b2c,U+7b49,U+7d20,U+7d42,U+8003,U+8272,U+8a08,U+8aac,U+8cb7,U+8eab,U+8ee2,U+9054-9055,U+90fd,U+914d,U+91cd,U+969b,U+97f3,U+984c,U+ff06;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-16.woff2") format("woff2");
+  unicode-range: U+26,U+5f,U+2026,U+203b,U+4e09,U+4eac,U+4ed5,U+4fa1,U+5143,U+5199,U+5207,U+539f,U+53e3,U+53f7,U+5411,U+5473,U+5546,U+55b6,U+5929,U+597d,U+5bb9,U+5c11,U+5c4b,U+5ddd,U+5f97,U+5fc5,U+6295,U+6301,U+6307,U+671b,U+76f8,U+78ba,U+795e,U+7d30,U+7d39,U+7d9a,U+89e3,U+8a00,U+8a73,U+8a8d,U+8a9e,U+8aad,U+8abf,U+8cea,U+8eca,U+8ffd,U+904b,U+9650,U+ff11-ff12;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-17.woff2") format("woff2");
+  unicode-range: U+a9,U+3010-3011,U+30e2,U+4e0b,U+4eca,U+4ed6,U+4ed8,U+4f53,U+4f5c,U+4f7f,U+53d6,U+540d,U+54c1,U+5730,U+5916,U+5b50,U+5c0f,U+5f8c,U+624b,U+6570,U+6587,U+6599,U+691c,U+696d,U+6cd5,U+7269,U+7279,U+7406,U+767a-767b,U+77e5,U+7d04,U+7d22,U+8005,U+80fd,U+81ea,U+8868,U+8981,U+89a7,U+901a,U+9023,U+90e8,U+91d1,U+9332,U+958b,U+96c6,U+9ad8,U+ff1a,U+ff1f;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-18.woff2") format("woff2");
+  unicode-range: U+4e,U+a0,U+3000,U+300c-300d,U+4e00,U+4e0a,U+4e2d,U+4e8b,U+4eba,U+4f1a,U+5165,U+5168,U+5185,U+51fa,U+5206,U+5229,U+524d,U+52d5,U+5408,U+554f,U+5831,U+5834,U+5927,U+5b9a,U+5e74,U+5f0f,U+60c5,U+65b0,U+65b9,U+6642,U+6700,U+672c,U+682a,U+6b63,U+6c17,U+7121,U+751f,U+7528,U+753b,U+76ee,U+793e,U+884c,U+898b,U+8a18,U+9593,U+95a2,U+ff01,U+ff08-ff09;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-19.woff2") format("woff2");
+  unicode-range: U+21-22,U+27-2a,U+2c-3b,U+3f,U+41-4d,U+4f-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+b7,U+bb,U+c9,U+cd,U+d6,U+d8,U+dc,U+e0-e5,U+e7-ed,U+ef,U+f1-f4,U+f6,U+f8,U+fa,U+fc-fd,U+103,U+14d,U+1b0,U+300-301,U+1ebf,U+1ec7,U+2013-2014,U+201c-201d,U+2039-203a,U+203c,U+2048-2049,U+2113,U+2122,U+65e5,U+6708,U+70b9;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-20.woff2") format("woff2");
+  unicode-range: U+20,U+2027,U+3001-3002,U+3041-307f,U+3081-308f,U+3091-3093,U+3099-309a,U+309d-309e,U+30a1-30e1,U+30e3-30ed,U+30ef-30f0,U+30f2-30f4,U+30fb-30fe,U+ff0c,U+ff0e;
+}
+@font-face {
+  font-family: "Shippori Mincho"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("assets/fonts/shippori-mincho-800-21.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-400.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-400-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-400-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-400-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-700.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-700-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-700-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Old Standard TT"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/old-standard-tt-700-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500.woff2") format("woff2");
+  unicode-range: U+a1-a2,U+a4,U+a6-a8,U+aa,U+ac,U+af,U+b1,U+b5-b6,U+b8-ba,U+bc-be,U+c3-c7,U+cb,U+cf-d1,U+d5,U+d8,U+dc-df,U+f0,U+f5,U+f8,U+fe-ff,U+105,U+107,U+109-10b,U+10f,U+117,U+119,U+11f,U+121,U+123-124,U+127,U+129,U+130,U+132-13f,U+141-142,U+14b,U+152-153,U+159-15b,U+15e-160,U+163-166,U+169,U+16e-16f,U+173-17e,U+192,U+1a0,U+1a4,U+1aa,U+1ac-1ad;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-2.woff2") format("woff2");
+  unicode-range: U+b0,U+926,U+928,U+939,U+93f-940,U+94d,U+200b,U+22ef,U+25ba,U+25c6,U+2665,U+4e4f,U+4e59,U+4f0d,U+4f0f,U+4f19,U+4f59,U+4fae,U+5075,U+50b2,U+50b5,U+511f,U+5141,U+5146,U+514c,U+5185,U+51dd,U+51fd,U+522e,U+5319,U+533a,U+5378,U+53ad,U+53c9,U+53d1,U+53d4,U+543b,U+5442,U+5446,U+5481,U+54e9,U+5507,U+5565,U+559a,U+55aa,U+5606,U+56ca,U+56fe,U+582a,U+58fa,U+5915,U+5949,U+5962,U+5996,U+59fb,U+5a77,U+5b0c,U+5b5f,U+5bd3,U+5be2,U+5bfa,U+5c41,U+5ca9,U+5d07,U+5ec8,U+5eca,U+5f18,U+5f4e,U+5f59,U+5f6d,U+5f79,U+5fb9,U+6028,U+6062,U+6068,U+606d,U+6094,U+60f1,U+6108-6109,U+614e,U+6170,U+617e,U+61b2,U+61f8,U+6247,U+626d,U+6276,U+62ab,U+62cb,U+62f3,U+6368,U+6380,U+6492,U+64b0,U+64e0,U+6570,U+660f,U+6649,U+6691,U+66a8,U+6749,U+67f1,U+67f3-67f4,U+6842,U+6851,U+687f,U+68df,U+69fd,U+6a58,U+6c27,U+6c88,U+6cca,U+6cdb,U+6d29,U+6d66,U+6daf,U+6f01,U+6f06,U+6f58,U+6f62,U+6f6d,U+6fa1,U+6ff1,U+6ffe,U+7058,U+70ae,U+7235,U+7267,U+73ca,U+742a,U+758f,U+75bc,U+76c6,U+7740,U+7955,U+7a00,U+7a3b,U+7b4b,U+7bad,U+7be9,U+7c4c,U+7cfe,U+7dbf,U+7e2b,U+7e31,U+7f9e,U+7fc1,U+7ffc,U+8096,U+809d,U+80de,U+8108,U+8155,U+816b,U+81df,U+8277,U+82bd,U+8352,U+8393,U+8404,U+8525,U+856d,U+8587,U+8606,U+868a,U+8776,U+87ba,U+87f9,U+886b,U+8870,U+88d5,U+896a,U+896f,U+8a23,U+8a87,U+8ad2,U+8b00,U+8b20,U+8cb8,U+8cca,U+8ce0,U+8d39,U+8d6b,U+8d81,U+8db4,U+8e29,U+8ef8,U+8f1b,U+8f5f,U+8fa8,U+906e,U+9077,U+90aa,U+90b1,U+90c1,U+9165,U+919c,U+92c1,U+95d6,U+95e8,U+975a,U+98c6,U+9ecf,U+9f0e,U+9f52,U+feff,U+ff06,U+ff0a,U+ff12-ff13;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-3.woff2") format("woff2");
+  unicode-range: U+627-629,U+631,U+639,U+644,U+64a,U+25cf,U+2606,U+2764,U+3008-3009,U+4e1f,U+4e38,U+4e43,U+4ed5,U+4ef0,U+4eff,U+4fb6,U+4fe0,U+5085,U+50a2,U+50be,U+5118,U+5211-5212,U+5272,U+52fe,U+5366,U+53b2,U+53ec,U+54ac,U+5587,U+55b5,U+561b,U+5751,U+576a,U+57cb,U+58ef,U+592f,U+594f,U+5951,U+5954,U+596e,U+59d1,U+5ac1,U+5acc,U+5b8b,U+5c4d,U+5c6f,U+5ca1,U+5d29,U+5de1,U+5dfe,U+5e7d,U+5edf,U+5ef7,U+5f7c,U+5f81,U+5fa1,U+5faa,U+5fcc,U+5ffd,U+6021,U+6046,U+6155,U+6212,U+62b9,U+6316,U+6350,U+6478,U+647a,U+6490,U+64e6,U+6524,U+6591,U+659c,U+65a4,U+65e6,U+65f6,U+6607,U+6674,U+6765,U+679d,U+68a8,U+6b3a,U+6c57,U+6c61,U+6c90,U+6cbf,U+6d69,U+6db5,U+6dcb,U+6dd1,U+6e21,U+70d8,U+71c3,U+71d5,U+722c,U+727d,U+72ac,U+72fc,U+731c,U+7336,U+7344,U+7384,U+73ab,U+7433-7434,U+745c,U+7470,U+758a,U+75d5,U+7652,U+76c8,U+76e7,U+7709,U+7720,U+7747,U+7763,U+77ac-77ad,U+7802,U+78a7,U+78a9,U+78b3,U+78c1,U+78da,U+7926,U+796d,U+798d,U+7aae,U+7b52,U+7c92,U+7d68,U+7d81,U+7e5e,U+7e69,U+7e73,U+7f50,U+7f70,U+7f75,U+8058,U+8070,U+80c3,U+8105-8106,U+8179,U+818f,U+81a9,U+81ed,U+820c-820d,U+82d1,U+838e,U+83cc,U+8461,U+84b8,U+852c,U+857e,U+85e4,U+863f,U+8679,U+86c7,U+8702,U+8896,U+88c2,U+88f8,U+8af8,U+8b7d,U+8ca2,U+8cc0,U+8d64,U+8d74,U+8d99,U+8e5f,U+8e8d,U+8ecc,U+8ed2,U+8fb1,U+8fc5,U+9022,U+9038,U+903e,U+905c,U+9072,U+9081,U+9189,U+9234,U+92d2,U+934a,U+95a3,U+962a,U+9646,U+9676,U+96d5,U+971c,U+9838,U+9875,U+98c4,U+99db,U+9a45,U+9a5f,U+9a6c,U+9ad2,U+9cf4,U+9d28,U+9daf,U+9df9,U+9e7d,U+9f9c,U+ff11,U+ff1e;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-4.woff2") format("woff2");
+  unicode-range: U+2500,U+25bc,U+4e95,U+4f50,U+4f54,U+4f69,U+4fc4,U+4fca,U+5009,U+50bb,U+5154,U+51cc,U+528d,U+5291,U+52d2,U+52e4,U+5353,U+5360,U+540a-540b,U+5410,U+54f2,U+5510,U+5514,U+5537,U+558a,U+55ac,U+5617,U+56fd,U+573e,U+5766,U+5783,U+57d4,U+5806,U+5821,U+5857,U+5875,U+58f9,U+596a,U+59ae,U+59c6,U+59ca,U+59ff,U+5a03,U+5ae9,U+5b64,U+5bb4,U+5c3f,U+5e16,U+5e45,U+5e72,U+5ec9,U+5f90-5f92,U+6012,U+6016,U+6084-6085,U+6089,U+60a0,U+60a3,U+60b2,U+60d1,U+60f9,U+6148,U+6158,U+6191,U+626e,U+62d4,U+632f,U+633a,U+6355,U+63aa,U+642c,U+64a5,U+64cb,U+6566,U+6575,U+6597,U+660c,U+66b1,U+66ec,U+6731,U+6735,U+675c,U+67ef,U+6846,U+6876,U+6881,U+68af-68b0,U+68c9,U+6905,U+6b98,U+6bc0,U+6beb,U+6c0f,U+6c1b,U+6c41,U+6ce5,U+6cf3,U+6d25,U+6d2a,U+6d3d,U+6d6e,U+6dd8,U+6dda,U+6dfa,U+6e9d,U+6eaa,U+6ec5,U+6ecb,U+6ef4,U+6f0f,U+6f32,U+707d,U+708e,U+7092,U+716e,U+723a,U+731b,U+7345,U+7375,U+7378,U+73b2,U+74e6,U+75be,U+75de,U+764c,U+76dc,U+788e,U+7897,U+789f,U+78b0,U+790e,U+7965,U+7a4e,U+7aa9,U+7c43,U+7d17,U+7dd2,U+7e96,U+7f51,U+7f69,U+7f72,U+7fd4,U+7fe0,U+8017,U+80a9,U+80d6,U+8102,U+8150,U+8178,U+81bd,U+829d,U+82ac,U+8303,U+840c,U+8482,U+8499,U+85a9-85aa,U+883b,U+8861,U+88c1,U+88cf,U+88d9,U+8a3a,U+8a98,U+8aee,U+8c8c,U+8ce2,U+8d0f,U+8da8,U+8dcc,U+8e0f,U+8e22,U+8f1d,U+8f29,U+8fad,U+9003,U+9006,U+903c,U+904d,U+9059,U+9075,U+90ce,U+90ed,U+9130,U+91ac,U+91e3,U+9285,U+9298,U+92ea,U+9326,U+937e,U+93c8,U+95c6,U+9677,U+9727,U+994b,U+99a8,U+99d0,U+9a30,U+9a37,U+9b42,U+9b45,U+9d3b,U+9e7f,U+9ee8,U+9f3b,U+c5b4;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-5.woff2") format("woff2");
+  unicode-range: U+201c-201d,U+203b,U+2192,U+25b2,U+300f,U+4e01,U+4e39,U+4e73,U+4e88,U+4e8e,U+4ed9,U+4f0a,U+4f38,U+4f5b,U+4fc3,U+500d,U+504f,U+5076-5077,U+5100,U+5104,U+5132,U+5175,U+5192,U+51a0,U+51ac,U+51e1,U+51f1,U+5200,U+5224,U+5237-5238,U+523a,U+526f,U+5289,U+52de,U+52f5,U+5371,U+539a,U+53e5,U+540e,U+547c,U+552f,U+5531,U+5634,U+56c9,U+56f0,U+574a,U+5761,U+57f7,U+57f9,U+5805,U+5851,U+5854,U+586b,U+58fd,U+592e,U+5967,U+59bb,U+59d3,U+5a18,U+5b30,U+5b55,U+5b87,U+5b97,U+5be7,U+5bec,U+5bf8,U+5c24,U+5cb8,U+5df7,U+5e1d,U+5e2d,U+5e7b,U+5f1f,U+5f70,U+5fd9,U+61b6,U+6234,U+62b5,U+62d6,U+62dc,U+62fc,U+6383,U+63cf,U+63d2,U+63e1,U+640d,U+64cd,U+64fa,U+64fe,U+654f,U+6562,U+656c,U+65c1,U+65d7,U+6620,U+6676,U+6697,U+66ab,U+66c6,U+66dd,U+66ff,U+671d,U+672b,U+677e,U+67d0,U+67d3,U+68c4,U+690d,U+694a,U+695a,U+6ac3,U+6b04,U+6b23,U+6b78,U+6b8a,U+6c60,U+6d74,U+6d89,U+6db2,U+6dbc,U+6de1,U+6df7,U+6e38,U+6e6f,U+6f02,U+6fc3,U+6fd5,U+70c8,U+7126,U+718a,U+723d,U+7246,U+72af,U+73cd,U+760b,U+7626,U+7687,U+79df,U+7a05,U+7a3f,U+7a69,U+7af6,U+7c3d,U+7c3f,U+7c4d,U+7cd6,U+7d0b,U+7d2b,U+7de3,U+7e2e,U+8010,U+808c,U+80a5,U+80af,U+812b,U+817f,U+819a,U+82d7,U+8389-838a,U+83f2,U+840a,U+8463,U+8521,U+8584,U+860b,U+864e,U+871c,U+878d,U+885d,U+8932,U+89f8,U+8a69,U+8afe,U+8b5c,U+8c37,U+8c46,U+8cbf,U+8cd3,U+8cf4,U+8d08,U+8d0a,U+8ddd,U+8fea,U+9014,U+9055,U+907a,U+9178,U+92fc,U+934b,U+9396,U+93ae,U+9583,U+9663,U+96bb,U+9707,U+9738,U+9846,U+9905,U+9a0e,U+9aa8,U+9b25,U+9b3c,U+9ce5,U+9cf3,U+9ea5,U+9eb5,U+9f4a,U+9f61,U+ff0d;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-6.woff2") format("woff2");
+  unicode-range: U+3c,U+d7,U+300e,U+4e4e,U+4e82,U+4e92,U+4ec1,U+4ecd,U+4f48,U+4f53,U+4fb5,U+5012,U+502b,U+522a,U+52dd,U+52ff,U+532f,U+53eb,U+53f3,U+5409,U+5433,U+5496,U+54c8,U+554a,U+5561,U+5594,U+559d,U+56b4,U+56fa,U+5713,U+5750,U+57df,U+584a,U+58c7,U+58de,U+593e,U+5976,U+59d0,U+59d4,U+5a66,U+5b85,U+5b88,U+5ba3,U+5bae,U+5bbf,U+5bdf,U+5c01,U+5c04,U+5c3a,U+5c3e,U+5c4f,U+5ddd-5dde,U+5de8,U+5e63,U+5e7c,U+5e8a,U+5eda,U+5ef3,U+5ef6,U+5f48,U+6015,U+6025,U+602a,U+6050,U+6069,U+60e1,U+6162,U+6176,U+61c2,U+6200,U+6263,U+6279,U+6297,U+62b1,U+62bd,U+62ec,U+6311,U+6377,U+6388-6389,U+638c,U+63a2,U+63f4,U+641e,U+6436,U+64c1,U+6551,U+6557,U+6563,U+6696,U+66b4,U+66f2,U+6751,U+675f,U+676f,U+6790,U+6838,U+684c,U+68d2,U+6982,U+699c,U+69ae,U+69cb,U+6a39,U+6a4b,U+6b66,U+6bd2,U+6cb3,U+6ce1,U+6d3e,U+6de8,U+6ed1,U+6f22,U+6f54,U+6fc0,U+6fdf,U+719f,U+71c8,U+7236,U+7259,U+72d7,U+7389,U+73e0,U+745e,U+751a,U+7532-7533,U+7562,U+7591,U+75c5,U+75db,U+7686,U+76d2,U+76db,U+76df,U+76e3,U+7701,U+7761,U+786c,U+7981,U+79cb,U+79d2,U+79fb,U+7a81,U+7a97,U+7aef,U+7b26,U+7b80,U+7c64,U+7d0d,U+7d14,U+7d2f,U+7dca,U+7df4,U+7e54,U+7e6b,U+7f3a,U+8033,U+804a,U+805a,U+81a0,U+81e8,U+8212,U+821e,U+82e6,U+8336,U+8449,U+84cb,U+84ee,U+85e5,U+8607,U+888b,U+8a13,U+8a5e,U+8aa0,U+8aa4,U+8ab0,U+8ab2,U+8ac7,U+8b66,U+8c6a,U+8c93,U+8c9d,U+8de8,U+8f2a,U+8fb2,U+906d,U+907f,U+90a6,U+9109,U+9192,U+91cb,U+91dd,U+964d,U+9686,U+968e,U+9694,U+969c,U+96de,U+96e8,U+96ea,U+96f7,U+975c,U+9760,U+978b,U+9858,U+9918,U+9aee,U+9ebb,U+ff0e-ff0f,U+ff5c;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-7.woff2") format("woff2");
+  unicode-range: U+b7,U+2022,U+2027,U+3042,U+3044,U+3046,U+3048,U+304a-3050,U+3053-3057,U+3059-305b,U+305d-3061,U+3063-306c,U+306e-3079,U+307b,U+307d-307f,U+3082-308d,U+308f,U+3092-3093,U+30a1-30a4,U+30a6-30c1,U+30c3-30c4,U+30c6-30e1,U+30e3-30ed,U+30ef,U+30f3,U+30fb-30fc,U+4e7e,U+4ea6,U+4eac,U+4f34,U+50b7,U+51b0,U+523b,U+5283,U+5348,U+5354,U+54e5,U+5708,U+590f,U+592b,U+599d,U+59b9,U+5a01,U+5a5a,U+5de7,U+5e78,U+5e9c,U+5fb5,U+6167,U+61f7,U+627f,U+63a1,U+64d4,U+65bd,U+68ee,U+6b4c,U+6bba,U+6c5f,U+6d0b,U+6d6a,U+6e1b,U+6e56,U+6f6e,U+71d2,U+722d,U+72c2,U+751c,U+7530,U+7642,U+76e1,U+79c0,U+7adf,U+7af9,U+7d9c,U+7da0,U+7e23,U+7e41,U+8056,U+8173,U+822a,U+8349,U+83dc,U+8840,U+885b,U+8907,U+8a34,U+8cb4,U+8dd1,U+8fd4,U+8ff0,U+93e1,U+984f,U+98ef,U+9b54;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-8.woff2") format("woff2");
+  unicode-range: U+23-25,U+3d,U+2026,U+4e03,U+4e45,U+4e5d,U+4eae,U+4ed4,U+4ed8,U+4f01,U+4f11,U+4f3c,U+4f8b,U+4fc2,U+5019,U+505c,U+50c5,U+5145,U+51b7,U+5207,U+521d,U+525b,U+5287,U+52e2,U+535a,U+537b,U+5426,U+542b,U+5438,U+5462,U+54ea,U+555f,U+5566,U+5584,U+5609,U+570d,U+571f,U+5747,U+5802,U+58d3,U+591c,U+5920,U+5922,U+5957,U+5979,U+5a92,U+5abd,U+5b63,U+5b69,U+5b83,U+5b9c,U+5bb3,U+5bc4,U+5bf5,U+5c3c,U+5c40,U+5c4b,U+5c64,U+5cf6,U+5de6,U+5e0c,U+5e55,U+5eab,U+5ead,U+5ee0,U+5f85,U+5f8b,U+5fa9,U+5fd7-5fd8,U+5ff5,U+600e,U+6298,U+62db,U+62ff,U+639b,U+63a7,U+642d,U+6469,U+64ad,U+651d,U+653b,U+65b7,U+65cf,U+665a,U+666e,U+66fe,U+6728,U+674e,U+67b6,U+6821,U+6839,U+6843,U+6a94,U+6b50,U+6b62,U+6b72,U+6b7b,U+6bcd,U+6bdb,U+6c38,U+6c7a,U+6c7d,U+6c99,U+6cb9,U+6ce2,U+6cf0,U+6d17,U+6d32,U+6e2c,U+6fb3,U+7206,U+723e,U+725b,U+734e,U+7387,U+73ed,U+7565,U+7570,U+76ca,U+76e4,U+773e,U+77ed,U+77f3,U+7814,U+7834,U+7968,U+79d8,U+7a76,U+7a7f,U+7b11,U+7b46,U+7b54,U+7bc4,U+7d19,U+7d20,U+7d22,U+7d42,U+7d55,U+7e7c,U+7f85,U+7ffb,U+8077,U+8089,U+80cc,U+81c9,U+81f4,U+81fa,U+820a,U+822c,U+826f,U+85cd,U+86cb,U+88dc,U+8986,U+8a0e,U+8a2a,U+8a73,U+8a8c,U+8b1b,U+8b9a,U+8c50,U+8c61,U+8ca0,U+8cde,U+8cfd,U+8d8a,U+8df3,U+8e64,U+8ecd,U+8edf,U+8f38,U+8ff7,U+9000,U+9047,U+9060,U+90f5,U+9152,U+91ce,U+9280,U+9418,U+9435,U+9589,U+9592,U+9678,U+967d,U+968a,U+96aa,U+96c5,U+96d6,U+96dc,U+96f6,U+9732,U+9748,U+9802,U+9806,U+9808,U+9818,U+983b,U+984d,U+9867,U+98db,U+98f2,U+98fe,U+9a5a,U+9b06,U+9b5a,U+9bae,U+9e97,U+ff1b,U+ff5e;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-9.woff2") format("woff2");
+  unicode-range: U+3e,U+7e,U+3000,U+300a-300b,U+3010-3011,U+4e16,U+4e26,U+4e94,U+4e9b,U+4ea4,U+4eca-4ecb,U+4efb,U+4efd,U+4f46,U+4f55,U+4f9b,U+4f9d,U+4fbf,U+505a,U+5065,U+5099,U+50cf,U+50f9,U+512a,U+5143,U+5148,U+514d,U+5152,U+5169,U+5171,U+5177,U+518a,U+5217,U+5225,U+5247,U+5275,U+529f,U+52a9,U+5305,U+5341,U+5357,U+5361,U+5373,U+53bb,U+53c3,U+53c8,U+53d6-53d7,U+53e3,U+53ea,U+53f8,U+5404,U+559c,U+5668,U+56db,U+56e0,U+5712,U+5718,U+578b,U+57fa,U+58eb,U+592a,U+5c0b,U+5c0e,U+5c11,U+5c1a,U+5c55,U+5c71,U+5df1,U+5e2b,U+5e36,U+5e97,U+5eb7,U+5ee3,U+5efa,U+5f35,U+5f37,U+5f88,U+5f9e,U+5fc5,U+606f,U+60a8,U+6232,U+624d,U+6253,U+627e,U+6280,U+62cd,U+6301,U+6307,U+6392,U+63a5,U+6539,U+653e-653f,U+6559,U+6574,U+65c5,U+6613,U+66f8,U+672a,U+6797,U+67e5,U+6a19,U+6a23,U+6b61,U+6bcf,U+6bd4,U+6c11,U+6c42,U+6d41,U+6d77,U+6d88,U+6e05,U+6e2f,U+6eff,U+7136,U+7167,U+71df,U+738b,U+73a9,U+7403,U+7531,U+7537,U+754c,U+7559,U+767d-767e,U+76f4,U+793a,U+795e,U+79c1,U+79d1,U+7a2e,U+7a31,U+7a7a,U+7ae0,U+7ba1,U+7bc0,U+7c21,U+7cfb,U+7d04-7d05,U+7d1a,U+7d44,U+7d66,U+7d71,U+7de8,U+7e3d,U+8001,U+800c,U+805e,U+8072,U+81f3,U+82b1,U+82f1,U+83ef,U+842c,U+8457,U+85a6,U+8655,U+8853,U+88ab,U+88dd,U+88fd,U+897f,U+898f,U+89aa,U+89bd,U+89c0,U+89e3,U+8a02,U+8a3b,U+8a55,U+8a8d,U+8a9e,U+8ad6,U+8b49,U+8b77,U+8b8a,U+8b93,U+8cb7,U+8ce3,U+8cea,U+8cfc,U+8f09,U+8fd1,U+9001,U+901f-9020,U+9054,U+90a3,U+914d,U+91cf,U+9304,U+95b1,U+9650,U+9664,U+969b,U+96b1,U+96c6,U+9700,U+975e,U+97f3,U+98a8,U+98df,U+9999,U+99ac,U+9a57,U+9ebc;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-10.woff2") format("woff2");
+  unicode-range: U+d,U+2b,U+7c,U+a0,U+a9,U+300c-300d,U+4e09,U+4e3b,U+4e4b,U+4e5f,U+4e86,U+4e8b-4e8c,U+4eab,U+4ed6,U+4ee3-4ee4,U+4ef6,U+4f1a,U+4f4d,U+4f60,U+4f7f,U+4f86,U+4fdd,U+4fe1,U+5011,U+50b3,U+5149,U+5167,U+5176,U+518d,U+5229,U+524d,U+529b,U+52a0,U+52d9,U+5316-5317,U+5340,U+539f,U+53ca-53cb,U+5408,U+540c-540d,U+544a,U+548c,U+54c1,U+54e1,U+5546,U+554f,U+55ae,U+56de,U+5716,U+5831,U+5834,U+5916,U+5929,U+5973,U+597d,U+5982,U+5b57,U+5b78,U+5b89,U+5b8c,U+5b9a,U+5ba2,U+5bb9,U+5be6,U+5c07-5c08,U+5c0d,U+5c31,U+5de5,U+5df2,U+5e02,U+5e38,U+5e73-5e74,U+5ea6,U+5f0f,U+5f71,U+5f8c,U+5f97,U+5feb,U+6027,U+60c5,U+60f3,U+610f,U+611b,U+611f,U+61c9,U+6210,U+6216,U+6240,U+624b,U+63a8,U+63d0,U+641c,U+6536,U+6578,U+6599,U+65b9,U+660e,U+661f,U+662d,U+66f4,U+670d,U+671f,U+6771,U+679c,U+682a,U+683c,U+689d,U+696d,U+6a02,U+6a5f,U+6b0a,U+6b21,U+6b3e,U+6b64,U+6c23,U+6c34,U+6c92,U+6cbb,U+6cd5,U+6d3b,U+7063,U+7121,U+71b1,U+7247-7248,U+7269,U+7279,U+73fe,U+7406,U+7522,U+7576,U+767b,U+76ee,U+76f8,U+770b,U+771f,U+77e5,U+793e,U+7a0b,U+7acb,U+7ad9,U+7b2c,U+7b49,U+7cbe,U+7d50,U+7d61,U+7d93,U+7dda,U+7f8e,U+8005,U+806f,U+80fd,U+81ea,U+8207,U+8272,U+865f,U+8868,U+8981,U+898b,U+8996,U+8a00,U+8a08,U+8a0a,U+8a18,U+8a2d,U+8a71,U+8aaa,U+8acb,U+8cbb,U+8cc7,U+8d77,U+8d85,U+8def,U+8eab,U+8eca,U+8f49,U+9019-901a,U+9023,U+9032,U+904a-904b,U+904e,U+9053,U+9078,U+9084,U+90e8,U+90fd,U+91cd,U+91d1,U+9577,U+9580,U+9593,U+9762,U+982d,U+984c,U+985e,U+9996,U+9ad4,U+9ad8,U+9ede,U+ff01,U+ff08-ff09,U+ff1f;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-11.woff2") format("woff2");
+  unicode-range: U+20-22,U+27-2a,U+2c-3b,U+3f,U+41-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+bb,U+bf-c2,U+c8-ca,U+cc-ce,U+d2-d4,U+d6,U+d9-db,U+e0-ef,U+f1-f4,U+f6,U+f9-fd,U+100-103,U+110-115,U+11a-11b,U+12a-12d,U+131,U+143-144,U+147-148,U+14c-151,U+16a-16d,U+170-171,U+1a1,U+1b0,U+1cd-1d4,U+1f8-1f9,U+300-302,U+304,U+306,U+30b-30d,U+358,U+1d3a,U+1e3e-1e3f,U+1ea1,U+1ea3,U+1ebf,U+1ec7,U+2013-2014,U+2039-203a,U+203c,U+207f,U+2122,U+3001-3002,U+3113-3114,U+3118,U+311a-3129,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e2d,U+4eba,U+4ee5,U+4f5c,U+500b,U+5165,U+5168,U+516c,U+51fa,U+5206,U+5230,U+52d5,U+53ef-53f0,U+570b,U+5728,U+5730,U+591a,U+5927,U+5b50,U+5bb6,U+5c0f,U+5fc3,U+6211,U+6587,U+65b0,U+65bc,U+65e5,U+662f,U+6642,U+6700,U+6703,U+6708-6709,U+672c,U+6b63,U+70b9-70ba,U+751f,U+7528,U+767c,U+7684,U+7db2,U+884c,U+958b,U+95dc,U+96fb,U+9801,U+ff0c,U+ff1a;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-12.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-13.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-500-14.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700.woff2") format("woff2");
+  unicode-range: U+a1-a2,U+a4,U+a6-a8,U+aa,U+ac,U+af,U+b1,U+b5-b6,U+b8-ba,U+bc-be,U+c3-c7,U+cb,U+cf-d1,U+d5,U+d8,U+dc-df,U+f0,U+f5,U+f8,U+fe-ff,U+105,U+107,U+109-10b,U+10f,U+117,U+119,U+11f,U+121,U+123-124,U+127,U+129,U+130,U+132-13f,U+141-142,U+14b,U+152-153,U+159-15b,U+15e-160,U+163-166,U+169,U+16e-16f,U+173-17e,U+192,U+1a0,U+1a4,U+1aa,U+1ac-1ad;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-2.woff2") format("woff2");
+  unicode-range: U+b0,U+926,U+928,U+939,U+93f-940,U+94d,U+200b,U+22ef,U+25ba,U+25c6,U+2665,U+4e4f,U+4e59,U+4f0d,U+4f0f,U+4f19,U+4f59,U+4fae,U+5075,U+50b2,U+50b5,U+511f,U+5141,U+5146,U+514c,U+5185,U+51dd,U+51fd,U+522e,U+5319,U+533a,U+5378,U+53ad,U+53c9,U+53d1,U+53d4,U+543b,U+5442,U+5446,U+5481,U+54e9,U+5507,U+5565,U+559a,U+55aa,U+5606,U+56ca,U+56fe,U+582a,U+58fa,U+5915,U+5949,U+5962,U+5996,U+59fb,U+5a77,U+5b0c,U+5b5f,U+5bd3,U+5be2,U+5bfa,U+5c41,U+5ca9,U+5d07,U+5ec8,U+5eca,U+5f18,U+5f4e,U+5f59,U+5f6d,U+5f79,U+5fb9,U+6028,U+6062,U+6068,U+606d,U+6094,U+60f1,U+6108-6109,U+614e,U+6170,U+617e,U+61b2,U+61f8,U+6247,U+626d,U+6276,U+62ab,U+62cb,U+62f3,U+6368,U+6380,U+6492,U+64b0,U+64e0,U+6570,U+660f,U+6649,U+6691,U+66a8,U+6749,U+67f1,U+67f3-67f4,U+6842,U+6851,U+687f,U+68df,U+69fd,U+6a58,U+6c27,U+6c88,U+6cca,U+6cdb,U+6d29,U+6d66,U+6daf,U+6f01,U+6f06,U+6f58,U+6f62,U+6f6d,U+6fa1,U+6ff1,U+6ffe,U+7058,U+70ae,U+7235,U+7267,U+73ca,U+742a,U+758f,U+75bc,U+76c6,U+7740,U+7955,U+7a00,U+7a3b,U+7b4b,U+7bad,U+7be9,U+7c4c,U+7cfe,U+7dbf,U+7e2b,U+7e31,U+7f9e,U+7fc1,U+7ffc,U+8096,U+809d,U+80de,U+8108,U+8155,U+816b,U+81df,U+8277,U+82bd,U+8352,U+8393,U+8404,U+8525,U+856d,U+8587,U+8606,U+868a,U+8776,U+87ba,U+87f9,U+886b,U+8870,U+88d5,U+896a,U+896f,U+8a23,U+8a87,U+8ad2,U+8b00,U+8b20,U+8cb8,U+8cca,U+8ce0,U+8d39,U+8d6b,U+8d81,U+8db4,U+8e29,U+8ef8,U+8f1b,U+8f5f,U+8fa8,U+906e,U+9077,U+90aa,U+90b1,U+90c1,U+9165,U+919c,U+92c1,U+95d6,U+95e8,U+975a,U+98c6,U+9ecf,U+9f0e,U+9f52,U+feff,U+ff06,U+ff0a,U+ff12-ff13;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-3.woff2") format("woff2");
+  unicode-range: U+627-629,U+631,U+639,U+644,U+64a,U+25cf,U+2606,U+2764,U+3008-3009,U+4e1f,U+4e38,U+4e43,U+4ed5,U+4ef0,U+4eff,U+4fb6,U+4fe0,U+5085,U+50a2,U+50be,U+5118,U+5211-5212,U+5272,U+52fe,U+5366,U+53b2,U+53ec,U+54ac,U+5587,U+55b5,U+561b,U+5751,U+576a,U+57cb,U+58ef,U+592f,U+594f,U+5951,U+5954,U+596e,U+59d1,U+5ac1,U+5acc,U+5b8b,U+5c4d,U+5c6f,U+5ca1,U+5d29,U+5de1,U+5dfe,U+5e7d,U+5edf,U+5ef7,U+5f7c,U+5f81,U+5fa1,U+5faa,U+5fcc,U+5ffd,U+6021,U+6046,U+6155,U+6212,U+62b9,U+6316,U+6350,U+6478,U+647a,U+6490,U+64e6,U+6524,U+6591,U+659c,U+65a4,U+65e6,U+65f6,U+6607,U+6674,U+6765,U+679d,U+68a8,U+6b3a,U+6c57,U+6c61,U+6c90,U+6cbf,U+6d69,U+6db5,U+6dcb,U+6dd1,U+6e21,U+70d8,U+71c3,U+71d5,U+722c,U+727d,U+72ac,U+72fc,U+731c,U+7336,U+7344,U+7384,U+73ab,U+7433-7434,U+745c,U+7470,U+758a,U+75d5,U+7652,U+76c8,U+76e7,U+7709,U+7720,U+7747,U+7763,U+77ac-77ad,U+7802,U+78a7,U+78a9,U+78b3,U+78c1,U+78da,U+7926,U+796d,U+798d,U+7aae,U+7b52,U+7c92,U+7d68,U+7d81,U+7e5e,U+7e69,U+7e73,U+7f50,U+7f70,U+7f75,U+8058,U+8070,U+80c3,U+8105-8106,U+8179,U+818f,U+81a9,U+81ed,U+820c-820d,U+82d1,U+838e,U+83cc,U+8461,U+84b8,U+852c,U+857e,U+85e4,U+863f,U+8679,U+86c7,U+8702,U+8896,U+88c2,U+88f8,U+8af8,U+8b7d,U+8ca2,U+8cc0,U+8d64,U+8d74,U+8d99,U+8e5f,U+8e8d,U+8ecc,U+8ed2,U+8fb1,U+8fc5,U+9022,U+9038,U+903e,U+905c,U+9072,U+9081,U+9189,U+9234,U+92d2,U+934a,U+95a3,U+962a,U+9646,U+9676,U+96d5,U+971c,U+9838,U+9875,U+98c4,U+99db,U+9a45,U+9a5f,U+9a6c,U+9ad2,U+9cf4,U+9d28,U+9daf,U+9df9,U+9e7d,U+9f9c,U+ff11,U+ff1e;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-4.woff2") format("woff2");
+  unicode-range: U+2500,U+25bc,U+4e95,U+4f50,U+4f54,U+4f69,U+4fc4,U+4fca,U+5009,U+50bb,U+5154,U+51cc,U+528d,U+5291,U+52d2,U+52e4,U+5353,U+5360,U+540a-540b,U+5410,U+54f2,U+5510,U+5514,U+5537,U+558a,U+55ac,U+5617,U+56fd,U+573e,U+5766,U+5783,U+57d4,U+5806,U+5821,U+5857,U+5875,U+58f9,U+596a,U+59ae,U+59c6,U+59ca,U+59ff,U+5a03,U+5ae9,U+5b64,U+5bb4,U+5c3f,U+5e16,U+5e45,U+5e72,U+5ec9,U+5f90-5f92,U+6012,U+6016,U+6084-6085,U+6089,U+60a0,U+60a3,U+60b2,U+60d1,U+60f9,U+6148,U+6158,U+6191,U+626e,U+62d4,U+632f,U+633a,U+6355,U+63aa,U+642c,U+64a5,U+64cb,U+6566,U+6575,U+6597,U+660c,U+66b1,U+66ec,U+6731,U+6735,U+675c,U+67ef,U+6846,U+6876,U+6881,U+68af-68b0,U+68c9,U+6905,U+6b98,U+6bc0,U+6beb,U+6c0f,U+6c1b,U+6c41,U+6ce5,U+6cf3,U+6d25,U+6d2a,U+6d3d,U+6d6e,U+6dd8,U+6dda,U+6dfa,U+6e9d,U+6eaa,U+6ec5,U+6ecb,U+6ef4,U+6f0f,U+6f32,U+707d,U+708e,U+7092,U+716e,U+723a,U+731b,U+7345,U+7375,U+7378,U+73b2,U+74e6,U+75be,U+75de,U+764c,U+76dc,U+788e,U+7897,U+789f,U+78b0,U+790e,U+7965,U+7a4e,U+7aa9,U+7c43,U+7d17,U+7dd2,U+7e96,U+7f51,U+7f69,U+7f72,U+7fd4,U+7fe0,U+8017,U+80a9,U+80d6,U+8102,U+8150,U+8178,U+81bd,U+829d,U+82ac,U+8303,U+840c,U+8482,U+8499,U+85a9-85aa,U+883b,U+8861,U+88c1,U+88cf,U+88d9,U+8a3a,U+8a98,U+8aee,U+8c8c,U+8ce2,U+8d0f,U+8da8,U+8dcc,U+8e0f,U+8e22,U+8f1d,U+8f29,U+8fad,U+9003,U+9006,U+903c,U+904d,U+9059,U+9075,U+90ce,U+90ed,U+9130,U+91ac,U+91e3,U+9285,U+9298,U+92ea,U+9326,U+937e,U+93c8,U+95c6,U+9677,U+9727,U+994b,U+99a8,U+99d0,U+9a30,U+9a37,U+9b42,U+9b45,U+9d3b,U+9e7f,U+9ee8,U+9f3b,U+c5b4;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-5.woff2") format("woff2");
+  unicode-range: U+201c-201d,U+203b,U+2192,U+25b2,U+300f,U+4e01,U+4e39,U+4e73,U+4e88,U+4e8e,U+4ed9,U+4f0a,U+4f38,U+4f5b,U+4fc3,U+500d,U+504f,U+5076-5077,U+5100,U+5104,U+5132,U+5175,U+5192,U+51a0,U+51ac,U+51e1,U+51f1,U+5200,U+5224,U+5237-5238,U+523a,U+526f,U+5289,U+52de,U+52f5,U+5371,U+539a,U+53e5,U+540e,U+547c,U+552f,U+5531,U+5634,U+56c9,U+56f0,U+574a,U+5761,U+57f7,U+57f9,U+5805,U+5851,U+5854,U+586b,U+58fd,U+592e,U+5967,U+59bb,U+59d3,U+5a18,U+5b30,U+5b55,U+5b87,U+5b97,U+5be7,U+5bec,U+5bf8,U+5c24,U+5cb8,U+5df7,U+5e1d,U+5e2d,U+5e7b,U+5f1f,U+5f70,U+5fd9,U+61b6,U+6234,U+62b5,U+62d6,U+62dc,U+62fc,U+6383,U+63cf,U+63d2,U+63e1,U+640d,U+64cd,U+64fa,U+64fe,U+654f,U+6562,U+656c,U+65c1,U+65d7,U+6620,U+6676,U+6697,U+66ab,U+66c6,U+66dd,U+66ff,U+671d,U+672b,U+677e,U+67d0,U+67d3,U+68c4,U+690d,U+694a,U+695a,U+6ac3,U+6b04,U+6b23,U+6b78,U+6b8a,U+6c60,U+6d74,U+6d89,U+6db2,U+6dbc,U+6de1,U+6df7,U+6e38,U+6e6f,U+6f02,U+6fc3,U+6fd5,U+70c8,U+7126,U+718a,U+723d,U+7246,U+72af,U+73cd,U+760b,U+7626,U+7687,U+79df,U+7a05,U+7a3f,U+7a69,U+7af6,U+7c3d,U+7c3f,U+7c4d,U+7cd6,U+7d0b,U+7d2b,U+7de3,U+7e2e,U+8010,U+808c,U+80a5,U+80af,U+812b,U+817f,U+819a,U+82d7,U+8389-838a,U+83f2,U+840a,U+8463,U+8521,U+8584,U+860b,U+864e,U+871c,U+878d,U+885d,U+8932,U+89f8,U+8a69,U+8afe,U+8b5c,U+8c37,U+8c46,U+8cbf,U+8cd3,U+8cf4,U+8d08,U+8d0a,U+8ddd,U+8fea,U+9014,U+9055,U+907a,U+9178,U+92fc,U+934b,U+9396,U+93ae,U+9583,U+9663,U+96bb,U+9707,U+9738,U+9846,U+9905,U+9a0e,U+9aa8,U+9b25,U+9b3c,U+9ce5,U+9cf3,U+9ea5,U+9eb5,U+9f4a,U+9f61,U+ff0d;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-6.woff2") format("woff2");
+  unicode-range: U+3c,U+d7,U+300e,U+4e4e,U+4e82,U+4e92,U+4ec1,U+4ecd,U+4f48,U+4f53,U+4fb5,U+5012,U+502b,U+522a,U+52dd,U+52ff,U+532f,U+53eb,U+53f3,U+5409,U+5433,U+5496,U+54c8,U+554a,U+5561,U+5594,U+559d,U+56b4,U+56fa,U+5713,U+5750,U+57df,U+584a,U+58c7,U+58de,U+593e,U+5976,U+59d0,U+59d4,U+5a66,U+5b85,U+5b88,U+5ba3,U+5bae,U+5bbf,U+5bdf,U+5c01,U+5c04,U+5c3a,U+5c3e,U+5c4f,U+5ddd-5dde,U+5de8,U+5e63,U+5e7c,U+5e8a,U+5eda,U+5ef3,U+5ef6,U+5f48,U+6015,U+6025,U+602a,U+6050,U+6069,U+60e1,U+6162,U+6176,U+61c2,U+6200,U+6263,U+6279,U+6297,U+62b1,U+62bd,U+62ec,U+6311,U+6377,U+6388-6389,U+638c,U+63a2,U+63f4,U+641e,U+6436,U+64c1,U+6551,U+6557,U+6563,U+6696,U+66b4,U+66f2,U+6751,U+675f,U+676f,U+6790,U+6838,U+684c,U+68d2,U+6982,U+699c,U+69ae,U+69cb,U+6a39,U+6a4b,U+6b66,U+6bd2,U+6cb3,U+6ce1,U+6d3e,U+6de8,U+6ed1,U+6f22,U+6f54,U+6fc0,U+6fdf,U+719f,U+71c8,U+7236,U+7259,U+72d7,U+7389,U+73e0,U+745e,U+751a,U+7532-7533,U+7562,U+7591,U+75c5,U+75db,U+7686,U+76d2,U+76db,U+76df,U+76e3,U+7701,U+7761,U+786c,U+7981,U+79cb,U+79d2,U+79fb,U+7a81,U+7a97,U+7aef,U+7b26,U+7b80,U+7c64,U+7d0d,U+7d14,U+7d2f,U+7dca,U+7df4,U+7e54,U+7e6b,U+7f3a,U+8033,U+804a,U+805a,U+81a0,U+81e8,U+8212,U+821e,U+82e6,U+8336,U+8449,U+84cb,U+84ee,U+85e5,U+8607,U+888b,U+8a13,U+8a5e,U+8aa0,U+8aa4,U+8ab0,U+8ab2,U+8ac7,U+8b66,U+8c6a,U+8c93,U+8c9d,U+8de8,U+8f2a,U+8fb2,U+906d,U+907f,U+90a6,U+9109,U+9192,U+91cb,U+91dd,U+964d,U+9686,U+968e,U+9694,U+969c,U+96de,U+96e8,U+96ea,U+96f7,U+975c,U+9760,U+978b,U+9858,U+9918,U+9aee,U+9ebb,U+ff0e-ff0f,U+ff5c;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-7.woff2") format("woff2");
+  unicode-range: U+b7,U+2022,U+2027,U+3042,U+3044,U+3046,U+3048,U+304a-3050,U+3053-3057,U+3059-305b,U+305d-3061,U+3063-306c,U+306e-3079,U+307b,U+307d-307f,U+3082-308d,U+308f,U+3092-3093,U+30a1-30a4,U+30a6-30c1,U+30c3-30c4,U+30c6-30e1,U+30e3-30ed,U+30ef,U+30f3,U+30fb-30fc,U+4e7e,U+4ea6,U+4eac,U+4f34,U+50b7,U+51b0,U+523b,U+5283,U+5348,U+5354,U+54e5,U+5708,U+590f,U+592b,U+599d,U+59b9,U+5a01,U+5a5a,U+5de7,U+5e78,U+5e9c,U+5fb5,U+6167,U+61f7,U+627f,U+63a1,U+64d4,U+65bd,U+68ee,U+6b4c,U+6bba,U+6c5f,U+6d0b,U+6d6a,U+6e1b,U+6e56,U+6f6e,U+71d2,U+722d,U+72c2,U+751c,U+7530,U+7642,U+76e1,U+79c0,U+7adf,U+7af9,U+7d9c,U+7da0,U+7e23,U+7e41,U+8056,U+8173,U+822a,U+8349,U+83dc,U+8840,U+885b,U+8907,U+8a34,U+8cb4,U+8dd1,U+8fd4,U+8ff0,U+93e1,U+984f,U+98ef,U+9b54;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-8.woff2") format("woff2");
+  unicode-range: U+23-25,U+3d,U+2026,U+4e03,U+4e45,U+4e5d,U+4eae,U+4ed4,U+4ed8,U+4f01,U+4f11,U+4f3c,U+4f8b,U+4fc2,U+5019,U+505c,U+50c5,U+5145,U+51b7,U+5207,U+521d,U+525b,U+5287,U+52e2,U+535a,U+537b,U+5426,U+542b,U+5438,U+5462,U+54ea,U+555f,U+5566,U+5584,U+5609,U+570d,U+571f,U+5747,U+5802,U+58d3,U+591c,U+5920,U+5922,U+5957,U+5979,U+5a92,U+5abd,U+5b63,U+5b69,U+5b83,U+5b9c,U+5bb3,U+5bc4,U+5bf5,U+5c3c,U+5c40,U+5c4b,U+5c64,U+5cf6,U+5de6,U+5e0c,U+5e55,U+5eab,U+5ead,U+5ee0,U+5f85,U+5f8b,U+5fa9,U+5fd7-5fd8,U+5ff5,U+600e,U+6298,U+62db,U+62ff,U+639b,U+63a7,U+642d,U+6469,U+64ad,U+651d,U+653b,U+65b7,U+65cf,U+665a,U+666e,U+66fe,U+6728,U+674e,U+67b6,U+6821,U+6839,U+6843,U+6a94,U+6b50,U+6b62,U+6b72,U+6b7b,U+6bcd,U+6bdb,U+6c38,U+6c7a,U+6c7d,U+6c99,U+6cb9,U+6ce2,U+6cf0,U+6d17,U+6d32,U+6e2c,U+6fb3,U+7206,U+723e,U+725b,U+734e,U+7387,U+73ed,U+7565,U+7570,U+76ca,U+76e4,U+773e,U+77ed,U+77f3,U+7814,U+7834,U+7968,U+79d8,U+7a76,U+7a7f,U+7b11,U+7b46,U+7b54,U+7bc4,U+7d19,U+7d20,U+7d22,U+7d42,U+7d55,U+7e7c,U+7f85,U+7ffb,U+8077,U+8089,U+80cc,U+81c9,U+81f4,U+81fa,U+820a,U+822c,U+826f,U+85cd,U+86cb,U+88dc,U+8986,U+8a0e,U+8a2a,U+8a73,U+8a8c,U+8b1b,U+8b9a,U+8c50,U+8c61,U+8ca0,U+8cde,U+8cfd,U+8d8a,U+8df3,U+8e64,U+8ecd,U+8edf,U+8f38,U+8ff7,U+9000,U+9047,U+9060,U+90f5,U+9152,U+91ce,U+9280,U+9418,U+9435,U+9589,U+9592,U+9678,U+967d,U+968a,U+96aa,U+96c5,U+96d6,U+96dc,U+96f6,U+9732,U+9748,U+9802,U+9806,U+9808,U+9818,U+983b,U+984d,U+9867,U+98db,U+98f2,U+98fe,U+9a5a,U+9b06,U+9b5a,U+9bae,U+9e97,U+ff1b,U+ff5e;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-9.woff2") format("woff2");
+  unicode-range: U+3e,U+7e,U+3000,U+300a-300b,U+3010-3011,U+4e16,U+4e26,U+4e94,U+4e9b,U+4ea4,U+4eca-4ecb,U+4efb,U+4efd,U+4f46,U+4f55,U+4f9b,U+4f9d,U+4fbf,U+505a,U+5065,U+5099,U+50cf,U+50f9,U+512a,U+5143,U+5148,U+514d,U+5152,U+5169,U+5171,U+5177,U+518a,U+5217,U+5225,U+5247,U+5275,U+529f,U+52a9,U+5305,U+5341,U+5357,U+5361,U+5373,U+53bb,U+53c3,U+53c8,U+53d6-53d7,U+53e3,U+53ea,U+53f8,U+5404,U+559c,U+5668,U+56db,U+56e0,U+5712,U+5718,U+578b,U+57fa,U+58eb,U+592a,U+5c0b,U+5c0e,U+5c11,U+5c1a,U+5c55,U+5c71,U+5df1,U+5e2b,U+5e36,U+5e97,U+5eb7,U+5ee3,U+5efa,U+5f35,U+5f37,U+5f88,U+5f9e,U+5fc5,U+606f,U+60a8,U+6232,U+624d,U+6253,U+627e,U+6280,U+62cd,U+6301,U+6307,U+6392,U+63a5,U+6539,U+653e-653f,U+6559,U+6574,U+65c5,U+6613,U+66f8,U+672a,U+6797,U+67e5,U+6a19,U+6a23,U+6b61,U+6bcf,U+6bd4,U+6c11,U+6c42,U+6d41,U+6d77,U+6d88,U+6e05,U+6e2f,U+6eff,U+7136,U+7167,U+71df,U+738b,U+73a9,U+7403,U+7531,U+7537,U+754c,U+7559,U+767d-767e,U+76f4,U+793a,U+795e,U+79c1,U+79d1,U+7a2e,U+7a31,U+7a7a,U+7ae0,U+7ba1,U+7bc0,U+7c21,U+7cfb,U+7d04-7d05,U+7d1a,U+7d44,U+7d66,U+7d71,U+7de8,U+7e3d,U+8001,U+800c,U+805e,U+8072,U+81f3,U+82b1,U+82f1,U+83ef,U+842c,U+8457,U+85a6,U+8655,U+8853,U+88ab,U+88dd,U+88fd,U+897f,U+898f,U+89aa,U+89bd,U+89c0,U+89e3,U+8a02,U+8a3b,U+8a55,U+8a8d,U+8a9e,U+8ad6,U+8b49,U+8b77,U+8b8a,U+8b93,U+8cb7,U+8ce3,U+8cea,U+8cfc,U+8f09,U+8fd1,U+9001,U+901f-9020,U+9054,U+90a3,U+914d,U+91cf,U+9304,U+95b1,U+9650,U+9664,U+969b,U+96b1,U+96c6,U+9700,U+975e,U+97f3,U+98a8,U+98df,U+9999,U+99ac,U+9a57,U+9ebc;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-10.woff2") format("woff2");
+  unicode-range: U+d,U+2b,U+7c,U+a0,U+a9,U+300c-300d,U+4e09,U+4e3b,U+4e4b,U+4e5f,U+4e86,U+4e8b-4e8c,U+4eab,U+4ed6,U+4ee3-4ee4,U+4ef6,U+4f1a,U+4f4d,U+4f60,U+4f7f,U+4f86,U+4fdd,U+4fe1,U+5011,U+50b3,U+5149,U+5167,U+5176,U+518d,U+5229,U+524d,U+529b,U+52a0,U+52d9,U+5316-5317,U+5340,U+539f,U+53ca-53cb,U+5408,U+540c-540d,U+544a,U+548c,U+54c1,U+54e1,U+5546,U+554f,U+55ae,U+56de,U+5716,U+5831,U+5834,U+5916,U+5929,U+5973,U+597d,U+5982,U+5b57,U+5b78,U+5b89,U+5b8c,U+5b9a,U+5ba2,U+5bb9,U+5be6,U+5c07-5c08,U+5c0d,U+5c31,U+5de5,U+5df2,U+5e02,U+5e38,U+5e73-5e74,U+5ea6,U+5f0f,U+5f71,U+5f8c,U+5f97,U+5feb,U+6027,U+60c5,U+60f3,U+610f,U+611b,U+611f,U+61c9,U+6210,U+6216,U+6240,U+624b,U+63a8,U+63d0,U+641c,U+6536,U+6578,U+6599,U+65b9,U+660e,U+661f,U+662d,U+66f4,U+670d,U+671f,U+6771,U+679c,U+682a,U+683c,U+689d,U+696d,U+6a02,U+6a5f,U+6b0a,U+6b21,U+6b3e,U+6b64,U+6c23,U+6c34,U+6c92,U+6cbb,U+6cd5,U+6d3b,U+7063,U+7121,U+71b1,U+7247-7248,U+7269,U+7279,U+73fe,U+7406,U+7522,U+7576,U+767b,U+76ee,U+76f8,U+770b,U+771f,U+77e5,U+793e,U+7a0b,U+7acb,U+7ad9,U+7b2c,U+7b49,U+7cbe,U+7d50,U+7d61,U+7d93,U+7dda,U+7f8e,U+8005,U+806f,U+80fd,U+81ea,U+8207,U+8272,U+865f,U+8868,U+8981,U+898b,U+8996,U+8a00,U+8a08,U+8a0a,U+8a18,U+8a2d,U+8a71,U+8aaa,U+8acb,U+8cbb,U+8cc7,U+8d77,U+8d85,U+8def,U+8eab,U+8eca,U+8f49,U+9019-901a,U+9023,U+9032,U+904a-904b,U+904e,U+9053,U+9078,U+9084,U+90e8,U+90fd,U+91cd,U+91d1,U+9577,U+9580,U+9593,U+9762,U+982d,U+984c,U+985e,U+9996,U+9ad4,U+9ad8,U+9ede,U+ff01,U+ff08-ff09,U+ff1f;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-11.woff2") format("woff2");
+  unicode-range: U+20-22,U+27-2a,U+2c-3b,U+3f,U+41-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+bb,U+bf-c2,U+c8-ca,U+cc-ce,U+d2-d4,U+d6,U+d9-db,U+e0-ef,U+f1-f4,U+f6,U+f9-fd,U+100-103,U+110-115,U+11a-11b,U+12a-12d,U+131,U+143-144,U+147-148,U+14c-151,U+16a-16d,U+170-171,U+1a1,U+1b0,U+1cd-1d4,U+1f8-1f9,U+300-302,U+304,U+306,U+30b-30d,U+358,U+1d3a,U+1e3e-1e3f,U+1ea1,U+1ea3,U+1ebf,U+1ec7,U+2013-2014,U+2039-203a,U+203c,U+207f,U+2122,U+3001-3002,U+3113-3114,U+3118,U+311a-3129,U+4e00,U+4e0a-4e0b,U+4e0d,U+4e2d,U+4eba,U+4ee5,U+4f5c,U+500b,U+5165,U+5168,U+516c,U+51fa,U+5206,U+5230,U+52d5,U+53ef-53f0,U+570b,U+5728,U+5730,U+591a,U+5927,U+5b50,U+5bb6,U+5c0f,U+5fc3,U+6211,U+6587,U+65b0,U+65bc,U+65e5,U+662f,U+6642,U+6700,U+6703,U+6708-6709,U+672c,U+6b63,U+70b9-70ba,U+751f,U+7528,U+767c,U+7684,U+7db2,U+884c,U+958b,U+95dc,U+96fb,U+9801,U+ff0c,U+ff1a;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-12.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-13.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Noto Serif TC"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("assets/fonts/noto-serif-tc-700-14.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Oranienbaum"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Oranienbaum/Oranienbaum-Regular.ttf") format("truetype");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Oranienbaum"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Oranienbaum/Oranienbaum-Regular.ttf") format("truetype");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Oranienbaum"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Oranienbaum/Oranienbaum-Regular.ttf") format("truetype");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Oranienbaum"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/original/Oranienbaum/Oranienbaum-Regular.ttf") format("truetype");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Caveat"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/caveat-500.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Caveat"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/caveat-500-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Caveat"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/caveat-500-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Caveat"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("assets/fonts/caveat-500-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Bad Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bad-script-400.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Bad Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bad-script-400-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Bad Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bad-script-400-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bad Script"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/bad-script-400-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Great Vibes"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/great-vibes-400.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Great Vibes"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/great-vibes-400-2.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Great Vibes"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/great-vibes-400-3.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Great Vibes"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("assets/fonts/great-vibes-400-4.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* One block per setting. Every value stands on that setting's own boards; test/colors.test.mjs checks it.
+
+   --signal     primary button and choice letter: the button colors the author named on 25 November 2026
+   --on-signal  the label on them: the setting's ground as in Paris, its ink or white where the ground is under 4.5 to 1
+   --accent     small labels on paper: the button color as in Paris, the ink where the button color is under 4.5 to 1 on paper
+   --city       the city's name on the cover, with --city-year: as in Paris, smaller where name and year do not fit on one line
+   --gauge      the bar, --track what lies behind it, --mark the start mark, --gain what a choice would add */
+
+[data-setting="atlas"] {
+  --ink: #14161B; --ground: #EDE6D6; --line: rgba(237,230,214,0.32); --dim: #B9B2A2;
+  --top: #1F232C; --wood: #3A2C22; --gilt: #B9975B; --label: #F0553A;
+}
+
+/* shadows and the dimming behind the codex, from the Paris boards; the layouts that use them are shared by all settings */
+:root { --veil: rgba(10,11,15,0.5); --shade: rgba(0,0,0,0.55); --shade-slip: rgba(0,0,0,0.6); }
+
+[data-setting="paris1789"] {
+  --ink: #14161B; --ground: #EDE6D6; --line: rgba(237,230,214,0.32);
+  --label: #F0553A;                     /* small capitals on dark cards */
+  --signal: #B02A22; --on-signal: #EDE6D6; --accent: #B02A22;
+  --gauge: #1F4E8C; --track: rgba(20,22,27,0.16); --mark: #B02A22; --mark-edge: transparent; --gain: #B02A22;
+  --soft: #D8D1C0; --dim: #B9B2A2;      /* secondary text on dark cards */
+  --dim-paper: #4A4640; --rule-paper: #8C8576; --hand-paper: #2E2A24;
+  --spine: #D9D1BE; --bust: #46607C; --night: #0B0C10;
+  --display: 'HY Didot Trial', 'Bodoni Moda', Didot, serif; --display-weight: 400;   /* 28 px and up */
+  --small: 'Bodoni Moda', Didot, 'Bodoni MT', serif; --small-weight: 400;            /* below 28 px */
+  --heading-weight: 500; --letter-weight: 600;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="wuchang1911"] {
+  --ink: #131417; --ground: #ECE4CF; --line: rgba(236,228,207,0.32);
+  --label: #E3BE5C;
+  --signal: #B3261E; --on-signal: #ECE4CF; --accent: #B3261E;
+  --gauge: #3F5A50; --track: rgba(19,20,23,0.16); --mark: #B3261E; --mark-edge: transparent; --gain: #B3261E;
+  --soft: #D6CFBB; --dim: #B8B19E; --dim-paper: #4A463E;
+  /* no Wuchang board shows the codex, the Meanwhile or the reckoning; these four take colors that stand on its other boards */
+  --rule-paper: #A9A28F; --spine: #D6CFBB; --bust: #6F857A; --night: #131417;
+  --hand-paper: #131417;
+  --display: 'Old Standard TT', 'Times New Roman', serif; --display-weight: 700;
+  --small: 'Old Standard TT', 'Times New Roman', serif; --small-weight: 700;
+  --heading-weight: 700; --letter-weight: 700;
+  --side: 420px; --stance-year: 52px; --stance-who: 25px; --stance-name: 28px;
+}
+
+/* The six settings below have a style sheet and a row on the trial board, and no screen boards.
+   Where Paris has a color that they do not name: hairlines on paper take the dim color, secondary text on dark cards the
+   ground, the spine and the track the ink at 16 percent (as Paris's track), the ground behind a bust the color the figures
+   stand on, and the ground behind the Meanwhile scene the ink. Gauge bars have the colors of the trial board. */
+
+[data-setting="london1688"] {
+  --ink: #15130F; --ground: #EADFC6; --line: rgba(234,223,198,0.32);
+  --label: #E2B84A;
+  --signal: #E2B84A; --on-signal: #15130F; --accent: #15130F;
+  --gauge: #D9661F; --track: #15130F; --mark: #15130F; --mark-edge: #EADFC6; --gain: #E2B84A;
+  --key-edge: 2px; --key-ground: #15130F;
+  --soft: #EADFC6; --dim: #B9AE95; --dim-paper: #514C42; --rule-paper: #B9AE95; --hand-paper: #15130F;
+  --spine: rgba(21,19,15,0.16); --bust: #5F6870; --night: #15130F;
+  --display: 'IM Fell English', Georgia, serif; --display-weight: 400;
+  --small: 'IM Fell English', Georgia, serif; --small-weight: 400;
+  --heading-weight: 400; --letter-weight: 400;
+  --city: 76px; --city-year: 40px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="lecap1791"] {
+  --ink: #10131C; --ground: #EDE8DA; --line: rgba(237,232,218,0.32);
+  --label: #E0702A;
+  --signal: #4F7A3F; --on-signal: #FFFFFF; --accent: #10131C;
+  --gauge: #E0702A; --track: #10131C; --mark: #4F7A3F; --mark-edge: #EDE8DA; --gain: #4F7A3F;
+  --key-edge: 2px; --key-ground: #10131C;
+  --soft: #EDE8DA; --dim: #B4B0A4; --dim-paper: #4E4F51; --rule-paper: #B4B0A4; --hand-paper: #10131C;
+  --spine: rgba(16,19,28,0.16); --bust: #5A6A80; --night: #10131C;
+  --display: 'Cormorant Garamond', Garamond, serif; --display-weight: 600;
+  --small: 'Cormorant Garamond', Garamond, serif; --small-weight: 600;
+  --heading-weight: 600; --letter-weight: 600;
+  --city: 44px; --city-year: 28px; --city-phone: 42px; --city-year-phone: 24px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="london1848"] {
+  --ink: #171615; --ground: #D9D6CC; --line: rgba(217,214,204,0.32);
+  --label: #E5C460;
+  --signal: #E5C460; --on-signal: #171615; --accent: #171615;
+  --gauge: #266841; --track: rgba(23,22,21,0.16); --mark: #171615; --mark-edge: #D9D6CC; --gain: #171615;
+  --soft: #D9D6CC; --dim: #A8A59A; --dim-paper: #4D4C48; --rule-paper: #A8A59A; --hand-paper: #171615;
+  --spine: rgba(23,22,21,0.16); --bust: #6D6A66; --night: #171615;
+  --display: 'Alfa Slab One', Rockwell, serif; --display-weight: 400;
+  --small: 'Alfa Slab One', Rockwell, serif; --small-weight: 400;
+  --heading-weight: 400; --letter-weight: 400;
+  --city: 60px; --city-year: 32px; --city-phone: 57px; --city-year-phone: 30px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="delhi1857"] {
+  --ink: #1A1512; --ground: #EFE9DD; --line: rgba(239,233,221,0.32);
+  --label: #D9B25A;
+  --signal: #1F5D3A; --on-signal: #EFE9DD; --accent: #1F5D3A;
+  --gauge: #1F5D3A; --track: rgba(26,21,18,0.16); --mark: #1A1512; --mark-edge: #EFE9DD; --gain: #1A1512;
+  --soft: #EFE9DD; --dim: #B9B1A0; --dim-paper: #56504B; --rule-paper: #B9B1A0; --hand-paper: #1A1512;
+  --spine: rgba(26,21,18,0.16); --bust: #9A8C74; --night: #1A1512;
+  --display: 'Libre Caslon Text', Caslon, serif; --display-weight: 700;
+  --small: 'Libre Caslon Text', Caslon, serif; --small-weight: 700;
+  --heading-weight: 700; --letter-weight: 700;
+  --city: 80px; --city-year: 42px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="kyoto1868"] {
+  --ink: #15131A; --ground: #EFE4C8; --line: rgba(239,228,200,0.32);
+  --label: #E4687A;
+  --signal: #1F3A6B; --on-signal: #EFE4C8; --accent: #1F3A6B;
+  --gauge: #BF2639; --track: rgba(21,19,26,0.16); --mark: #1F3A6B; --mark-edge: transparent; --gain: #1F3A6B;
+  --soft: #EFE4C8; --dim: #B9B0A0; --dim-paper: #524E4B; --rule-paper: #B9B0A0; --hand-paper: #15131A;
+  --spine: rgba(21,19,26,0.16); --bust: #B9B09A; --night: #15131A;
+  --display: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --display-weight: 600; --city-weight: 800;
+  --small: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --small-weight: 600; --value-weight: 800;
+  --heading-weight: 600; --letter-weight: 800;
+  --city: 62px; --city-year: 34px; --city-phone: 58px; --city-year-phone: 32px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+[data-setting="petrograd1917"] {
+  --ink: #1C1B1E; --ground: #D9DCE0; --line: rgba(217,220,224,0.32);
+  --label: #E8A33A;
+  --signal: #C22B2B; --on-signal: #FFFFFF; --accent: #1C1B1E;
+  --gauge: #C22B2B; --track: rgba(28,27,30,0.16); --mark: #1C1B1E; --mark-edge: #D9DCE0; --gain: #1C1B1E;
+  --soft: #D9DCE0; --dim: #9A9CA0; --dim-paper: #515154; --rule-paper: #9A9CA0; --hand-paper: #1C1B1E;
+  --spine: rgba(28,27,30,0.16); --bust: #9A9CA0; --night: #1C1B1E;
+  --display: 'Oranienbaum', 'Times New Roman', serif; --display-weight: 400;
+  --small: 'Oranienbaum', 'Times New Roman', serif; --small-weight: 400;
+  --heading-weight: 400; --letter-weight: 400;
+  --city: 69px; --city-year: 36px;
+  --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; background: var(--ink); color: var(--ground); font-family: 'Spectral', Georgia, 'Noto Serif', serif; font-size: 16px; font-style: normal; font-synthesis: none; }
+#app { min-height: 100vh; min-height: 100svh; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: inherit; font-size: inherit; }
+ul { list-style: none; }
+em, i, cite, dfn, address { font-style: normal; }
+strong { font-weight: 600; }
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
+/* on the marked element alone: the letters of a hand inside it keep the hand's own face */
+[lang="ur"] { font-family: 'Noto Nastaliq Urdu', serif; line-height: 1; }
+[lang="hi"] { font-family: 'Noto Serif Devanagari', serif; font-weight: 500; }
+[lang="ja"] { font-family: 'Shippori Mincho', serif; font-weight: 600; }
+[lang="zh-Hant"] { font-family: 'Noto Serif TC', serif; font-weight: 500; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* focus: a pale ring with a dark ring outside it, so that it shows on any picture */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ground); outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+.paper :focus-visible, .codex :focus-visible, .reckoning .body :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 8px var(--ground); }
+h1:focus-visible { outline: none; box-shadow: none; }
+
+.label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+.card { background: var(--ink); border: 1px solid var(--line); border-radius: 2px; color: var(--ground); }
+.card > .label { color: var(--label); }
+.paper { background: var(--ground); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; }
+.button { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 0 24px; background: var(--signal); color: var(--on-signal); font-size: 16px; font-weight: 600; border-radius: 2px; }
+.button.plain { background: none; border: 1px solid currentColor; padding: 0 22px; font-weight: 400; color: inherit; }
+.card .button.plain { background: var(--ink); }
+.buttons { display: flex; gap: 12px; align-items: center; }
+.home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--ink); border: 1px solid var(--line); border-radius: 2px; font-family: var(--small); font-weight: var(--small-weight); font-size: 18px; color: var(--ground); }
+.letter { flex: none; width: 44px; height: 44px; background: var(--signal); color: var(--on-signal); display: flex; align-items: center; justify-content: center; font-family: var(--small); font-size: 26px; font-weight: var(--letter-weight); }
+.year { color: var(--ground); }
+.diamonds { display: inline-flex; gap: 5px; }
+.diamonds i { width: 8px; height: 8px; border: 1.5px solid currentColor; transform: rotate(45deg); }
+.diamonds i.on { background: currentColor; border: 0; }
+.tri { display: inline-block; width: 0.72em; height: 0.62em; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.tri.down { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.tickmark { display: inline-block; width: 2px; height: 12px; background: var(--mark); flex: none; }
+
+/* spoken lines */
+.hand { display: block; }
+.hand .w { display: inline-block; white-space: nowrap; }
+.hand .w > span { display: inline-block; }
+.slip { display: block; padding: 12px 14px; }
+.english { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; margin-top: 8px; }
+.spoken-label { display: block; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+.choice .spoken-label { color: var(--dim); }
+.codex .spoken-label { color: var(--dim-paper); }
+.spoken { display: block; font-size: 16px; line-height: 1.4; }
+.line-picture { width: 100%; height: auto; border: 1px solid var(--line); }
+.pictured .english { margin-top: 0; }
+.label [lang="zh-Hant"] { letter-spacing: 0.06em; font-size: 13px; font-weight: 600; }
+
+/* the stage */
+.screen { position: relative; min-height: 100vh; min-height: 100svh; background: var(--ink); isolation: isolate; }
+.scene { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.layer { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+/* at rest (--pan 0) each layer lies exactly as on the board; as it moves, --grow widens it just enough to keep its edges off screen */
+.layer.l2 { transform: translateX(calc(var(--pan, 0) * 3px)) scale(calc(1 + var(--grow, 0) / 2)); }
+.layer.l3 { transform: translateX(calc(var(--pan, 0) * 6px)) scale(calc(1 + var(--grow, 0))); }
+.layer.l2, .layer.l3 { transform-origin: 50% 100%; transition: transform 0.6s ease-out; will-change: transform; }
+.layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* forces */
+.forces { background: var(--ground); color: var(--ink); border: 1px solid var(--ink); border-radius: 2px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.forces header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.forces .key { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--dim-paper); }
+.forces ul { display: flex; flex-direction: column; gap: 12px; }
+.force { display: grid; grid-template-columns: 30px 1fr 34px; column-gap: 10px; align-items: center; }
+.force .mid { display: grid; grid-template: "name side" auto "track track" auto / 1fr auto; gap: 5px 8px; align-items: start; }
+.force .icon { width: 30px; height: 30px; background: var(--ink); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+.force .icon img { width: 22px; height: 22px; }
+.force .name { grid-area: name; font-size: 14px; line-height: 1.1; }
+.force .side { grid-area: side; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); white-space: nowrap; }
+.force .value { font-family: var(--small); font-weight: var(--value-weight, var(--small-weight)); font-size: 24px; text-align: right; }
+.track { grid-area: track; position: relative; display: block; height: 8px; background: var(--track); }
+.track .fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--gauge); }
+/* the mark is 2 px wide; inside the bar some settings give it a paper edge, as on the trial board */
+.track .tick { position: absolute; top: -3px; width: 4px; margin-left: -1px; height: calc(100% + 6px); background: linear-gradient(var(--mark), var(--mark)) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--mark-edge), var(--mark-edge)) 0 50% / 4px calc(100% - 6px) no-repeat; }
+.legend { display: none; }
+.forces.f-reckoning { border: 1px solid var(--ink); background: none; padding: 16px 18px 18px; }
+.forces.f-reckoning .icon { display: none; }
+.forces.f-reckoning .force { grid-template-columns: 1fr 40px; column-gap: 12px; }
+.forces.f-reckoning .name { font-size: 15px; }
+.forces.f-reckoning .side { font-size: 12px; }
+.forces.f-reckoning .value { font-size: 26px; }
+
+/* movement */
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes step-forward { from { transform: translateY(-12px); } }
+@keyframes swap-in { from, 49% { opacity: 0; } 51%, to { opacity: 1; } }
+@keyframes swap-out { from, 49% { opacity: 1; } 51%, to { opacity: 0; } }
+@keyframes slide { from { transform: translateX(calc(100% + 40px)); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(0deg); } }
+@keyframes smoke { to { transform: skewX(-3deg); } }
+@keyframes light { to { opacity: 0.45; } }
+.weather { will-change: transform, opacity; }
+.weather.smoke { transform-origin: 35.3% 57.6%; animation: smoke 40s ease-in-out infinite alternate; }
+.weather.light { animation: light 9s ease-in-out infinite alternate; }
+.settled * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .layer.l2, .layer.l3 { transform: none; }
+}
+
+/* 1 ATLAS */
+[data-view="atlas"] body { background: var(--ink); }
+.atlas { min-height: 100vh; min-height: 100svh; background: linear-gradient(var(--top), var(--ink)); padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 22px; }
+.atlas header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.atlas .head { display: flex; align-items: baseline; gap: 26px; }
+.atlas h1 { font-family: 'UnifrakturCook', 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: 700; font-size: 72px; line-height: 0.95; letter-spacing: 0.01em; }
+.atlas header .label { color: var(--dim); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 28px; }
+.tile { display: flex; flex-direction: column; gap: 10px; color: var(--ground); }
+.frame { position: relative; display: block; aspect-ratio: 319 / 207; border: 10px solid var(--wood); box-shadow: 0 0 0 2px var(--gilt); overflow: hidden; background: var(--ink); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.when { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.tile .year { font-family: 'Bodoni Moda', Didot, serif; font-size: 30px; line-height: 1; }
+.tile .place { font-size: 18px; }
+.tile .event { font-size: 13.5px; color: var(--dim); }
+.tile[href]:hover .frame, .tile[href]:focus-visible .frame { box-shadow: 0 0 0 2px var(--label); }
+.tile[href]:hover .place, .tile[href]:focus-visible .place { font-weight: 600; }
+.tile[aria-disabled] { cursor: default; }
+@media (max-width: 1180px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .atlas { padding: 20px 16px 28px; gap: 16px; }
+  .atlas header { padding-bottom: 12px; }
+  .atlas .head { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .atlas h1 { font-size: 52px; }
+  .tiles { gap: 20px 14px; }
+  .tile { gap: 7px; }
+  .frame { aspect-ratio: 172 / 118; border-width: 6px; }
+  .when { gap: 8px; }
+  .tile .year { font-size: 24px; }
+  .tile .place { font-size: 15px; }
+}
+
+/* 2 COVER */
+.screen .ui { position: relative; min-height: 100vh; min-height: 100svh; }
+.cover .ui { padding: 36px 40px 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.cover.right .cover-card { align-self: flex-end; }
+.cover-card { width: var(--side); max-width: 100%; max-height: calc(100svh - 148px); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 12px; }   /* what does not fit scrolls inside the introduction */
+.cover-card > * { flex: none; }
+.cover-card .title { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.cover-card h1 { font-family: var(--display); font-weight: var(--city-weight, var(--display-weight)); font-size: var(--city, 84px); line-height: 0.92; }
+.cover-card .year { font-family: var(--display); font-weight: var(--city-weight, var(--display-weight)); font-size: var(--city-year, 44px); line-height: 1; }
+.cover-card .title.native { align-items: flex-end; gap: 18px; flex-wrap: nowrap; }
+.cover-card .own { flex: none; white-space: nowrap; font-size: 84px; line-height: 0.95; }
+.cover-card .own > span { font-weight: 700; }
+.cover-card .latin { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; }
+.cover-card .latin .year { font-size: 40px; }
+.cover-card .latin h1 { font-size: 24px; line-height: 1.1; }
+/* a name of several words and the year run on as one text */
+.cover-card .title.run { display: block; }
+.cover-card .title.run h1 { display: inline; line-height: 1; }
+.cover-card .title.run .year { white-space: nowrap; margin-left: 10px; }
+.cover.own-name .button { padding: 0 22px; }
+.cover.own-name .button.plain { padding: 0 20px; }
+.cover-card .intro { flex: 0 1 auto; font-size: 16px; line-height: 1.45; min-height: 70px; overflow-y: auto; }
+.cover-card .tags { font-size: 12.5px; color: var(--dim); }
+.cover-card .buttons { padding-top: 4px; }
+
+/* 3 STANCE */
+.stance .ui { padding: 36px 40px 44px; min-height: max(100svh, 700px); }
+.stance .top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }   /* a long card lies over the figures */
+.stance-head { width: var(--side); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+.stance-head .title { display: flex; align-items: baseline; gap: 14px; }
+.stance-head .year { font-family: var(--display); font-weight: var(--city-weight, var(--display-weight)); font-size: var(--stance-year); line-height: 0.95; }
+.stance-head h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--stance-who); line-height: 1.1; }
+.stance-head p { font-size: 14.5px; line-height: 1.42; color: var(--soft); }
+.stance-card { width: var(--side); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px; }
+.stance-card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stance-card .lev { display: flex; align-items: center; gap: 8px; }
+.stance-card .lev i { width: 9px; height: 9px; }
+.stance-card h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--stance-name); line-height: 1.1; }
+.stance-card .who { font-size: 16px; line-height: 1.45; }
+.stance-card .buttons { padding-top: 4px; }
+.stance .figures { position: absolute; left: 60px; right: 60px; bottom: 44px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.stance .one { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.figure { width: min(215px, 100%); height: auto; aspect-ratio: 1 / 2; cursor: pointer; }
+.one .figure { --tall: clamp(240px, calc(100svh - 470px), 430px); height: var(--tall); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
+.one.on .figure { height: calc(var(--tall) + 40px); }
+.pick { width: 100%; min-height: 56px; background: var(--ink); color: var(--ground); border: 1px solid var(--line); border-radius: 2px; padding: 8px 12px; font-size: 15px; line-height: 1.2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.pick[aria-pressed="true"] { background: var(--ground); color: var(--ink); border: 2px solid var(--signal); font-weight: 600; }
+
+/* 4 CHAPTER */
+.chapter .ui { padding: 36px 40px 0; display: flex; flex-direction: column; gap: 16px; }
+.chapter .top { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 17px; align-items: start; }
+.captions { display: grid; grid-template-columns: 296px repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.chapter-title { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+.chapter-title h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: 32px; line-height: 1.08; }
+.chapter-title .ask { font-size: 14px; color: var(--dim); font-weight: 600; }
+.caption { padding: 11px 14px 12px; font-size: 14.5px; line-height: 1.4; animation: arrive 0.3s ease-out calc(0.4s * (var(--turn) + 1)) backwards; }
+.choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: end; }
+.speaker-place { display: flex; align-items: flex-end; --at: calc(1.8s + 0.7s * var(--turn)); }
+.npc { position: relative; flex: none; width: 200px; height: 400px; margin-right: -14px; animation: step-forward 0.5s ease-out var(--at) backwards; }
+.npc img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.npc .neutral { opacity: 0; animation: swap-out 0.5s linear var(--at) backwards; }
+.npc .urging { animation: swap-in 0.5s linear var(--at) backwards; }
+.choice { position: relative; flex: 1; min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.choice .top { display: flex; gap: 12px; align-items: flex-start; }
+.choice .vignette { width: 112px; height: 84px; border: 1px solid var(--line); }
+.choice .option { font-family: var(--small); font-weight: var(--small-weight); font-size: 21px; line-height: 1.15; }
+.choice .speaker { color: var(--label); }
+.choice .line { display: block; border-top: 1px solid var(--line); padding-top: 8px; animation: fade 0.5s ease-out calc(var(--at) + 0.25s) backwards; }
+.choice .english { color: var(--soft); }
+.choice .line.pictured { display: flex; flex-direction: column; gap: 10px; border: 0; padding-top: 2px; }
+.choice .line-picture { max-width: 300px; }   /* as on the lines boards */
+.choice:hover, .choice:focus-visible { border-color: var(--ground); }
+.foot { margin: 0 -40px; min-height: 36px; background: var(--ink); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--dim); padding: 4px 16px; }
+.chapter .choices { margin-top: auto; }
+
+/* 5 CODEX */
+.veil { position: fixed; inset: 0; z-index: 20; background: var(--veil); animation: fade 0.28s ease-out; overflow: hidden; }
+.codex-open .screen .ui { visibility: hidden; }
+.veil .big { position: absolute; left: 17.36vw; bottom: 24px; width: auto; height: min(640px, 71.1svh); aspect-ratio: 1 / 2; pointer-events: none; }
+.codex { position: absolute; right: 40px; top: 28px; bottom: 28px; width: 640px; background: var(--ground); color: var(--ink); border-radius: 2px; box-shadow: -18px 0 60px var(--shade); display: flex; animation: slide 0.28s ease-out; }
+.spine { flex: none; width: 22px; background: var(--spine); border-right: 1px dashed var(--rule-paper); }
+.sheet { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.band { display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; border-bottom: 2px solid var(--ink); }
+.codex .scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 32px 16px; display: flex; flex-direction: column; gap: 16px; }
+.codex .scroll > * { flex: none; }
+.codex .sheet > .buttons { padding: 0 32px 24px; }
+.codex .scroll[tabindex] + .buttons { padding-top: 12px; border-top: 1px solid var(--rule-paper); }   /* an entry that scrolls: the phone board's line above the buttons */
+.codex .head { display: flex; gap: 16px; align-items: center; }
+.codex h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: 30px; line-height: 1.1; }
+.codex .said { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule-paper); border-bottom: 1px solid var(--rule-paper); }
+.codex .said > img:first-child { flex: none; width: 64px; height: 64px; object-fit: cover; background: var(--bust); border: 1px solid var(--ink); }
+.codex .said > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; --hand: 0.923; color: var(--hand-paper); }
+.codex .said .name { color: var(--accent); }
+.codex .said .pictured { display: flex; gap: 14px; align-items: center; padding-top: 4px; }
+.codex .said .line-picture { flex: none; width: auto; height: 104px; border-color: var(--ink); }
+.codex .said .vignette { flex: none; margin-left: auto; width: 96px; height: 72px; border: 1px solid var(--ink); }
+.codex section { display: flex; flex-direction: column; gap: 6px; }
+.codex section h2 { color: var(--dim-paper); }
+.codex section h2 .diamonds { margin-left: 8px; color: var(--ink); }
+.codex section p { font-size: 16px; line-height: 1.5; }
+.preview { display: grid; grid-template-columns: 170px 1fr 84px; column-gap: 14px; row-gap: 10px; align-items: center; font-size: 14.5px; padding-top: 4px; }
+.preview .track { grid-area: auto; height: 10px; }
+.preview .gain { position: absolute; top: 0; height: 100%; background: var(--gain); }
+.preview .lost { position: absolute; top: 0; height: 100%; border: 1px dashed var(--gauge); }
+.preview .num { text-align: right; white-space: nowrap; }
+.codex section p.keys { display: flex; gap: 18px; font-size: 11.5px; line-height: normal; color: var(--dim-paper); padding-top: 4px; }
+.keys span { display: flex; align-items: center; gap: 6px; }
+.keys i { display: inline-block; width: 16px; height: 8px; }
+.keys i { outline: var(--key-edge, 0px) solid var(--track); background: var(--key-ground, none); }
+.keys .gain { background: var(--gain); }
+.keys .loss, .keys .lost { border: 1px dashed var(--gauge); }
+.watch { display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; }
+.watch li { display: flex; gap: 12px; align-items: flex-start; }
+.watch .icon { flex: none; width: 30px; height: 30px; background: var(--ink); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+.watch .icon img { width: 22px; height: 22px; }
+@media (max-width: 1080px) { .veil .big { display: none; } .codex { left: 40px; width: auto; max-width: 640px; margin-left: auto; } }
+
+/* 6 MEANWHILE */
+.meanwhile { background: var(--night); }
+.meanwhile .scene.after { animation: fade 1.2s ease-in-out; }
+.meanwhile .ui { padding: 36px 40px 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.meanwhile .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.meanwhile .forces { width: 304px; }
+.decision { width: 348px; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
+.decision .what { display: flex; gap: 12px; align-items: flex-start; }
+.decision .letter { width: 36px; height: 36px; font-size: 22px; }
+.decision h1 { font-family: var(--small); font-weight: var(--small-weight); font-size: 22px; line-height: 1.15; }
+.decision .change { font-size: 14px; color: var(--dim); }
+.decision .change .one { white-space: nowrap; }
+.meanwhile .low { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.slip-news { width: 600px; min-height: 240px; margin: 0 0 32px 24px; background: var(--ground); color: var(--ink); padding: 18px 28px 22px; transform: rotate(-1.4deg); box-shadow: 0 18px 50px var(--shade-slip); display: flex; flex-direction: column; gap: 10px; animation: drop 0.45s ease-out 1.2s backwards; }
+.slip-news h2 { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0 7px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--small); font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: var(--letter-weight); text-align: center; }
+.slip-news .dia { flex: none; width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); }
+.slip-news p { font-size: 17px; line-height: 1.48; text-align: justify; hyphens: auto; }
+.meanwhile .go { flex: none; min-height: 52px; padding: 0 28px; font-size: 17px; max-width: 420px; }
+
+/* 7 RECKONING */
+.reckoning { color: var(--ink); background: var(--ground); min-height: 100vh; }
+.plate { position: relative; height: 43.06vw; min-height: 480px; overflow: hidden; background: var(--ink); }
+.plate > img { position: absolute; left: 50%; top: 0; width: max(100%, 960px); aspect-ratio: 2; transform: translateX(-50%); object-fit: cover; object-position: 50% 70%; }
+.verdict { position: absolute; left: 56px; bottom: 44px; width: 560px; max-width: calc(100% - 112px); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+.verdict h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: 58px; line-height: 1; }
+.card > .stamp { align-self: flex-start; border: 2px solid var(--ground); padding: 5px 12px; color: var(--ground); transform: rotate(-2deg); }
+.reckoning .body { padding: 56px 56px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 64px; align-items: start; max-width: 1440px; margin: 0 auto; }
+.reckoning .main { display: flex; flex-direction: column; gap: 40px; }
+.reckoning .lead { font-size: 22px; line-height: 1.5; }
+.reckoning .main section { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--ink); padding-top: 18px; }
+.reckoning .main section.room, .reckoning .main section.alts { gap: 10px; }
+.reckoning .main section.causes { gap: 14px; }
+.reckoning .body .label { color: var(--accent); }
+.reckoning .forces .label { color: var(--ink); }
+.reckoning .main h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: 30px; line-height: 1.15; }
+.reckoning .main section p, .reckoning .main li { font-size: 17px; line-height: 1.6; }
+.reckoning .main ol.alts { list-style: decimal; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.roombar { height: 14px; background: var(--track); display: flex; }
+.roombar i { background: var(--gauge); }
+.roomkey { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--dim-paper); }
+.drivers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
+.drivers > div { display: flex; flex-direction: column; gap: 4px; }
+.drivers h3 { font-size: 18px; font-weight: 600; }
+.reckoning .main .drivers p { font-size: 16px; line-height: 1.55; }
+.reckoning aside { display: flex; flex-direction: column; gap: 28px; }
+.endings { display: flex; flex-direction: column; gap: 12px; }
+.endings h2 { font-family: var(--small); font-weight: var(--heading-weight); font-size: 24px; line-height: 1.15; }
+.reckoning aside .ends { display: flex; flex-direction: column; gap: 12px; }
+.reckoning aside .ends > div { border-top: 1px solid var(--rule-paper); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; color: var(--dim-paper); }
+.reckoning aside .ends > div.on { border-top: 2px solid var(--ink); color: var(--ink); }
+.reckoning aside .ends strong { font-size: 16px; }
+.reckoning aside .ends span { font-size: 14.5px; line-height: 1.5; }
+.reckoning .go { display: flex; flex-direction: column; gap: 10px; }
+.reckoning .go .button { padding: 6px 20px; }
+.reckoning .caution { font-size: 13.5px; line-height: 1.5; color: var(--dim-paper); }
+@media (max-width: 1080px) { .reckoning .body { grid-template-columns: minmax(0, 1fr); row-gap: 40px; } }
+
+/* between the two reference sizes */
+@media (max-width: 1280px) {
+  .chapter .ui { padding: 24px 24px 0; }
+  .foot { margin: 0 -24px; }
+  .captions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chapter-title { grid-column: 1 / -1; }
+  .speaker-place { flex-direction: column; align-items: center; }
+  .npc { width: 130px; height: 260px; margin: 0 0 -24px; }
+  .choice { width: 100%; }
+}
+@media (max-width: 960px) {
+  .chapter .top { grid-template-columns: minmax(0, 1fr); }
+  .stance .top { flex-direction: column; }
+  .stance-head, .stance-card { width: 100%; max-width: 560px; }
+  .stance .ui { min-height: max(100svh, 960px); }
+  .stance .figures { left: 16px; right: 16px; gap: 8px; }
+  .meanwhile .low { flex-direction: column; align-items: stretch; }
+  .slip-news { width: auto; min-height: 0; margin: 0; }
+  .meanwhile .go { max-width: none; }
+}
+
+/* PHONE, 390 by 844 */
+@media (max-width: 700px) {
+  .home { min-height: 44px; padding: 0 14px; font-size: 17px; }
+  .cover .ui { padding: 12px; }
+  .cover-card, .cover.right .cover-card { width: 100%; max-height: calc(100svh - 92px); align-self: stretch; padding: 16px 18px 18px; gap: 10px; }
+  .cover-card .title { gap: 14px; }
+  .cover-card h1 { font-size: var(--city-phone, 62px); }
+  .cover-card .year { font-size: var(--city-year-phone, 34px); }
+  .cover-card .title.native { gap: 14px; }
+  .cover-card .own { font-size: 62px; }
+  .cover-card .latin .year { font-size: 30px; }
+  .cover-card .latin h1 { font-size: 20px; }
+  .cover-card .intro { font-size: 15.5px; line-height: 1.42; max-height: 27svh; }
+  .cover-card .buttons { gap: 10px; padding-top: 2px; }
+  .cover-card .button:first-child, .stance-card .button:first-child, .codex .buttons .button:first-child { flex: 1; }
+  .cover-card .button, .stance-card .button { padding: 0 20px; }
+  .cover-card .button:first-child { padding: 4px 12px; line-height: 1.2; }
+
+  .stance .ui { padding: 12px; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .stance-head { width: 100%; max-width: none; padding: 11px 14px 12px; }
+  .stance-head .title { gap: 12px; }
+  .stance-head .year { font-size: 40px; }
+  .stance-head h1 { font-family: var(--small); font-weight: var(--heading-weight); font-size: 23px; line-height: 1.1; }
+  .stance .figures { inset: 0; display: block; pointer-events: none; overflow: hidden; }
+  .figure { position: absolute; height: auto; cursor: default; }
+  .figure.here { width: 250px; left: 50%; margin-left: -123px; top: 136px; }
+  .figure.prev, .figure.next { width: 186px; top: 258px; opacity: 0.6; }
+  .figure.prev { left: -104px; }
+  .figure.next { left: auto; right: -100px; }
+  .stance .bottom { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+  .steps { display: flex; justify-content: space-between; align-items: center; }
+  .step { width: 48px; height: 48px; background: var(--ink); color: var(--ground); border: 1px solid var(--line); border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+  .steps .count { background: var(--ink); border: 1px solid var(--line); border-radius: 2px; padding: 6px 12px; font-size: 13px; }
+  .stance-card { width: 100%; max-width: none; padding: 14px 16px 16px; gap: 8px; }
+  .stance-card .lev i { width: 8px; height: 8px; }
+  .stance-card h2 { font-family: var(--small); font-weight: var(--heading-weight); font-size: 25px; line-height: 1.1; }
+  .stance-card .who { font-size: 15.5px; line-height: 1.42; }
+  .stance-card .buttons { gap: 10px; padding-top: 2px; }
+
+  .chapter .ui { padding: 12px; gap: 8px; justify-content: flex-start; }
+  .chapter-title { padding: 12px 14px 13px; gap: 4px; }
+  .chapter-title h1 { font-size: 30px; line-height: 1.05; }
+  .forces.f-chapter, .forces.f-meanwhile { padding: 9px 12px 10px; gap: 6px; }
+  .forces.f-chapter { position: sticky; top: 8px; z-index: 5; }
+  .forces.f-chapter header, .forces.f-meanwhile header, .forces.f-chapter .icon, .forces.f-meanwhile .icon, .forces.f-chapter .side { display: none; }
+  .forces.f-chapter ul, .forces.f-meanwhile ul { display: grid; grid-template-columns: auto 1fr 26px; column-gap: 10px; row-gap: 6px; }
+  .forces.f-meanwhile ul { grid-template-columns: auto 1fr 44px 26px; column-gap: 8px; }
+  .forces.f-chapter .force, .forces.f-meanwhile .force, .forces.f-chapter .mid, .forces.f-meanwhile .mid { display: contents; }
+  .forces.f-chapter .name, .forces.f-meanwhile .name, .forces.f-chapter .track, .forces.f-meanwhile .track, .forces.f-meanwhile .side { grid-area: auto; }
+  .forces.f-chapter .name, .forces.f-meanwhile .name { font-size: 13px; align-self: center; }
+  .forces.f-chapter .track, .forces.f-meanwhile .track { height: 7px; align-self: center; }
+  .forces.f-chapter .value, .forces.f-meanwhile .value { font-size: 18px; line-height: 1.1; }
+  .forces.f-meanwhile .side { text-align: right; align-self: center; }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); }
+  .legend .tickmark { height: 11px; }
+  .pager { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 15px; line-height: 1.4; }
+  .pager .turn { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; line-height: normal; color: var(--dim); }
+  .pager .dots { display: flex; gap: 6px; }
+  .pager .dots i { width: 18px; height: 3px; background: var(--line); }
+  .pager .dots i.on { background: var(--ground); }
+  .card.ask { align-self: flex-start; padding: 6px 10px; font-size: 13.5px; color: var(--soft); font-weight: 600; }
+  .choices { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .choice { width: 100%; padding: 10px; display: grid; grid-template-columns: 60px 1fr 64px; column-gap: 10px; align-items: center; }
+  .bust { position: relative; display: block; width: 60px; height: 72px; }
+  .bust img { width: 60px; height: 72px; object-fit: cover; background: var(--bust); }
+  .bust .letter { position: absolute; left: -4px; top: -4px; width: 26px; height: 26px; font-size: 17px; }
+  .choice .words { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .choice .option { font-size: 17px; }
+  .choice .speaker { font-size: 11px; letter-spacing: 0.12em; color: var(--soft); }
+  .choice .line { border: 0; padding: 0; animation: none; --hand: 0.81; }
+  .choice .vignette { width: 64px; height: 48px; }
+
+  .codex-open .layer.l3 { visibility: hidden; }
+  .codex { left: 0; right: 0; top: 64px; bottom: 0; width: auto; max-width: none; border-radius: 2px 2px 0 0; box-shadow: 0 -14px 40px var(--shade); }
+  .spine { display: none; }
+  .band { padding: 10px 20px; }
+  .codex .scroll { padding: 16px 20px; gap: 13px; }
+  .codex .sheet > .buttons { gap: 10px; padding: 12px 20px 16px; border-top: 1px solid var(--rule-paper); }
+  .codex .head { gap: 12px; }
+  .codex .head .bust { flex: none; width: 52px; height: 60px; }
+  .codex .head .bust img { width: 52px; height: 60px; border: 1px solid var(--ink); }
+  .codex .head .letter { left: -5px; top: -5px; }
+  .codex h1 { font-family: var(--small); font-weight: var(--heading-weight); font-size: 22px; line-height: 1.12; }
+  .codex section { gap: 4px; }
+  .codex section p, .watch { font-size: 15px; line-height: 1.45; }
+  .preview { grid-template-columns: auto 1fr auto; column-gap: 10px; row-gap: 7px; font-size: 13.5px; padding-top: 3px; }
+  .preview .track { height: 8px; }
+  .preview .to, .codex section p.keys { display: none; }
+
+  .meanwhile .ui { padding: 12px 12px 16px; gap: 16px; }
+  .meanwhile .top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .meanwhile .forces { width: auto; }
+  .decision { width: auto; padding: 11px 14px 12px; gap: 6px; }
+  .decision .what { gap: 10px; }
+  .decision .letter { width: 28px; height: 28px; font-size: 18px; }
+  .decision h1 { font-size: 19px; }
+  .meanwhile .low { gap: 20px; }
+  .slip-news { margin: 0 8px; padding: 14px 18px 16px; transform: rotate(-1.2deg); box-shadow: 0 14px 40px var(--shade-slip); gap: 8px; }
+  .slip-news h2 { padding: 5px 0 6px; font-size: 14px; letter-spacing: 0.14em; }
+  .slip-news p { font-size: 15.5px; line-height: 1.45; text-align: left; hyphens: manual; }
+  .meanwhile .go { font-size: 16px; padding: 6px 16px; }
+
+  .plate { height: auto; min-height: 0; background: none; overflow: visible; }
+  .plate::before { content: ""; display: block; height: 300px; background: var(--ink); }
+  .plate > img { top: -40px; width: 720px; height: 360px; left: 50%; clip-path: inset(40px 0 20px 0); }
+  .reckoning { overflow-x: hidden; }
+  .verdict { position: relative; left: auto; bottom: auto; width: auto; max-width: none; margin: -56px 16px 0; padding: 16px 18px 18px; gap: 10px; }
+  .verdict h1 { font-size: 38px; }
+  .card > .stamp { padding: 4px 10px; }
+  .reckoning .body { padding: 24px 24px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+  .reckoning .lead { font-size: 17.5px; }
+  .reckoning .body > section.room { gap: 8px !important; }
+  .reckoning .body > section:not(.forces) { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ink); padding-top: 14px; }
+  .reckoning .body > section h2 { font-family: var(--small); font-weight: var(--heading-weight); font-size: 25px; line-height: 1.15; }
+  .reckoning .body > section:not(.forces) p { font-size: 16px; line-height: 1.55; }
+  .roombar { height: 12px; }
+  .roomkey { font-size: 12.5px; }
+  .forces.f-reckoning { padding: 12px 14px 14px; gap: 8px; }
+  .forces.f-reckoning ul { display: grid; grid-template-columns: auto 1fr 30px; column-gap: 10px; row-gap: 8px; }
+  .forces.f-reckoning header { align-items: center; line-height: 1.1; }
+  .forces.f-reckoning .key { line-height: 1.1; }
+  .forces.f-reckoning .tickmark { height: 11px; }
+  .forces.f-reckoning .force, .forces.f-reckoning .mid { display: contents; }
+  .forces.f-reckoning .name, .forces.f-reckoning .track, .forces.f-reckoning .value { grid-area: auto; align-self: center; }
+  .forces.f-reckoning .name { line-height: 1.1; }
+  .forces.f-reckoning .side { display: none; }
+  .forces.f-reckoning .name { font-size: 14px; }
+  .forces.f-reckoning .value { font-size: 19px; line-height: 1.1; }
+  .folds { display: flex; flex-direction: column; }
+  .folds details { border-top: 1px solid var(--ink); padding: 12px 0; }
+  .folds details:last-child { border-bottom: 1px solid var(--ink); }
+  .folds summary { cursor: pointer; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 2px; list-style: none; }
+  .folds summary::-webkit-details-marker { display: none; }
+  .folds summary .h { font-family: var(--small); font-weight: var(--small-weight); font-size: 23px; line-height: 1.15; }
+  .folds details > p, .folds details > ol { margin: 10px 0 4px; font-size: 16px; line-height: 1.55; }
+  .folds details > ol.alts { list-style: decimal; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .drivers { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 10px 0 4px; }
+  .drivers > div { gap: 3px; }
+  .drivers h3 { font-size: 17px; }
+  .drivers p { font-size: 15.5px; line-height: 1.52; }
+  .folds .ends { display: flex; flex-direction: column; gap: 10px; padding: 10px 0 4px; font-size: 15px; line-height: 1.5; }
+  .reckoning .go .button { padding: 6px 16px; }
+}
