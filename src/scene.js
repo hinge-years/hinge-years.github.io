@@ -1,8 +1,8 @@
 // The three-layer stage: markup, parallax, and the one weather loop a scene may have.
 
-import { esc } from "./format.js";
-import { scene as sceneOf } from "./catalogue.js";
-import { LOOKS } from "./looks.js";
+import { esc } from "./format.js?v=e2c7e49";
+import { scene as sceneOf } from "./catalogue.js?v=e2c7e49";
+import { LOOKS } from "./looks.js?v=e2c7e49";
 
 // cls: "day" under "after" on the Meanwhile screen; y: which part a wide, low window keeps
 export function stage(id, name, { cls = "", y = 100, hidden = false } = {}) {

@@ -1,18 +1,19 @@
 // Start, screen addresses, and everything a player can press.
 
-import { useContent, setting, stance } from "./content.js";
-import { useCatalogue, useHands, openSetting } from "./catalogue.js";
-import { play } from "./engine.js";
-import { parallax, weather } from "./scene.js";
-import { atlas } from "./screens/atlas.js";
-import { cover } from "./screens/cover.js";
-import { stanceScreen } from "./screens/stance.js";
-import { chapter } from "./screens/chapter.js";
-import { meanwhile } from "./screens/meanwhile.js";
-import { reckoning } from "./screens/reckoning.js";
-import { decision, settingEntry, stanceEntry } from "./screens/codex.js";
-import { T, S, fill } from "./strings.js";
-import { BUILT } from "./looks.js";
+import { useContent, setting, stance } from "./content.js?v=e2c7e49";
+import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=e2c7e49";
+import { play } from "./engine.js?v=e2c7e49";
+import { parallax, weather } from "./scene.js?v=e2c7e49";
+import { atlas } from "./screens/atlas.js?v=e2c7e49";
+import { cover } from "./screens/cover.js?v=e2c7e49";
+import { stanceScreen } from "./screens/stance.js?v=e2c7e49";
+import { chapter } from "./screens/chapter.js?v=e2c7e49";
+import { meanwhile } from "./screens/meanwhile.js?v=e2c7e49";
+import { reckoning } from "./screens/reckoning.js?v=e2c7e49";
+import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=e2c7e49";
+import { T, S, fill } from "./strings.js?v=e2c7e49";
+import { BUILT } from "./looks.js?v=e2c7e49";
+import { at } from "./release.js?v=e2c7e49";
 
 const app = document.getElementById("app");
 const narrow = matchMedia("(max-width: 700px)");
@@ -45,7 +46,7 @@ const SCREENS = { atlas, cover, stance: stanceScreen, chapter, meanwhile, reckon
 
 async function loadSetting(id) {
   openSetting(id);
-  const res = await fetch(`assets/${id}/hands.json`);
+  const res = await fetch(at(`assets/${id}/hands.json`));
   useHands(id, await res.json());
 }
 const loaded = new Map();
@@ -124,7 +125,7 @@ document.addEventListener("keydown", (ev) => {
 addEventListener("hashchange", () => show());
 narrow.addEventListener("change", () => show({ keep: true }));
 
-const [lines, index, events] = await Promise.all(["script/npc-lines.json", "assets/index.json", "script/events.json"].map((u) => fetch(u).then((r) => r.json())));
+const [lines, index, events] = await Promise.all(["script/npc-lines.json", "assets/index.json", "script/events.json"].map((u) => fetch(at(u)).then((r) => r.json())));
 /* global SCENARIOS */
 useContent(SCENARIOS, lines, events);
 useCatalogue(index);

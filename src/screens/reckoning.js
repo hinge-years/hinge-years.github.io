@@ -1,11 +1,11 @@
 // 7 Reckoning: b-Reckoning, b-Phone-Reckoning
 
-import { esc, inSentence, shortPlace } from "../format.js";
-import { outcome, room } from "../engine.js";
-import { picture, pictureAlt } from "../catalogue.js";
-import { panel } from "../forces.js";
-import { p } from "./parts.js";
-import { S, T, fill } from "../strings.js";
+import { esc, inSentence, shortPlace } from "../format.js?v=e2c7e49";
+import { outcome, room } from "../engine.js?v=e2c7e49";
+import { picture, pictureAlt } from "../catalogue.js?v=e2c7e49";
+import { panel } from "../forces.js?v=e2c7e49";
+import { p } from "./parts.js?v=e2c7e49";
+import { S, T, fill } from "../strings.js?v=e2c7e49";
 
 export function reckoning({ s, st, run, phone }) {
   const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;

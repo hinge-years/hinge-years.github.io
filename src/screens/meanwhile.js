@@ -1,10 +1,10 @@
 // 6 Meanwhile: b-Meanwhile, b-Phone-Meanwhile. Under the news, the chapter's events in parts (prompt 14, section 4).
 
-import { esc } from "../format.js";
-import { stage } from "../scene.js";
-import { panel, mark } from "../forces.js";
-import { letter } from "./parts.js";
-import { S, T, fill } from "../strings.js";
+import { esc } from "../format.js?v=e2c7e49";
+import { stage } from "../scene.js?v=e2c7e49";
+import { panel, mark } from "../forces.js?v=e2c7e49";
+import { letter } from "./parts.js?v=e2c7e49";
+import { S, T, fill } from "../strings.js?v=e2c7e49";
 
 // "Government authority ▼ 4 · Soviet radicalism ▲ 2 · War strain steady"; a weakened part's figures are rounded to whole points
 const figures = (s, d) => s.meters.map((m, j) => {

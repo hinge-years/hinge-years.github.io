@@ -1,14 +1,14 @@
 // 4 Chapter: b-Main with the narration in a row as on b-Wuchang-Chapter, b-Phone-Chapter
 
-import { esc, cards, inSentence, speakerName } from "../format.js";
-import { speakerFor } from "../content.js";
-import { picture, pictureAlt } from "../catalogue.js";
-import { stage } from "../scene.js";
-import { panel } from "../forces.js";
-import { line, isPicture } from "../speech.js";
-import { letter } from "./parts.js";
-import { S, T, fill } from "../strings.js";
-import { LOOKS } from "../looks.js";
+import { esc, cards, inSentence, speakerName } from "../format.js?v=e2c7e49";
+import { speakerFor } from "../content.js?v=e2c7e49";
+import { picture, pictureAlt } from "../catalogue.js?v=e2c7e49";
+import { stage } from "../scene.js?v=e2c7e49";
+import { panel } from "../forces.js?v=e2c7e49";
+import { line, isPicture } from "../speech.js?v=e2c7e49";
+import { letter } from "./parts.js?v=e2c7e49";
+import { S, T, fill } from "../strings.js?v=e2c7e49";
+import { LOOKS } from "../looks.js?v=e2c7e49";
 
 export function chapter({ s, st, run, ch, phone }) {
   const c = s.chapters[ch];

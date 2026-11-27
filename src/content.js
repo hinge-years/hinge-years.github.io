@@ -1,7 +1,7 @@
 // The game text, handed in once at the start: script/data.js and script/npc-lines.json, as they stand,
 // and script/events.json, which splits each chapter's events into parts and adds the path conditions (prompt 14).
 
-import { withEvents } from "./engine.js";
+import { withEvents } from "./engine.js?v=e2c7e49";
 
 let scenarios = [];
 let spoken = {};

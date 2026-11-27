@@ -1,5 +1,5 @@
 // Interface labels. None of these is game text: each one stands on a design board, or, where no board
-// shows it, in the first playable version, or in the author's own words in a prompt (prompt 14).
+// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 and 15).
 // test/strings.test.mjs checks that. {name} marks a value from the data.
 
 export const S = {
@@ -7,7 +7,7 @@ export const S = {
   wordmark: "Hinge Years",
   tagline: "A game of revolutions",
   span: "Eight settings · 1688 to 1917",
-  codex: "Codex",
+  codex: "Dossier",                    // prompt 15: the reader-facing name of the codex
   decision: "Decision",
   stance: "Stance",
   stanceIntro: "Each stance carries its own interests and its own reach. Open one to read who these people were and what became of them, then decide.",
@@ -16,7 +16,7 @@ export const S = {
   nextStance: "Next stance",
   forces: "Balance of forces",
   start: "start",
-  footNote: "Selecting a course opens its codex entry. Nothing is decided until you confirm there.",
+  footNote: "Selecting a course opens its dossier. Nothing is decided until you confirm there.",   // prompt 15
   background: "Background",
   choiceMatters: "How this choice matters",
   withGrain: "With the grain of your position",

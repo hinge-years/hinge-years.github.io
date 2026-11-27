@@ -1,10 +1,10 @@
 // 1 Atlas: b-Atlas, b-Phone-Atlas
 
-import { esc, nativeName } from "../format.js";
-import { settings } from "../content.js";
-import { scene } from "../catalogue.js";
-import { S } from "../strings.js";
-import { BUILT } from "../looks.js";
+import { esc, nativeName } from "../format.js?v=e2c7e49";
+import { settings } from "../content.js?v=e2c7e49";
+import { scene } from "../catalogue.js?v=e2c7e49";
+import { S } from "../strings.js?v=e2c7e49";
+import { BUILT } from "../looks.js?v=e2c7e49";
 
 export function atlas({ phone }) {
   const tiles = settings().map((s) => {

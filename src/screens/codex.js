@@ -1,14 +1,14 @@
-// 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance.
+// 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance. Readers see it as the dossier (prompt 15).
 
-import { esc, inSentence, shortPlace, speakerName } from "../format.js";
-import { grain, preview } from "../engine.js";
-import { speakerFor } from "../content.js";
-import { picture } from "../catalogue.js";
-import { previewBars } from "../forces.js";
-import { line, isPicture } from "../speech.js";
-import { diamonds, leverageWord, letter, p } from "./parts.js";
-import { S, T, fill } from "../strings.js";
-import { LOOKS } from "../looks.js";
+import { esc, inSentence, shortPlace, speakerName } from "../format.js?v=e2c7e49";
+import { grain, preview } from "../engine.js?v=e2c7e49";
+import { speakerFor } from "../content.js?v=e2c7e49";
+import { picture } from "../catalogue.js?v=e2c7e49";
+import { previewBars } from "../forces.js?v=e2c7e49";
+import { line, isPicture } from "../speech.js?v=e2c7e49";
+import { diamonds, leverageWord, letter, p } from "./parts.js?v=e2c7e49";
+import { S, T, fill } from "../strings.js?v=e2c7e49";
+import { LOOKS } from "../looks.js?v=e2c7e49";
 
 const part = (h, body) => `<section><h2 class="label">${esc(h)}</h2>${body}</section>`;
 const frame = (kind, body, go, big = "") => `<div class="veil" data-act="close-veil">${big}
@@ -43,10 +43,12 @@ export function settingEntry({ s }) {
   return frame(S.setting, body, `<a class="button" href="#/${s.id}/stance">${esc(fill(T.enter, { place: shortPlace(s.place), year: s.year }))}</a>`);
 }
 
-export function stanceEntry({ s }, k) {
+// on phones the stance screen hides its introduction, so the sentence that a stance is a shared position opens
+// "Who you are" here instead, as a paragraph like the leverage note (prompt 15); wide screens show it on the stance screen
+export function stanceEntry({ s, phone }, k) {
   const st = s.ids.find((x) => x.k === k);
   const body = `<div class="head"><h1 id="codex-title" tabindex="-1">${esc(st.n)}</h1></div>`
-    + part(S.whoYouAre, p(st.d)) + part(S.positionMatters, p(st.pos))
+    + part(S.whoYouAre, (phone ? p(S.stanceIsAPosition) : "") + p(st.d)) + part(S.positionMatters, p(st.pos))
     + `<section><h2 class="label">${fill(T.leverage, { word: leverageWord(st) })} ${diamonds(st)}</h2>${p(S.leverageText)}</section>`
     + part(S.became, p(st.fate));
   return frame(S.stance, body, `<a class="button" href="#/${s.id}/${st.k}/0/chapter">${S.takeStance}</a>`,
