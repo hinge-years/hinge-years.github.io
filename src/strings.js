@@ -1,5 +1,6 @@
 // Interface labels. None of these is game text: each one stands on a design board, or, where no board
-// shows it, in the first playable version. test/strings.test.mjs checks that. {name} marks a value from the data.
+// shows it, in the first playable version, or in the author's own words in a prompt (prompt 14).
+// test/strings.test.mjs checks that. {name} marks a value from the data.
 
 export const S = {
   // boards
@@ -60,6 +61,10 @@ export const S = {
   record: "What the record shows",
   roomTide: "Your course stayed close to the record. Most of the movement came from events no single person controlled.",
   roomLeft: "Your course left the record. In this model that takes consistent decisions from a position with enough reach, which is itself a claim about how much individuals of your kind could alter.",
+  // prompt 14, section 4 (the author, 27 November 2026)
+  eventAsRecorded: "As in the record",
+  eventWeakenedCarried: "In the record, people in your position made this event. You chose another course, so it is weaker here.",
+  stanceIsAPosition: "A stance stands for a position that many people shared. Each course you choose stands for what people in that position did together.",
 };
 
 export const LEVERAGE = ["slight", "limited", "moderate", "considerable"];
@@ -85,6 +90,8 @@ export const T = {
   redMark: "red mark: where each force started ({list})",
   // first version
   gauge: "{name}: {v} of 100, started at {s}",
+  // prompt 14, section 4
+  eventWeakenedByCourse: "Weakened by an earlier course: {course}",
 };
 
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);

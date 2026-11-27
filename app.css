@@ -1186,6 +1186,13 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .slip-news h2 { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0 7px; display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--small); font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: var(--letter-weight); text-align: center; }
 .slip-news .dia { flex: none; width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); }
 .slip-news p { font-size: 17px; line-height: 1.48; text-align: justify; hyphens: auto; }
+/* the chapter's events in parts (prompt 14): name, figures after weakening, and whether a course weakened it */
+.slip-news .parts { list-style: none; margin: 2px 0 0; padding: 10px 0 0; border-top: 1px solid var(--rule-paper); display: flex; flex-direction: column; gap: 9px; }
+.slip-news .parts li { display: flex; flex-direction: column; gap: 1px; }
+.slip-news .parts .name { font-size: 15px; line-height: 1.3; font-weight: 600; }
+.slip-news .parts .figs, .slip-news .parts .note { font-size: 13px; line-height: 1.4; color: var(--dim-paper); }
+.slip-news .parts .figs .one { white-space: nowrap; }
+.slip-news .parts .weak .note { color: var(--accent); font-weight: 600; }
 .meanwhile .go { flex: none; min-height: 52px; padding: 0 28px; font-size: 17px; max-width: 420px; }
 
 /* 7 RECKONING */
@@ -1347,6 +1354,9 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .slip-news { margin: 0 8px; padding: 14px 18px 16px; transform: rotate(-1.2deg); box-shadow: 0 14px 40px var(--shade-slip); gap: 8px; }
   .slip-news h2 { padding: 5px 0 6px; font-size: 14px; letter-spacing: 0.14em; }
   .slip-news p { font-size: 15.5px; line-height: 1.45; text-align: left; hyphens: manual; }
+  .slip-news .parts { gap: 8px; padding-top: 8px; }
+  .slip-news .parts .name { font-size: 14.5px; }
+  .slip-news .parts .figs, .slip-news .parts .note { font-size: 12.5px; }
   .meanwhile .go { font-size: 16px; padding: 6px 16px; }
 
   .plate { height: auto; min-height: 0; background: none; overflow: visible; }

@@ -1,10 +1,16 @@
-// The game text, handed in once at the start: script/data.js and script/npc-lines.json, as they stand.
+// The game text, handed in once at the start: script/data.js and script/npc-lines.json, as they stand,
+// and script/events.json, which splits each chapter's events into parts and adds the path conditions (prompt 14).
+
+import { withEvents } from "./engine.js";
 
 let scenarios = [];
 let spoken = {};
 
-export function useContent(data, lines) {
-  scenarios = data;
+export function useContent(data, lines, events) {
+  scenarios = data.map((s) => {
+    if (!events[s.id]) throw new Error(`no events for ${s.id}`);
+    return withEvents(s, events[s.id]);
+  });
   spoken = lines.settings;
 }
 export const settings = () => scenarios;

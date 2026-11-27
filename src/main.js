@@ -124,9 +124,9 @@ document.addEventListener("keydown", (ev) => {
 addEventListener("hashchange", () => show());
 narrow.addEventListener("change", () => show({ keep: true }));
 
-const [lines, index] = await Promise.all(["script/npc-lines.json", "assets/index.json"].map((u) => fetch(u).then((r) => r.json())));
+const [lines, index, events] = await Promise.all(["script/npc-lines.json", "assets/index.json", "script/events.json"].map((u) => fetch(u).then((r) => r.json())));
 /* global SCENARIOS */
-useContent(SCENARIOS, lines);
+useContent(SCENARIOS, lines, events);
 useCatalogue(index);
 parallax(document.documentElement);
 show();

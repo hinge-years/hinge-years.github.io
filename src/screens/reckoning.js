@@ -8,7 +8,7 @@ import { p } from "./parts.js";
 import { S, T, fill } from "../strings.js";
 
 export function reckoning({ s, st, run, phone }) {
-  const out = outcome(s, run.values), hist = s.outcomes.find((o) => o.hist), a = s.analysis;
+  const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;
   const r = room(run.log);
   const roomText = out.hist ? (r.percent < 40 ? S.roomTide : S.roomSame) : S.roomLeft;
   const sec = (label, title, body, cls = "") => `<section${cls ? ` class="${cls}"` : ""}><div class="label">${label}</div>${title ? `<h2>${esc(title)}</h2>` : ""}${body}</section>`;

@@ -675,7 +675,7 @@ const SCENARIOS = [
           m: "Foreign money and arms could have won the war for the shogunate. Mortgaging territory to one great power while its rival backed the other side is how countries were partitioned in this period.",
           e: [10, -6, 12], f: "be", v: "ad" }
       ],
-      tide: "On January 3, 1868, Satsuma and Chōshū troops seized the palace gates in Kyoto and a decree abolished the shogunate. Yoshinobu's forces marched on Kyoto and were defeated in four days at Toba and Fushimi by an army a third their size.",
+      tide: "On January 3, 1868, troops of Satsuma, Tosa, Aki, Owari and Echizen seized the palace gates in Kyoto and a decree abolished the shogunate. Yoshinobu's forces marched on Kyoto and were defeated in four days at Toba and Fushimi by an army a third their size.",
       d: [-12, 14, -2] },
     { date: "Edo and the northeast, 1868 to 1869", h: "The road to Edo",
       txt: "The imperial army marches east under a brocade banner that marks its opponents as enemies of the emperor. Yoshinobu retires to a temple. Edo, a city of a million people, awaits attack. In the northeast, Aizu and some thirty other domains form a league against what they call the usurpation of Satsuma and Chōshū. In Kyoto the young emperor issues a Charter Oath promising public discussion and knowledge sought throughout the world.",
