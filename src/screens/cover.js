@@ -1,9 +1,9 @@
 // 2 Setting cover: b-Cover, b-Phone-Cover
 
-import { esc, shortPlace, nativeName } from "../format.js?v=f02656f";
-import { stage } from "../scene.js?v=f02656f";
-import { S, T, fill } from "../strings.js?v=f02656f";
-import { LOOKS } from "../looks.js?v=f02656f";
+import { esc, nativeName } from "../format.js?v=d36d576";
+import { stage } from "../scene.js?v=d36d576";
+import { S, T } from "../strings.js?v=d36d576";
+import { LOOKS } from "../looks.js?v=d36d576";
 
 const title = (s) => (LOOKS[s.id].nativeTitle
   ? `<div class="title native"><span class="own">${nativeName(s.native, s.id)}</span><span class="latin"><span class="year">${s.year}</span><h1 tabindex="-1">${esc(s.place)}</h1></span></div>`
@@ -17,8 +17,8 @@ export function cover({ s, phone }) {
         <div class="label">${esc(s.event)}</div>
         ${title(s)}
         <p class="intro">${esc(s.intro)}</p>
-        ${phone ? "" : `<div class="tags">${s.tags.map(esc).join(" · ")}</div>`}
-        <div class="buttons"><a class="button" href="#/${s.id}/stance">${esc(fill(T.enter, { place: shortPlace(s.place), year: s.year }))}</a><button type="button" class="button plain" data-act="codex-setting">${S.codex}</button></div>
+        ${phone ? "" : `<div class="tags">${s.tags.slice(0, 2).map(esc).join(" · ")}</div>`}
+        <div class="buttons"><a class="button" href="#/${s.id}/stance">${esc(T.enter)}</a><button type="button" class="button plain" data-act="codex-setting">${S.codex}</button></div>
       </section>
     </div>
   </main>`;

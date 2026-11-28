@@ -1,19 +1,19 @@
 // 6 Meanwhile: b-Meanwhile, b-Phone-Meanwhile. Under the news, the chapter's events in parts (prompt 14, section 4).
 
-import { esc } from "../format.js?v=f02656f";
-import { stage } from "../scene.js?v=f02656f";
-import { panel, mark } from "../forces.js?v=f02656f";
-import { letter } from "./parts.js?v=f02656f";
-import { S, T, fill } from "../strings.js?v=f02656f";
+import { esc } from "../format.js?v=d36d576";
+import { stage } from "../scene.js?v=d36d576";
+import { panel, mark } from "../forces.js?v=d36d576";
+import { letter } from "./parts.js?v=d36d576";
+import { S, T, fill } from "../strings.js?v=d36d576";
 
-// "Government authority ▼ 4 · Soviet radicalism ▲ 2 · War strain steady"; a weakened part's figures are rounded to whole points
-const figures = (s, d) => s.meters.map((m, j) => {
-  const x = Math.round(d[j]);
-  return `<span class="one">${esc(m.n)} ${x ? `${mark(x)} ${Math.abs(x)}` : `<span>${S.steady}</span>`}</span>`;
-}).join(" · ");
+// the gauges that move, "Government authority ▼ 4 · Soviet radicalism ▲ 2" (prompt 20); a weakened part's figures are
+// rounded to whole points. No event and no decision moves nothing, in any run (the author's count, 28 November, and a
+// test), so a line is never empty and no "steady" stands here
+const figures = (s, d) => s.meters.map((m, j) => [m, Math.round(d[j])]).filter(([, x]) => x)
+  .map(([m, x]) => `<span class="one">${esc(m.n)} ${mark(x)} ${Math.abs(x)}</span>`).join(" · ");
 
-// as in the record, or why the part is weaker; a part weakened both ways carries both notes
-const notes = (s, part) => (part.why.length ? part.why.map((w) => (w.by === "course" ? fill(T.eventWeakenedByCourse, { course: s.chapters[w.chapter].opts[w.option].t }) : S.eventWeakenedCarried)) : [S.eventAsRecorded]);
+// why a part is weaker; a part weakened both ways carries both notes, and a part as in the record none (prompt 20)
+const notes = (s, part) => part.why.map((w) => (w.by === "course" ? fill(T.eventWeakenedByCourse, { course: s.chapters[w.chapter].opts[w.option].t }) : S.eventWeakenedCarried));
 
 const events = (s, parts) => `<ul class="parts">${parts.map((e) => `<li${e.why.length ? ' class="weak"' : ""}>
       <span class="name">${esc(e.name)}</span><span class="figs">${figures(s, e.d)}</span>${notes(s, e).map((n) => `<span class="note">${esc(n)}</span>`).join("")}

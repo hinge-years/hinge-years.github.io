@@ -46,6 +46,9 @@ export const runIn = (head, rest) => (isChinese(head) ? `<strong>${head}。</str
 // a list inside a sentence: "60, 45, 40"; inside a Chinese one "60、45、40"
 export const listed = (items, chinese) => items.join(chinese ? "、" : ", ");
 
+// a stance's multiplier (prompt 20): its w, with × and at most one decimal, ×1.2, ×1, ×0.7, the same in every language
+export const times = (w) => `×${Math.round(w * 10) / 10}`;
+
 // a native name, each script marked with its language and direction
 export function nativeName(text, id) {
   return text.split(" · ").map((part) => {

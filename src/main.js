@@ -1,21 +1,21 @@
 // Start, screen addresses, and everything a player can press.
 
-import { useContent } from "./content.js?v=f02656f";
-import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=f02656f";
-import { where, confirmed } from "./address.js?v=f02656f";
-import { parallax, weather } from "./scene.js?v=f02656f";
-import { atlas } from "./screens/atlas.js?v=f02656f";
-import { cover } from "./screens/cover.js?v=f02656f";
-import { stanceScreen } from "./screens/stance.js?v=f02656f";
-import { chapter } from "./screens/chapter.js?v=f02656f";
-import { meanwhile } from "./screens/meanwhile.js?v=f02656f";
-import { reckoning } from "./screens/reckoning.js?v=f02656f";
-import { runbar } from "./screens/runbar.js?v=f02656f";
-import { languageWindow } from "./screens/window.js?v=f02656f";
-import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=f02656f";
-import { T, S, fill, useStrings, english } from "./strings.js?v=f02656f";
-import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=f02656f";
-import { at, RELEASE } from "./release.js?v=f02656f";
+import { useContent } from "./content.js?v=d36d576";
+import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=d36d576";
+import { where, confirmed } from "./address.js?v=d36d576";
+import { parallax, weather } from "./scene.js?v=d36d576";
+import { atlas } from "./screens/atlas.js?v=d36d576";
+import { cover } from "./screens/cover.js?v=d36d576";
+import { stanceScreen } from "./screens/stance.js?v=d36d576";
+import { chapter } from "./screens/chapter.js?v=d36d576";
+import { meanwhile } from "./screens/meanwhile.js?v=d36d576";
+import { reckoning } from "./screens/reckoning.js?v=d36d576";
+import { runbar } from "./screens/runbar.js?v=d36d576";
+import { languageWindow } from "./screens/window.js?v=d36d576";
+import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=d36d576";
+import { T, S, fill, useStrings, english } from "./strings.js?v=d36d576";
+import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=d36d576";
+import { at, RELEASE } from "./release.js?v=d36d576";
 
 const app = document.getElementById("app");
 const root = document.documentElement;

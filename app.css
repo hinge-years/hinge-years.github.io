@@ -1016,6 +1016,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .force .icon img { width: 22px; height: 22px; }
 .force .name { grid-area: name; font-size: 14px; line-height: 1.1; }
 .force .side { grid-area: side; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); white-space: nowrap; }
+.forces:not(.f-meanwhile) .side { display: flex; align-items: center; gap: 6px; }   /* "| 60": the start mark of the key, then the value (prompt 20) */
 .force .value { font-family: var(--small); font-weight: var(--value-weight, var(--small-weight)); font-size: 24px; text-align: right; }
 .track { grid-area: track; position: relative; display: block; height: 8px; background: var(--track); }
 .track .fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--gauge); }
@@ -1160,6 +1161,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .choice .was { position: absolute; left: -1px; right: -1px; bottom: 100%; display: flex; align-items: center; justify-content: center; height: 26px; background: var(--ground); color: var(--ink); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; border-radius: 2px 2px 0 0; }
 .choice.had { outline: 2px solid var(--ground); outline-offset: -1px; }
 .foot { margin: 0 -40px; min-height: 36px; background: var(--ink); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--dim); padding: 4px 16px; }
+.chapter .ui.footless { padding-bottom: 52px; }   /* chapters 2 and 3 (prompt 20): the note's room and the gap above it, so the courses stand where they stood */
 .chapter .choices { margin-top: auto; }
 
 /* 5 CODEX */
@@ -1185,7 +1187,8 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .codex .said .vignette { flex: none; margin-left: auto; width: 96px; height: 72px; border: 1px solid var(--ink); }
 .codex section { display: flex; flex-direction: column; gap: 6px; }
 .codex section h2 { color: var(--dim-paper); }
-.codex section h2 .diamonds { margin-left: 8px; color: var(--ink); }
+.codex section h2 .lev { display: inline-flex; align-items: center; gap: 8px; }   /* the leverage line (prompt 20) */
+.codex section h2 .diamonds { color: var(--ink); }
 .codex section p { font-size: 16px; line-height: 1.5; }
 .preview { display: grid; grid-template-columns: 170px 1fr 84px; column-gap: 14px; row-gap: 10px; align-items: center; font-size: 14.5px; padding-top: 4px; }
 .preview .track { grid-area: auto; height: 10px; }

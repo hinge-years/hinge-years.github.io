@@ -1,23 +1,24 @@
 // 7 Reckoning: b-Reckoning, b-Phone-Reckoning; on ground glass since prompt 17: the ending's picture blurred behind the
 // whole page, and everything below the picture on one sheet of misty white
 
-import { esc, inSentence, shortPlace, runIn } from "../format.js?v=f02656f";
-import { outcome, room } from "../engine.js?v=f02656f";
-import { picture, pictureAlt } from "../catalogue.js?v=f02656f";
-import { panel } from "../forces.js?v=f02656f";
-import { p } from "./parts.js?v=f02656f";
-import { S, T, fill } from "../strings.js?v=f02656f";
+import { esc, inSentence, shortPlace, runIn } from "../format.js?v=d36d576";
+import { outcome, room } from "../engine.js?v=d36d576";
+import { picture, pictureAlt } from "../catalogue.js?v=d36d576";
+import { panel } from "../forces.js?v=d36d576";
+import { p } from "./parts.js?v=d36d576";
+import { S, T, fill } from "../strings.js?v=d36d576";
 
 export function reckoning({ s, st, run, phone }) {
   const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;
   const r = room(run.log);
   const roomText = out.hist ? (r.percent < 40 ? S.roomTide : S.roomSame) : S.roomLeft;
-  const sec = (label, title, body, cls = "") => `<section${cls ? ` class="${cls}"` : ""}><div class="label">${label}</div>${title ? `<h2>${esc(title)}</h2>` : ""}${body}</section>`;
-  const fold = (label, title, body, open) => `<details${open ? " open" : ""}><summary><span class="label">${label}</span><span class="h">${title}</span></summary>${body}</details>`;
+  // a section with a small label above its heading, or a heading alone (prompt 20); the record and the room keep their labels
+  const sec = (label, title, body, cls = "") => `<section${cls ? ` class="${cls}"` : ""}>${label ? `<div class="label">${label}</div>` : ""}${title ? `<h2>${esc(title)}</h2>` : ""}${body}</section>`;
+  const fold = (title, body, open) => `<details${open ? " open" : ""}><summary><span class="h">${title}</span></summary>${body}</details>`;
   const drivers = `<div class="drivers">${a.drivers.map((d) => `<div><h3>${esc(d.h)}</h3>${p(d.t)}</div>`).join("")}</div>`;
   const alts = `<ol class="alts">${a.alt.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;   // numbered, at the author's request (the board has bullets)
   const record = out.hist ? "" : sec(S.record, hist.title, p(hist.txt));
-  const fate = sec(S.people, S.became, p(st.fate));
+  const fate = sec("", S.becamePeople, p(st.fate));
   const roomSec = sec(S.room, "", `<div class="roombar" role="img" aria-label="${fill(T.roomSpoken, { p: r.percent })}"><i style="width:${r.percent}%"></i></div>
       <div class="roomkey"><span>${fill(T.yours, { n: r.you, p: r.percent })}</span><span>${fill(phone ? T.beyondShort : T.beyond, { n: r.events })}</span></div>${p(roomText)}`, "room");
   const forces = panel(s, run.values, "reckoning");
@@ -28,10 +29,10 @@ export function reckoning({ s, st, run, phone }) {
   const mist = `<div class="mist" aria-hidden="true"><img src="${picture(s.id, `end-${out.k}`)}" alt=""></div>`;
   if (phone) return `<main class="reckoning">${mist}${verdict}<div class="body">
       ${p(out.txt, "lead")}${record}${forces}${fate}${roomSec}
-      <div class="folds">${fold(S.causes, S.drove, drivers, true)}${fold(S.outcome, S.whyEnded, p(a.why))}${fold(S.counterfactuals, S.differently, alts)}${fold(S.historiography, S.argue, p(a.debate))}${fold(S.endings, S.everyWay, `<div class="ends">${ends}</div>`)}</div>
+      <div class="folds">${fold(S.drove, drivers, true)}${fold(S.whyEnded, p(a.why))}${fold(S.differently, alts)}${fold(S.argue, p(a.debate))}${fold(S.everyWay, `<div class="ends">${ends}</div>`)}</div>
       ${go}</div></main>`;
   return `<main class="reckoning">${mist}${verdict}<div class="body">
-      <div class="main">${p(out.txt, "lead")}${record}${fate}${roomSec}${sec(S.causes, S.drove, drivers, "causes")}${sec(S.outcome, S.whyEnded, p(a.why))}${sec(S.counterfactuals, S.differently, alts, "alts")}${sec(S.historiography, S.argue, p(a.debate))}</div>
-      <aside>${forces}<section class="endings"><div class="label">${S.endings}</div><h2>${S.everyWay}</h2><div class="ends">${ends}</div></section>${go}</aside>
+      <div class="main">${p(out.txt, "lead")}${record}${fate}${roomSec}${sec("", S.drove, drivers, "causes")}${sec("", S.whyEnded, p(a.why))}${sec("", S.differently, alts, "alts")}${sec("", S.argue, p(a.debate))}</div>
+      <aside>${forces}<section class="endings"><h2>${S.everyWay}</h2><div class="ends">${ends}</div></section>${go}</aside>
     </div></main>`;
 }

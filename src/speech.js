@@ -1,10 +1,10 @@
 // A spoken line, shown the way the canvas shows it. Five forms: letters, clusters, words, picture, spoken.
 
-import { esc } from "./format.js?v=f02656f";
-import { handsOf, picture } from "./catalogue.js?v=f02656f";
-import { chinesePage } from "./content.js?v=f02656f";
-import { S } from "./strings.js?v=f02656f";
-import { LOOKS } from "./looks.js?v=f02656f";
+import { esc } from "./format.js?v=d36d576";
+import { handsOf, picture } from "./catalogue.js?v=d36d576";
+import { chinesePage } from "./content.js?v=d36d576";
+import { S } from "./strings.js?v=d36d576";
+import { LOOKS } from "./looks.js?v=d36d576";
 
 const n2 = (x) => (x === undefined ? 0 : x);
 

@@ -1,19 +1,21 @@
 // The balance of forces: the panel that stays on screen during chapters.
 
-import { esc, isChinese, listed } from "./format.js?v=f02656f";
-import { picture } from "./catalogue.js?v=f02656f";
-import { S, T, fill } from "./strings.js?v=f02656f";
-import { LOOKS } from "./looks.js?v=f02656f";
+import { esc, isChinese, listed } from "./format.js?v=d36d576";
+import { picture } from "./catalogue.js?v=d36d576";
+import { S, T, fill } from "./strings.js?v=d36d576";
+import { LOOKS } from "./looks.js?v=d36d576";
 
 // ▲ and ▼ are drawn as shapes, since no embedded face holds them; a hidden sign says the same to a screen reader
 export const mark = (d) => `<i class="tri ${d > 0 ? "up" : "down"}" aria-hidden="true"></i><span class="vh">${d > 0 ? "+" : "−"}</span>`;
 
 const bar = (s, j, v) => `<span class="track" role="img" aria-label="${esc(fill(T.gauge, { name: s.meters[j].n, v, s: s.start[j] }))}"><span class="fill" style="width:${v}%"></span><span class="tick" style="left:${s.start[j]}%"></span></span>`;
 
-// mode: "chapter" shows the starting values, "meanwhile" the chapter's drift, "reckoning" starting values without icons
+// mode: "chapter" shows the starting values, "meanwhile" the chapter's drift, "reckoning" starting values without icons.
+// A starting value stands after the small start mark, "| 60", so that it does not read as a second value; the word
+// "start" stands once, in the key at the head, the legend of the mark (prompt 20, the author's answer of 28 November)
 export function panel(s, values, mode, drift) {
   const rows = s.meters.map((m, j) => {
-    const side = mode === "meanwhile" ? (drift[j] ? `${mark(drift[j])} ${Math.abs(drift[j])}` : S.steady) : fill(T.startAt, { n: s.start[j] });
+    const side = mode === "meanwhile" ? (drift[j] ? `${mark(drift[j])} ${Math.abs(drift[j])}` : S.steady) : `<span class="tickmark"></span>${s.start[j]}`;
     return `<li class="force">
       <span class="icon"><img src="${picture(s.id, `force-${j + 1}`)}" alt=""></span>
       <span class="mid"><span class="name">${esc(m.n)}</span>${bar(s, j, values[j])}<span class="side">${side}</span></span>

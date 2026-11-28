@@ -1,14 +1,14 @@
 // 4 Chapter: b-Main with the narration in a row as on b-Wuchang-Chapter, b-Phone-Chapter
 
-import { esc, cards, inSentence, speakerName } from "../format.js?v=f02656f";
-import { speakerFor, chinesePage } from "../content.js?v=f02656f";
-import { picture, pictureAlt } from "../catalogue.js?v=f02656f";
-import { stage } from "../scene.js?v=f02656f";
-import { panel } from "../forces.js?v=f02656f";
-import { line, isPicture } from "../speech.js?v=f02656f";
-import { letter } from "./parts.js?v=f02656f";
-import { S, T, fill } from "../strings.js?v=f02656f";
-import { LOOKS } from "../looks.js?v=f02656f";
+import { esc, cards, inSentence, speakerName } from "../format.js?v=d36d576";
+import { speakerFor, chinesePage } from "../content.js?v=d36d576";
+import { picture, pictureAlt } from "../catalogue.js?v=d36d576";
+import { stage } from "../scene.js?v=d36d576";
+import { panel } from "../forces.js?v=d36d576";
+import { line, isPicture } from "../speech.js?v=d36d576";
+import { letter } from "./parts.js?v=d36d576";
+import { S, T, fill } from "../strings.js?v=d36d576";
+import { LOOKS } from "../looks.js?v=d36d576";
 
 // was: on a chapter reopened from its Meanwhile, the course confirmed before (prompt 16, section 2)
 export function chapter({ s, st, run, ch, phone, was = null }) {
@@ -43,9 +43,10 @@ export function chapter({ s, st, run, ch, phone, was = null }) {
       <div class="card ask">${esc(ask)}</div>
       <ul class="choices">${choices}</ul>
     </div></main>`;
-  return `<main class="screen chapter">${stage(s.id, `scene-${ch + 1}`)}<div class="ui">
+  // the note at the foot stands in the first chapter of a run alone (prompt 20); later chapters keep its room empty
+  return `<main class="screen chapter">${stage(s.id, `scene-${ch + 1}`)}<div class="ui${ch ? " footless" : ""}">
       <div class="top"><div class="captions">${title}${text.map((t, i) => `<p class="card caption" style="--turn:${i}">${esc(t)}</p>`).join("")}</div>${panel(s, run.values, "chapter")}</div>
       <ul class="choices">${choices}</ul>
-      <p class="foot">${S.footNote}</p>
+      ${ch ? "" : `<p class="foot">${S.footNote}</p>`}
     </div></main>`;
 }

@@ -1,14 +1,14 @@
 // 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance. Readers see it as the dossier (prompt 15).
 
-import { esc, inSentence, shortPlace, speakerName, runIn } from "../format.js?v=f02656f";
-import { grain, preview } from "../engine.js?v=f02656f";
-import { speakerFor, chinesePage } from "../content.js?v=f02656f";
-import { picture } from "../catalogue.js?v=f02656f";
-import { previewBars } from "../forces.js?v=f02656f";
-import { line, isPicture } from "../speech.js?v=f02656f";
-import { diamonds, leverageWord, letter, p } from "./parts.js?v=f02656f";
-import { S, T, fill } from "../strings.js?v=f02656f";
-import { LOOKS } from "../looks.js?v=f02656f";
+import { esc, inSentence, speakerName, runIn } from "../format.js?v=d36d576";
+import { grain, preview } from "../engine.js?v=d36d576";
+import { speakerFor, chinesePage } from "../content.js?v=d36d576";
+import { picture } from "../catalogue.js?v=d36d576";
+import { previewBars } from "../forces.js?v=d36d576";
+import { line, isPicture } from "../speech.js?v=d36d576";
+import { leverageLine, letter, p } from "./parts.js?v=d36d576";
+import { S, T, fill } from "../strings.js?v=d36d576";
+import { LOOKS } from "../looks.js?v=d36d576";
 
 const part = (h, body) => `<section><h2 class="label">${esc(h)}</h2>${body}</section>`;
 const frame = (kind, body, go, big = "") => `<div class="veil" data-act="close-veil">${big}
@@ -40,7 +40,7 @@ export function settingEntry({ s }) {
   const body = `<div class="head"><h1 id="codex-title" tabindex="-1">${esc(fill(T.placeYear, { place: s.place, year: s.year }))}</h1></div>`
     + part(S.background, p(s.intro)) + part(S.whyMatters, p(s.why))
     + part(S.watch, `<ul class="watch">${s.meters.map((m, j) => `<li><span class="icon"><img src="${picture(s.id, `force-${j + 1}`)}" alt=""></span><span>${runIn(esc(m.n), esc(m.d))}</span></li>`).join("")}</ul>`);
-  return frame(S.setting, body, `<a class="button" href="#/${s.id}/stance">${esc(fill(T.enter, { place: shortPlace(s.place), year: s.year }))}</a>`);
+  return frame(S.setting, body, `<a class="button" href="#/${s.id}/stance">${esc(T.enter)}</a>`);
 }
 
 // on phones the stance screen hides its introduction, so the sentence that a stance is a shared position opens
@@ -49,7 +49,7 @@ export function stanceEntry({ s, phone }, k) {
   const st = s.ids.find((x) => x.k === k);
   const body = `<div class="head"><h1 id="codex-title" tabindex="-1">${esc(st.n)}</h1></div>`
     + part(S.whoYouAre, (phone ? p(S.stanceIsAPosition) : "") + p(st.d)) + part(S.positionMatters, p(st.pos))
-    + `<section><h2 class="label">${fill(T.leverage, { word: leverageWord(st) })} ${diamonds(st)}</h2>${p(S.leverageText)}</section>`
+    + `<section><h2 class="label">${leverageLine(st)}</h2>${p(S.leverageText)}</section>`
     + part(S.became, p(st.fate));
   return frame(S.stance, body, `<a class="button" href="#/${s.id}/${st.k}/0/chapter">${S.takeStance}</a>`,
     `<img class="big" src="${picture(s.id, `stance-${k}`)}" alt="">`);
