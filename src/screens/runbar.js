@@ -1,11 +1,11 @@
 // The run bar (prompt 16, section 1): at the top of every screen inside a setting, frames e-cover to e-rk, bars-e,
 // bars-h and their phone frames. It replaces the wordmark button that stood alone on the cover.
 
-import { esc } from "../format.js?v=02b6df1";
-import { back, leave } from "../address.js?v=02b6df1";
-import { language } from "../content.js?v=02b6df1";
-import { NAMES, SHORT, DIALOG } from "../language.js?v=02b6df1";
-import { S, T, fill } from "../strings.js?v=02b6df1";
+import { esc } from "../format.js?v=f02656f";
+import { back, leave } from "../address.js?v=f02656f";
+import { language } from "../content.js?v=f02656f";
+import { NAMES, SHORT, DIALOG } from "../language.js?v=f02656f";
+import { S, T, fill } from "../strings.js?v=f02656f";
 
 const chevron = '<svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M7 1 1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 

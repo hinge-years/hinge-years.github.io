@@ -2,7 +2,7 @@
 // script/npc-lines.json, and script/events.json, which splits each chapter's events into parts and adds the path
 // conditions (prompt 14). In English they come as they stand; in another language as language.js places its file.
 
-import { withEvents } from "./engine.js?v=02b6df1";
+import { withEvents } from "./engine.js?v=f02656f";
 
 let scenarios = [];
 let spoken = {};

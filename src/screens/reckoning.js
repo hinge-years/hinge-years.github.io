@@ -1,12 +1,12 @@
 // 7 Reckoning: b-Reckoning, b-Phone-Reckoning; on ground glass since prompt 17: the ending's picture blurred behind the
 // whole page, and everything below the picture on one sheet of misty white
 
-import { esc, inSentence, shortPlace } from "../format.js?v=02b6df1";
-import { outcome, room } from "../engine.js?v=02b6df1";
-import { picture, pictureAlt } from "../catalogue.js?v=02b6df1";
-import { panel } from "../forces.js?v=02b6df1";
-import { p } from "./parts.js?v=02b6df1";
-import { S, T, fill } from "../strings.js?v=02b6df1";
+import { esc, inSentence, shortPlace, runIn } from "../format.js?v=f02656f";
+import { outcome, room } from "../engine.js?v=f02656f";
+import { picture, pictureAlt } from "../catalogue.js?v=f02656f";
+import { panel } from "../forces.js?v=f02656f";
+import { p } from "./parts.js?v=f02656f";
+import { S, T, fill } from "../strings.js?v=f02656f";
 
 export function reckoning({ s, st, run, phone }) {
   const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;
@@ -21,7 +21,7 @@ export function reckoning({ s, st, run, phone }) {
   const roomSec = sec(S.room, "", `<div class="roombar" role="img" aria-label="${fill(T.roomSpoken, { p: r.percent })}"><i style="width:${r.percent}%"></i></div>
       <div class="roomkey"><span>${fill(T.yours, { n: r.you, p: r.percent })}</span><span>${fill(phone ? T.beyondShort : T.beyond, { n: r.events })}</span></div>${p(roomText)}`, "room");
   const forces = panel(s, run.values, "reckoning");
-  const ends = s.outcomes.map((o) => (phone ? `<div${o === out ? ' class="on"' : ""}><strong>${esc(o.title)}.</strong> ${esc(o.how)}</div>` : `<div${o === out ? ' class="on"' : ""}><strong>${esc(o.title)}</strong><span>${esc(o.how)}</span></div>`)).join("");
+  const ends = s.outcomes.map((o) => (phone ? `<div${o === out ? ' class="on"' : ""}>${runIn(esc(o.title), esc(o.how))}</div>` : `<div${o === out ? ' class="on"' : ""}><strong>${esc(o.title)}</strong><span>${esc(o.how)}</span></div>`)).join("");
   const go = `<div class="go"><a class="button" href="#/${s.id}/stance">${esc(fill(T.again, { place: shortPlace(s.place) }))}</a><a class="button plain" href="#/">${S.another}</a></div>${p(S.caution, "caution")}`;
   const verdict = `<header class="plate"><img src="${picture(s.id, `end-${out.k}`)}" alt="${esc(pictureAlt(s.id, `end-${out.k}`))}">
       <section class="card verdict"><div class="label">${esc(fill(T.asWho, { place: s.place, year: s.year, stance: inSentence(st.n) }))}</div><h1 tabindex="-1">${esc(out.title)}</h1><div class="stamp label">${out.hist ? S.closeToRecord : S.different}</div></section></header>`;

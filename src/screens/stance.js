@@ -1,11 +1,11 @@
 // 3 Stance: b-Stance, b-Phone-Stance
 
-import { esc } from "../format.js?v=02b6df1";
-import { stage } from "../scene.js?v=02b6df1";
-import { picture } from "../catalogue.js?v=02b6df1";
-import { diamonds, leverageWord } from "./parts.js?v=02b6df1";
-import { S, T, fill } from "../strings.js?v=02b6df1";
-import { LOOKS } from "../looks.js?v=02b6df1";
+import { esc } from "../format.js?v=f02656f";
+import { stage } from "../scene.js?v=f02656f";
+import { picture } from "../catalogue.js?v=f02656f";
+import { diamonds, leverageWord } from "./parts.js?v=f02656f";
+import { S, T, fill } from "../strings.js?v=f02656f";
+import { LOOKS } from "../looks.js?v=f02656f";
 
 const card = (s, st) => `<section class="paper stance-card" aria-live="polite">
     <div class="label row"><span>${S.stance}</span><span class="lev">${fill(T.leverage, { word: leverageWord(st) })}${diamonds(st)}</span></div>

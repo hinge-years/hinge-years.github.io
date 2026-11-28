@@ -1,4 +1,5 @@
-// Small text helpers. They cut and wrap text; they never change a character of it.
+// Small text helpers. They cut and wrap text; they never change a character of it. Two of them join texts, with the
+// stop or comma of the language the texts are in.
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -37,6 +38,13 @@ export const inSentence = (name) => (isChinese(name) || PROPER.has(name.split(" 
 // the short form the first version used in buttons: the place up to its comma. In Chinese the part after the comma:
 // 聖多明戈，法蘭西角 gives 法蘭西角
 export const shortPlace = (place) => (isChinese(place) ? place.split("，").pop() : place.split(",")[0]);
+
+// a heading run into the text after it (a course's note, a force, an ending on the phone): "Heading. Text" in English;
+// in Chinese a full stop of its own and no space, "標題。正文", as Chinese sentences meet (prompt 16, section 4)
+export const runIn = (head, rest) => (isChinese(head) ? `<strong>${head}。</strong>${rest}` : `<strong>${head}.</strong> ${rest}`);
+
+// a list inside a sentence: "60, 45, 40"; inside a Chinese one "60、45、40"
+export const listed = (items, chinese) => items.join(chinese ? "、" : ", ");
 
 // a native name, each script marked with its language and direction
 export function nativeName(text, id) {

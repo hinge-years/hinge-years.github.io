@@ -1,6 +1,6 @@
 # Hinge Years · the Chinese fonts
 
-Chosen by the author on 27 November 2026. Every file here is cut to the characters the game uses and renamed inside ("Hinge Years ..."). Each keeps its maker's copyright and licence lines. `fonts.json` lists the files with their sources, character counts and sizes.
+Chosen by the author on 27 November 2026; this issue of 28 November. Every file here is cut to the characters the game uses and renamed inside ("Hinge Years ..."). Each keeps its maker's copyright and licence lines. `fonts.json` lists the files with their sources, character counts and sizes.
 
 | Job | 繁體 (`zh-Hant-HK/`) | 简体 (`zh-Hans/`) |
 |---|---|---|
@@ -17,17 +17,14 @@ Chosen by the author on 27 November 2026. Every file here is cut to the characte
 | 莫大毛筆 Bakudai | Copyright (c) 2020 Chun yu Yao, with Reserved Font Name Bakudai; drawn after the Aoyagi Kouzan brush font | SIL Open Font License 1.1 |
 | 霞鶩文楷 TC, LXGW WenKai TC | Copyright 2022 to 2023 LXGW; Copyright 2020 The Klee Project Authors | SIL Open Font License 1.1 |
 | 霞鶩文楷, LXGW WenKai | Copyright 2021 to 2025 LXGW; Copyright 2020 The Klee Project Authors | SIL Open Font License 1.1 |
-| 匯文仿宋 Huiwen Fangsong | Font © Copyright 2022 TerryWang (特里王) | The maker's own statement inside the file: open and free for commercial use, and no third party may make money from the font itself. No standard licence. |
+| 匯文仿宋 Huiwen Fangsong | Font © Copyright 2022 TerryWang (特里王) | The maker's own statement of licence (授权声明) for the 匯文 series, which has no standard licence. It allows free use in print, on screen, in publishing and film, and embedded in systems, software, documents and devices. It allows copying and passing on, and it allows changes and derived versions. It forbids selling the fonts, alone or inside a paid bundle. |
 
 The SIL Open Font License asks that its text and the copyright lines travel with the fonts, and that a changed font does not carry a reserved name. Please publish this file, or its contents, beside the fonts, together with the licence text from https://openfontlicense.org.
 
-## Open point: 匯文仿宋
+## Notes
 
-The author of the game is confirming with 特里王 that a cut version may be published. Until she says so, please keep `zh-Hans/title.woff2` and `window/title-hans.woff2` replaceable by a change of file alone. Version 1.002 (March 2026) is the current release; these files were cut from 1.000.
-
-## Known gap
-
-莫大毛筆 holds 戶 and has no 户. The 繁體 text writes 户 in six titles, so that one character falls through to the heavy text face. The author has not yet ruled between the two forms.
+- The author of the game read 特里王's statement on 27 November 2026: a cut version may be published. `zh-Hans/title.woff2` and `window/title-hans.woff2` were cut from version 1.000; version 1.002 (March 2026) is the current release.
+- The 繁體 text writes 戶 from 28 November 2026 on, so every title character is now in 莫大毛筆.
 
 ## Cutting again
 

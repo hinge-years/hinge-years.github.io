@@ -1,11 +1,11 @@
 // 1 Atlas: b-Atlas, b-Phone-Atlas; the language control at the top right of the header (prompt 16, frames e-atlas, h-atlas)
 
-import { esc, nativeName } from "../format.js?v=02b6df1";
-import { settings } from "../content.js?v=02b6df1";
-import { scene } from "../catalogue.js?v=02b6df1";
-import { S } from "../strings.js?v=02b6df1";
-import { BUILT } from "../looks.js?v=02b6df1";
-import { languageControl } from "./runbar.js?v=02b6df1";
+import { esc, nativeName } from "../format.js?v=f02656f";
+import { settings } from "../content.js?v=f02656f";
+import { scene } from "../catalogue.js?v=f02656f";
+import { S } from "../strings.js?v=f02656f";
+import { BUILT } from "../looks.js?v=f02656f";
+import { languageControl } from "./runbar.js?v=f02656f";
 
 export function atlas({ phone }) {
   const tiles = settings().map((s) => {

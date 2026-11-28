@@ -1,14 +1,14 @@
 // 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance. Readers see it as the dossier (prompt 15).
 
-import { esc, inSentence, shortPlace, speakerName } from "../format.js?v=02b6df1";
-import { grain, preview } from "../engine.js?v=02b6df1";
-import { speakerFor, chinesePage } from "../content.js?v=02b6df1";
-import { picture } from "../catalogue.js?v=02b6df1";
-import { previewBars } from "../forces.js?v=02b6df1";
-import { line, isPicture } from "../speech.js?v=02b6df1";
-import { diamonds, leverageWord, letter, p } from "./parts.js?v=02b6df1";
-import { S, T, fill } from "../strings.js?v=02b6df1";
-import { LOOKS } from "../looks.js?v=02b6df1";
+import { esc, inSentence, shortPlace, speakerName, runIn } from "../format.js?v=f02656f";
+import { grain, preview } from "../engine.js?v=f02656f";
+import { speakerFor, chinesePage } from "../content.js?v=f02656f";
+import { picture } from "../catalogue.js?v=f02656f";
+import { previewBars } from "../forces.js?v=f02656f";
+import { line, isPicture } from "../speech.js?v=f02656f";
+import { diamonds, leverageWord, letter, p } from "./parts.js?v=f02656f";
+import { S, T, fill } from "../strings.js?v=f02656f";
+import { LOOKS } from "../looks.js?v=f02656f";
 
 const part = (h, body) => `<section><h2 class="label">${esc(h)}</h2>${body}</section>`;
 const frame = (kind, body, go, big = "") => `<div class="veil" data-act="close-veil">${big}
@@ -29,7 +29,7 @@ export function decision({ s, st, run, ch, phone }, i) {
     ? `<div class="head"><span class="bust">${bust(LOOKS[s.id].busts[who.n - 1])}${letter(i)}</span>${title}</div>`
     : `<div class="head">${letter(i)}${title}</div>
        <div class="said">${bust("50% 4%")}<div><span class="label name">${speakerName(who.speaker.name, chinesePage())}</span>${isPicture(s.id, who) ? `<span class="pictured">${line(s.id, who, "codex")}</span>` : line(s.id, who, "codex")}</div><img class="vignette" src="${picture(s.id, `choice-${ch + 1}${"abc"[i]}`)}" alt=""></div>`;
-  const note = g === "n" ? p(S.neitherNote) : `<p><strong>${g === "f" ? S.withGrain : S.againstGrain}.</strong> ${g === "f" ? S.withNote : S.againstNote}</p>`;
+  const note = g === "n" ? p(S.neitherNote) : `<p>${runIn(g === "f" ? S.withGrain : S.againstGrain, g === "f" ? S.withNote : S.againstNote)}</p>`;
   const body = head + part(S.background, p(o.bg)) + part(S.choiceMatters, p(o.m))
     + part(fill(T.forYou, { stance: inSentence(st.n) }), note + previewBars(s, run.values, preview(run.values, st, o)));
   return frame(S.decision, body, `<button type="button" class="button" data-act="confirm" data-i="${i}">${S.choose}</button>`,
@@ -37,9 +37,9 @@ export function decision({ s, st, run, ch, phone }, i) {
 }
 
 export function settingEntry({ s }) {
-  const body = `<div class="head"><h1 id="codex-title" tabindex="-1">${esc(`${s.place}, ${s.year}`)}</h1></div>`
+  const body = `<div class="head"><h1 id="codex-title" tabindex="-1">${esc(fill(T.placeYear, { place: s.place, year: s.year }))}</h1></div>`
     + part(S.background, p(s.intro)) + part(S.whyMatters, p(s.why))
-    + part(S.watch, `<ul class="watch">${s.meters.map((m, j) => `<li><span class="icon"><img src="${picture(s.id, `force-${j + 1}`)}" alt=""></span><span><strong>${esc(m.n)}.</strong> ${esc(m.d)}</span></li>`).join("")}</ul>`);
+    + part(S.watch, `<ul class="watch">${s.meters.map((m, j) => `<li><span class="icon"><img src="${picture(s.id, `force-${j + 1}`)}" alt=""></span><span>${runIn(esc(m.n), esc(m.d))}</span></li>`).join("")}</ul>`);
   return frame(S.setting, body, `<a class="button" href="#/${s.id}/stance">${esc(fill(T.enter, { place: shortPlace(s.place), year: s.year }))}</a>`);
 }
 

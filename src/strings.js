@@ -21,7 +21,7 @@ export const S = {
   background: "Background",
   choiceMatters: "How this choice matters",
   withGrain: "With the grain of your position",
-  withNote: "People in your position most often took this course, so your influence over it is greater.",
+  withNote: "People in your position most often took this course. Your choice carries it further than the record did, and your influence over it is greater.",
   spoken: "spoken",
   gain: "gain",
   loss: "loss",
@@ -65,7 +65,7 @@ export const S = {
   // prompt 14, section 4 (the author, 27 November 2026)
   eventAsRecorded: "As in the record",
   eventWeakenedCarried: "In the record, people in your position made this event. You chose another course, so it is weaker here.",
-  stanceIsAPosition: "A stance stands for a position that many people shared. Each course you choose stands for what people in that position did together.",
+  stanceIsAPosition: "A stance stands for a position that many people shared. Each course you choose stands for a further step those people take together, beyond what the record holds.",
   // prompt 16, section 6 (the author, 27 November 2026): the run bar and a reopened choice
   barBack: "Back",
   toAllSettings: "All settings",

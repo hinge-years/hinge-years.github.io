@@ -1,9 +1,9 @@
 // The balance of forces: the panel that stays on screen during chapters.
 
-import { esc } from "./format.js?v=02b6df1";
-import { picture } from "./catalogue.js?v=02b6df1";
-import { S, T, fill } from "./strings.js?v=02b6df1";
-import { LOOKS } from "./looks.js?v=02b6df1";
+import { esc, isChinese, listed } from "./format.js?v=f02656f";
+import { picture } from "./catalogue.js?v=f02656f";
+import { S, T, fill } from "./strings.js?v=f02656f";
+import { LOOKS } from "./looks.js?v=f02656f";
 
 // ▲ and ▼ are drawn as shapes, since no embedded face holds them; a hidden sign says the same to a screen reader
 export const mark = (d) => `<i class="tri ${d > 0 ? "up" : "down"}" aria-hidden="true"></i><span class="vh">${d > 0 ? "+" : "−"}</span>`;
@@ -23,7 +23,7 @@ export function panel(s, values, mode, drift) {
   return `<section class="forces f-${mode}" aria-label="${S.forces}">
     <header><span class="label">${S.forces}</span><span class="key"><span class="tickmark"></span>${S.start}</span></header>
     <ul>${rows}</ul>
-    ${mode === "chapter" ? `<p class="legend"><span class="tickmark"></span>${LOOKS[s.id].redMark ? fill(T.redMark, { list: s.start.join(", ") }) : fill(T.startAt, { n: s.start.join(", ") })}</p>` : ""}
+    ${mode === "chapter" ? `<p class="legend"><span class="tickmark"></span>${LOOKS[s.id].redMark ? fill(T.redMark, { list: listed(s.start, isChinese(T.redMark)) }) : fill(T.startAt, { n: listed(s.start, isChinese(T.startAt)) })}</p>` : ""}
   </section>`;
 }
 

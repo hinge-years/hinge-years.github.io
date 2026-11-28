@@ -1,8 +1,8 @@
 // Pieces that several screens share.
 
-import { esc } from "../format.js?v=02b6df1";
-import { LEVERAGE } from "../strings.js?v=02b6df1";
-import { marks } from "../engine.js?v=02b6df1";
+import { esc } from "../format.js?v=f02656f";
+import { LEVERAGE } from "../strings.js?v=f02656f";
+import { marks } from "../engine.js?v=f02656f";
 
 export const leverageWord = (st) => LEVERAGE[marks(st.w) - 1];
 export const diamonds = (st) => `<span class="diamonds" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i${i <= marks(st.w) ? ' class="on"' : ""}></i>`).join("")}</span>`;
