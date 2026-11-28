@@ -1,6 +1,7 @@
 // Interface labels. None of these is game text: each one stands on a design board, or, where no board
-// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 and 15).
-// test/strings.test.mjs checks that. {name} marks a value from the data.
+// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14, 15 and 16).
+// test/strings.test.mjs checks that. {name} marks a value from the data. These are the English labels; another
+// language replaces them with its own (useStrings, prompt 16), and a label its file lacks stays in English.
 
 export const S = {
   // boards
@@ -25,7 +26,7 @@ export const S = {
   gain: "gain",
   loss: "loss",
   choose: "Choose this course",
-  back: "Back",
+  back: "Close",                       // prompt 16: the dossier's second button; Back is now in the run bar
   yourDecision: "Your decision",
   meanwhile: "Meanwhile, beyond your reach",
   closeToRecord: "Close to the record",
@@ -65,6 +66,16 @@ export const S = {
   eventAsRecorded: "As in the record",
   eventWeakenedCarried: "In the record, people in your position made this event. You chose another course, so it is weaker here.",
   stanceIsAPosition: "A stance stands for a position that many people shared. Each course you choose stands for what people in that position did together.",
+  // prompt 16, section 6 (the author, 27 November 2026): the run bar and a reopened choice
+  barBack: "Back",
+  toAllSettings: "All settings",
+  toStances: "Stances",
+  toReopen: "Reopen your choice",
+  toMeanwhile: "Meanwhile",
+  leaveRun: "Leave this run",
+  leaveShort: "Leave",
+  earlierChoice: "Your earlier choice",
+  whereYouAre: "Where you are",
 };
 
 export const LEVERAGE = ["slight", "limited", "moderate", "considerable"];
@@ -92,6 +103,23 @@ export const T = {
   gauge: "{name}: {v} of 100, started at {s}",
   // prompt 14, section 4
   eventWeakenedByCourse: "Weakened by an earlier course: {course}",
+  // prompt 16, section 6
+  placeYear: "{place}, {year}",
 };
 
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+
+// a language (prompt 16): the labels of its file under ui.S, ui.T and ui.LEVERAGE, over the English ones
+const ENGLISH = { S: { ...S }, T: { ...T }, LEVERAGE: [...LEVERAGE] };
+export const english = (kind, name) => ENGLISH[kind][name];
+export function useStrings(dict = {}) {
+  Object.assign(S, ENGLISH.S);
+  Object.assign(T, ENGLISH.T);
+  ENGLISH.LEVERAGE.forEach((w, i) => { LEVERAGE[i] = w; });
+  for (const [key, text] of Object.entries(dict)) {
+    const [ui, kind, name] = key.split(".");
+    if (ui !== "ui") continue;
+    if (kind === "LEVERAGE" && +name in LEVERAGE) LEVERAGE[+name] = text;
+    else if ((kind === "S" && name in S) || (kind === "T" && name in T)) ({ S, T })[kind][name] = text;
+  }
+}

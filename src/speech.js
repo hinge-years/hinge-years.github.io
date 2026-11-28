@@ -1,9 +1,10 @@
 // A spoken line, shown the way the canvas shows it. Five forms: letters, clusters, words, picture, spoken.
 
-import { esc } from "./format.js?v=e2c7e49";
-import { handsOf, picture } from "./catalogue.js?v=e2c7e49";
-import { S } from "./strings.js?v=e2c7e49";
-import { LOOKS } from "./looks.js?v=e2c7e49";
+import { esc } from "./format.js?v=02b6df1";
+import { handsOf, picture } from "./catalogue.js?v=02b6df1";
+import { chinesePage } from "./content.js?v=02b6df1";
+import { S } from "./strings.js?v=02b6df1";
+import { LOOKS } from "./looks.js?v=02b6df1";
 
 const n2 = (x) => (x === undefined ? 0 : x);
 
@@ -17,17 +18,20 @@ function ink(h, floor) {
 
 export const isPicture = (id, who) => handsOf(id)[`npc${who.n}-ch${who.line.chapter}`]?.kind === "picture";
 
-// where: "card" (chapter, wide), "phone" (chapter, phone) or "codex"
+/* where: "card" (chapter, wide), "phone" (chapter, phone) or "codex".
+   The hand writes the speaker's own words (native, or the English where those are English); the reader's language
+   stands beneath wherever it differs from them: in English the English under a native line, in Chinese the Chinese
+   under every line (prompt 16, section 4). On a Chinese page an English hand or spoken line is marked as English. */
 export function line(id, who, where) {
   const { n, line: l } = who;
   const key = `npc${n}-ch${l.chapter}`;
   const h = handsOf(id)[key];
-  const own = l.native && l.native !== l.en;             // the speaker's language is shown, English beneath
-  const text = l.native ?? l.en;
-  const under = own ? `<span class="english">${esc(l.en)}</span>` : "";
+  const text = l.native ?? l.en, reader = l.reader ?? l.en;
+  const under = reader !== text ? `<span class="reader">${esc(reader)}</span>` : "";
+  const en = chinesePage() ? ' lang="en"' : "";
   if (h?.kind === "picture") return `<img class="line-picture" src="${picture(id, `line-${key}`)}" lang="${LOOKS[id].lineLang}" alt="${esc(l.native)}">${under}`;
-  if (!h || h.kind === "spoken") return `<span class="spoken-label">${S.spoken}</span><span class="spoken">${esc(l.en)}</span>`;
+  if (!h || h.kind === "spoken") return `<span class="spoken-label">${S.spoken}</span><span class="spoken"${en}>${esc(l.en)}</span>${under}`;
   const style = `font-family:'${h.family}',cursive;font-weight:${h.weight};font-size:max(15px, ${h.size}px * var(--hand,1));font-size:max(15px, round(${h.size}px * var(--hand,1), 1px));line-height:${h.lineHeight}`;
-  const hand = `<span class="hand" role="img" aria-label="${esc(text)}"${h.lang ? ` lang="${h.lang}"` : ""}${h.dir ? ` dir="${h.dir}"` : ""} style="${style}">${ink(h, where === "codex" ? LOOKS[id].codexInk || 0 : 0)}</span>`;
+  const hand = `<span class="hand" role="img" aria-label="${esc(text)}"${h.lang ? ` lang="${h.lang}"` : en}${h.dir ? ` dir="${h.dir}"` : ""} style="${style}">${ink(h, where === "codex" ? LOOKS[id].codexInk || 0 : 0)}</span>`;
   return (h.card ? `<span class="slip" style="background:${h.card.background};color:${h.color || h.card.color}">${hand}</span>` : hand) + under;
 }

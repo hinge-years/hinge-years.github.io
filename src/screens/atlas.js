@@ -1,10 +1,11 @@
-// 1 Atlas: b-Atlas, b-Phone-Atlas
+// 1 Atlas: b-Atlas, b-Phone-Atlas; the language control at the top right of the header (prompt 16, frames e-atlas, h-atlas)
 
-import { esc, nativeName } from "../format.js?v=e2c7e49";
-import { settings } from "../content.js?v=e2c7e49";
-import { scene } from "../catalogue.js?v=e2c7e49";
-import { S } from "../strings.js?v=e2c7e49";
-import { BUILT } from "../looks.js?v=e2c7e49";
+import { esc, nativeName } from "../format.js?v=02b6df1";
+import { settings } from "../content.js?v=02b6df1";
+import { scene } from "../catalogue.js?v=02b6df1";
+import { S } from "../strings.js?v=02b6df1";
+import { BUILT } from "../looks.js?v=02b6df1";
+import { languageControl } from "./runbar.js?v=02b6df1";
 
 export function atlas({ phone }) {
   const tiles = settings().map((s) => {
@@ -17,7 +18,7 @@ export function atlas({ phone }) {
     </a></li>`;
   }).join("");
   return `<main class="atlas">
-    <header><div class="head"><h1 tabindex="-1">${S.wordmark}</h1><span class="label tagline">${S.tagline}</span></div>${phone ? "" : `<span class="label span">${S.span}</span>`}</header>
+    <header><div class="head"><h1 tabindex="-1">${S.wordmark}</h1><span class="label tagline">${S.tagline}</span></div>${phone ? languageControl("lang-open", true) : `<div class="side">${languageControl("lang-open", false)}<span class="label span">${S.span}</span></div>`}</header>
     <ul class="tiles">${tiles}</ul>
   </main>`;
 }

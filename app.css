@@ -779,12 +779,39 @@
    --on-signal  the label on them: the setting's ground as in Paris, its ink or white where the ground is under 4.5 to 1
    --accent     small labels on paper: the button color as in Paris, the ink where the button color is under 4.5 to 1 on paper
    --city       the city's name on the cover, with --city-year: as in Paris, smaller where name and year do not fit on one line
-   --gauge      the bar, --track what lies behind it, --mark the start mark, --gain what a choice would add */
+   --gauge      the bar, --track what lies behind it, --mark the start mark, --gain what a choice would add
+   --display and --small begin with the Chinese title and heavy faces on a Chinese page (prompt 16, languages.css);
+   on an English page those are empty and the lists are as before. */
 
 [data-setting="atlas"] {
   --ink: #14161B; --ground: #EDE6D6; --line: rgba(237,230,214,0.32); --dim: #B9B2A2;
   --top: #1F232C; --wood: #3A2C22; --gilt: #B9975B; --label: #F0553A;
 }
+
+/* the language window (prompt 16, section 3): the atlas palette alone, over any screen. The author's colours: card,
+   buttons, text, small text, the label red, the wood and gilt frame of the atlas tiles, and the veil over the atlas;
+   the hairline between the marks and around a button is the atlas's own (--line of the atlas block above). */
+.langveil {
+  --win-veil: rgba(10,11,15,0.78); --win-card: #1F232C; --win-button: #14161B; --win-text: #EDE6D6; --win-small: #B9B2A2;
+  --win-label: #F0553A; --win-wood: #3A2C22; --win-gilt: #B9975B; --win-line: rgba(237,230,214,0.32);
+}
+
+/* the ending page on ground glass (prompt 17): the author's colours, the same in every setting. The sheet's fill, its
+   edge, the line inside its top edge and its shadow; on this screen the focus ring takes white where it took the pale ground */
+.reckoning {
+  --glass: rgba(255,255,255,0.66); --glass-edge: rgba(255,255,255,0.6); --glass-shine: rgba(255,255,255,0.5);
+  --glass-shadow: rgba(18,20,28,0.30); --glass-ring: #FFFFFF;
+}
+/* on the sheet alone, labels and dim text deepen where glass over a dark sky would leave them under 4.5 to 1
+   (prompt 17, section 5, measured by the author against the darkest hundredth of each ending's blurred picture) */
+[data-setting="london1688"] .reckoning .body { --dim-paper: #464239; }
+[data-setting="paris1789"] .reckoning .body { --accent: #7D1E18; --dim-paper: #45413C; }
+[data-setting="lecap1791"] .reckoning .body { --dim-paper: #424346; }
+[data-setting="london1848"] .reckoning .body { --dim-paper: #42413E; }
+[data-setting="delhi1857"] .reckoning .body { --accent: #1E5B39; --dim-paper: #554F4A; }
+[data-setting="kyoto1868"] .reckoning .body { --dim-paper: #514D4A; }
+[data-setting="wuchang1911"] .reckoning .body { --accent: #7C1A15; --dim-paper: #423F39; }
+[data-setting="petrograd1917"] .reckoning .body { --dim-paper: #444447; }
 
 /* shadows and the dimming behind the codex, from the Paris boards; the layouts that use them are shared by all settings */
 :root { --veil: rgba(10,11,15,0.5); --shade: rgba(0,0,0,0.55); --shade-slip: rgba(0,0,0,0.6); }
@@ -797,8 +824,8 @@
   --soft: #D8D1C0; --dim: #B9B2A2;      /* secondary text on dark cards */
   --dim-paper: #4A4640; --rule-paper: #8C8576; --hand-paper: #2E2A24;
   --spine: #D9D1BE; --bust: #46607C; --night: #0B0C10;
-  --display: 'HY Didot Trial', 'Bodoni Moda', Didot, serif; --display-weight: 400;   /* 28 px and up */
-  --small: 'Bodoni Moda', Didot, 'Bodoni MT', serif; --small-weight: 400;            /* below 28 px */
+  --display: var(--han-title,) 'HY Didot Trial', 'Bodoni Moda', Didot, serif; --display-weight: 400;   /* 28 px and up */
+  --small: var(--han-heavy,) 'Bodoni Moda', Didot, 'Bodoni MT', serif; --small-weight: 400;            /* below 28 px */
   --heading-weight: 500; --letter-weight: 600;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
 }
@@ -812,8 +839,8 @@
   /* no Wuchang board shows the codex, the Meanwhile or the reckoning; these four take colors that stand on its other boards */
   --rule-paper: #A9A28F; --spine: #D6CFBB; --bust: #6F857A; --night: #131417;
   --hand-paper: #131417;
-  --display: 'Old Standard TT', 'Times New Roman', serif; --display-weight: 700;
-  --small: 'Old Standard TT', 'Times New Roman', serif; --small-weight: 700;
+  --display: var(--han-title,) 'Old Standard TT', 'Times New Roman', serif; --display-weight: 700;
+  --small: var(--han-heavy,) 'Old Standard TT', 'Times New Roman', serif; --small-weight: 700;
   --heading-weight: 700; --letter-weight: 700;
   --side: 420px; --stance-year: 52px; --stance-who: 25px; --stance-name: 28px;
 }
@@ -831,8 +858,8 @@
   --key-edge: 2px; --key-ground: #15130F;
   --soft: #EADFC6; --dim: #B9AE95; --dim-paper: #514C42; --rule-paper: #B9AE95; --hand-paper: #15130F;
   --spine: rgba(21,19,15,0.16); --bust: #5F6870; --night: #15130F;
-  --display: 'IM Fell English', Georgia, serif; --display-weight: 400;
-  --small: 'IM Fell English', Georgia, serif; --small-weight: 400;
+  --display: var(--han-title,) 'IM Fell English', Georgia, serif; --display-weight: 400;
+  --small: var(--han-heavy,) 'IM Fell English', Georgia, serif; --small-weight: 400;
   --heading-weight: 400; --letter-weight: 400;
   --city: 76px; --city-year: 40px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -846,8 +873,8 @@
   --key-edge: 2px; --key-ground: #10131C;
   --soft: #EDE8DA; --dim: #B4B0A4; --dim-paper: #4E4F51; --rule-paper: #B4B0A4; --hand-paper: #10131C;
   --spine: rgba(16,19,28,0.16); --bust: #5A6A80; --night: #10131C;
-  --display: 'Cormorant Garamond', Garamond, serif; --display-weight: 600;
-  --small: 'Cormorant Garamond', Garamond, serif; --small-weight: 600;
+  --display: var(--han-title,) 'Cormorant Garamond', Garamond, serif; --display-weight: 600;
+  --small: var(--han-heavy,) 'Cormorant Garamond', Garamond, serif; --small-weight: 600;
   --heading-weight: 600; --letter-weight: 600;
   --city: 44px; --city-year: 28px; --city-phone: 42px; --city-year-phone: 24px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -860,8 +887,8 @@
   --gauge: #266841; --track: rgba(23,22,21,0.16); --mark: #171615; --mark-edge: #D9D6CC; --gain: #171615;
   --soft: #D9D6CC; --dim: #A8A59A; --dim-paper: #4D4C48; --rule-paper: #A8A59A; --hand-paper: #171615;
   --spine: rgba(23,22,21,0.16); --bust: #6D6A66; --night: #171615;
-  --display: 'Alfa Slab One', Rockwell, serif; --display-weight: 400;
-  --small: 'Alfa Slab One', Rockwell, serif; --small-weight: 400;
+  --display: var(--han-title,) 'Alfa Slab One', Rockwell, serif; --display-weight: 400;
+  --small: var(--han-heavy,) 'Alfa Slab One', Rockwell, serif; --small-weight: 400;
   --heading-weight: 400; --letter-weight: 400;
   --city: 60px; --city-year: 32px; --city-phone: 57px; --city-year-phone: 30px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -874,8 +901,8 @@
   --gauge: #1F5D3A; --track: rgba(26,21,18,0.16); --mark: #1A1512; --mark-edge: #EFE9DD; --gain: #1A1512;
   --soft: #EFE9DD; --dim: #B9B1A0; --dim-paper: #56504B; --rule-paper: #B9B1A0; --hand-paper: #1A1512;
   --spine: rgba(26,21,18,0.16); --bust: #9A8C74; --night: #1A1512;
-  --display: 'Libre Caslon Text', Caslon, serif; --display-weight: 700;
-  --small: 'Libre Caslon Text', Caslon, serif; --small-weight: 700;
+  --display: var(--han-title,) 'Libre Caslon Text', Caslon, serif; --display-weight: 700;
+  --small: var(--han-heavy,) 'Libre Caslon Text', Caslon, serif; --small-weight: 700;
   --heading-weight: 700; --letter-weight: 700;
   --city: 80px; --city-year: 42px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -888,8 +915,8 @@
   --gauge: #BF2639; --track: rgba(21,19,26,0.16); --mark: #1F3A6B; --mark-edge: transparent; --gain: #1F3A6B;
   --soft: #EFE4C8; --dim: #B9B0A0; --dim-paper: #524E4B; --rule-paper: #B9B0A0; --hand-paper: #15131A;
   --spine: rgba(21,19,26,0.16); --bust: #B9B09A; --night: #15131A;
-  --display: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --display-weight: 600; --city-weight: 800;
-  --small: 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --small-weight: 600; --value-weight: 800;
+  --display: var(--han-title,) 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --display-weight: 600; --city-weight: 800;
+  --small: var(--han-heavy,) 'Shippori Mincho', 'Hiragino Mincho ProN', serif; --small-weight: 600; --value-weight: 800;
   --heading-weight: 600; --letter-weight: 800;
   --city: 62px; --city-year: 34px; --city-phone: 58px; --city-year-phone: 32px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -902,8 +929,8 @@
   --gauge: #C22B2B; --track: rgba(28,27,30,0.16); --mark: #1C1B1E; --mark-edge: #D9DCE0; --gain: #1C1B1E;
   --soft: #D9DCE0; --dim: #9A9CA0; --dim-paper: #515154; --rule-paper: #9A9CA0; --hand-paper: #1C1B1E;
   --spine: rgba(28,27,30,0.16); --bust: #9A9CA0; --night: #1C1B1E;
-  --display: 'Oranienbaum', 'Times New Roman', serif; --display-weight: 400;
-  --small: 'Oranienbaum', 'Times New Roman', serif; --small-weight: 400;
+  --display: var(--han-title,) 'Oranienbaum', 'Times New Roman', serif; --display-weight: 400;
+  --small: var(--han-heavy,) 'Oranienbaum', 'Times New Roman', serif; --small-weight: 400;
   --heading-weight: 400; --letter-weight: 400;
   --city: 69px; --city-year: 36px;
   --side: 400px; --stance-year: 54px; --stance-who: 28px; --stance-name: 30px;
@@ -911,7 +938,7 @@
 
 * { box-sizing: border-box; }
 html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ink); }
-body { margin: 0; background: var(--ink); color: var(--ground); font-family: 'Spectral', Georgia, 'Noto Serif', serif; font-size: 16px; font-style: normal; font-synthesis: none; }
+body { margin: 0; background: var(--ink); color: var(--ground); font-family: var(--han-text,) 'Spectral', Georgia, 'Noto Serif', serif; font-size: 16px; font-style: normal; font-synthesis: none; }
 #app { min-height: 100vh; min-height: 100svh; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 h1, h2, h3 { font-weight: inherit; font-size: inherit; }
@@ -931,7 +958,8 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 /* focus: a pale ring with a dark ring outside it, so that it shows on any picture */
 :focus { outline: none; }
 :focus-visible { outline: 3px solid var(--ground); outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
-.paper :focus-visible, .codex :focus-visible, .reckoning .body :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 8px var(--ground); }
+.paper :focus-visible, .codex :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 8px var(--ground); }
+.reckoning .body :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 8px var(--glass-ring); }   /* prompt 17: white on the glass */
 h1:focus-visible { outline: none; box-shadow: none; }
 
 .label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
@@ -942,7 +970,6 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .button.plain { background: none; border: 1px solid currentColor; padding: 0 22px; font-weight: 400; color: inherit; }
 .card .button.plain { background: var(--ink); }
 .buttons { display: flex; gap: 12px; align-items: center; }
-.home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--ink); border: 1px solid var(--line); border-radius: 2px; font-family: var(--small); font-weight: var(--small-weight); font-size: 18px; color: var(--ground); }
 .letter { flex: none; width: 44px; height: 44px; background: var(--signal); color: var(--on-signal); display: flex; align-items: center; justify-content: center; font-family: var(--small); font-size: 26px; font-weight: var(--letter-weight); }
 .year { color: var(--ground); }
 .diamonds { display: inline-flex; gap: 5px; }
@@ -957,18 +984,20 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .hand .w { display: inline-block; white-space: nowrap; }
 .hand .w > span { display: inline-block; }
 .slip { display: block; padding: 12px 14px; }
-.english { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; margin-top: 8px; }
+.reader { display: block; font-size: 13px; line-height: 1.35; font-weight: 600; margin-top: 8px; }
 .spoken-label { display: block; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
 .choice .spoken-label { color: var(--dim); }
 .codex .spoken-label { color: var(--dim-paper); }
 .spoken { display: block; font-size: 16px; line-height: 1.4; }
 .line-picture { width: 100%; height: auto; border: 1px solid var(--line); }
-.pictured .english { margin-top: 0; }
+.pictured .reader { margin-top: 0; }
 .label [lang="zh-Hant"] { letter-spacing: 0.06em; font-size: 13px; font-weight: 600; }
 
 /* the stage */
-.screen { position: relative; min-height: 100vh; min-height: 100svh; background: var(--ink); isolation: isolate; }
-.scene { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+/* below the run bar (prompt 16): the screen takes the rest of the window, and the scene, fixed behind it, starts at the
+   bar's lower edge and follows it while the bar scrolls away (--bar, set by main.js) */
+.screen { position: relative; min-height: calc(100vh - 44px); min-height: calc(100svh - 44px); background: var(--ink); isolation: isolate; }
+.scene { position: fixed; inset: 0; top: var(--bar, 44px); overflow: hidden; z-index: -1; pointer-events: none; }
 .layer { position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
 /* at rest (--pan 0) each layer lies exactly as on the board; as it moves, --grow widens it just enough to keep its edges off screen */
 .layer.l2 { transform: translateX(calc(var(--pan, 0) * 3px)) scale(calc(1 + var(--grow, 0) / 2)); }
@@ -1026,6 +1055,8 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .atlas .head { display: flex; align-items: baseline; gap: 26px; }
 .atlas h1 { font-family: 'UnifrakturCook', 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: 700; font-size: 72px; line-height: 0.95; letter-spacing: 0.01em; }
 .atlas header .label { color: var(--dim); }
+.atlas header .side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }                 /* prompt 16 */
+.lang-open { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; margin: 0 -14px 2px 0; font-size: 14.5px; color: var(--ground); border: 1px solid var(--line); border-radius: 2px; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 28px; }
 .tile { display: flex; flex-direction: column; gap: 10px; color: var(--ground); }
 .frame { position: relative; display: block; aspect-ratio: 319 / 207; border: 10px solid var(--wood); box-shadow: 0 0 0 2px var(--gilt); overflow: hidden; background: var(--ink); }
@@ -1041,7 +1072,8 @@ h1:focus-visible { outline: none; box-shadow: none; }
 @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .atlas { padding: 20px 16px 28px; gap: 16px; }
-  .atlas header { padding-bottom: 12px; }
+  .atlas header { padding-bottom: 12px; align-items: flex-start; }
+  .lang-open { margin: 0; padding: 0 12px; }
   .atlas .head { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
   .atlas h1 { font-size: 52px; }
   .tiles { gap: 20px 14px; }
@@ -1053,10 +1085,10 @@ h1:focus-visible { outline: none; box-shadow: none; }
 }
 
 /* 2 COVER */
-.screen .ui { position: relative; min-height: 100vh; min-height: 100svh; }
+.screen .ui { position: relative; min-height: calc(100vh - 44px); min-height: calc(100svh - 44px); }
 .cover .ui { padding: 36px 40px 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .cover.right .cover-card { align-self: flex-end; }
-.cover-card { width: var(--side); max-width: 100%; max-height: calc(100svh - 148px); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 12px; }   /* what does not fit scrolls inside the introduction */
+.cover-card { width: var(--side); max-width: 100%; max-height: calc(100svh - 192px); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 12px; }   /* what does not fit scrolls inside the introduction */
 .cover-card > * { flex: none; }
 .cover-card .title { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .cover-card h1 { font-family: var(--display); font-weight: var(--city-weight, var(--display-weight)); font-size: var(--city, 84px); line-height: 0.92; }
@@ -1078,7 +1110,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .cover-card .buttons { padding-top: 4px; }
 
 /* 3 STANCE */
-.stance .ui { padding: 36px 40px 44px; min-height: max(100svh, 700px); }
+.stance .ui { padding: 36px 40px 44px; min-height: max(calc(100svh - 44px), 700px); }
 .stance .top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }   /* a long card lies over the figures */
 .stance-head { width: var(--side); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; }
 .stance-head .title { display: flex; align-items: baseline; gap: 14px; }
@@ -1095,7 +1127,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .stance .figures { position: absolute; left: 60px; right: 60px; bottom: 44px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: end; }
 .stance .one { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .figure { width: min(215px, 100%); height: auto; aspect-ratio: 1 / 2; cursor: pointer; }
-.one .figure { --tall: clamp(240px, calc(100svh - 470px), 430px); height: var(--tall); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
+.one .figure { --tall: clamp(240px, calc(100svh - 514px), 430px); height: var(--tall); width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; }
 .one.on .figure { height: calc(var(--tall) + 40px); }
 .pick { width: 100%; min-height: 56px; background: var(--ink); color: var(--ground); border: 1px solid var(--line); border-radius: 2px; padding: 8px 12px; font-size: 15px; line-height: 1.2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
 .pick[aria-pressed="true"] { background: var(--ground); color: var(--ink); border: 2px solid var(--signal); font-weight: 600; }
@@ -1120,10 +1152,13 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .choice .option { font-family: var(--small); font-weight: var(--small-weight); font-size: 21px; line-height: 1.15; }
 .choice .speaker { color: var(--label); }
 .choice .line { display: block; border-top: 1px solid var(--line); padding-top: 8px; animation: fade 0.5s ease-out calc(var(--at) + 0.25s) backwards; }
-.choice .english { color: var(--soft); }
+.choice .reader { color: var(--soft); }
 .choice .line.pictured { display: flex; flex-direction: column; gap: 10px; border: 0; padding-top: 2px; }
 .choice .line-picture { max-width: 300px; }   /* as on the lines boards */
 .choice:hover, .choice:focus-visible { border-color: var(--ground); }
+/* a reopened chapter (prompt 16, section 2): a band above the course confirmed before, and a 2 px edge in the ground colour */
+.choice .was { position: absolute; left: -1px; right: -1px; bottom: 100%; display: flex; align-items: center; justify-content: center; height: 26px; background: var(--ground); color: var(--ink); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; border-radius: 2px 2px 0 0; }
+.choice.had { outline: 2px solid var(--ground); outline-offset: -1px; }
 .foot { margin: 0 -40px; min-height: 36px; background: var(--ink); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--dim); padding: 4px 16px; }
 .chapter .choices { margin-top: auto; }
 
@@ -1196,13 +1231,25 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .meanwhile .go { flex: none; min-height: 52px; padding: 0 28px; font-size: 17px; max-width: 420px; }
 
 /* 7 RECKONING */
-.reckoning { color: var(--ink); background: var(--ground); min-height: 100vh; }
-.plate { position: relative; height: 43.06vw; min-height: 480px; overflow: hidden; background: var(--ink); }
-.plate > img { position: absolute; left: 50%; top: 0; width: max(100%, 960px); aspect-ratio: 2; transform: translateX(-50%); object-fit: cover; object-position: 50% 70%; }
+/* on ground glass (prompt 17): a second copy of the ending's picture fills the window behind the page, fixed, blurred,
+   reaching 60 px past each edge so that the blur shows no pale rim; it replaces the pale ground of this screen */
+.reckoning { position: relative; isolation: isolate; color: var(--ink); min-height: calc(100vh - 44px); }
+.mist { position: fixed; inset: -60px; z-index: -1; pointer-events: none; overflow: hidden; }
+.mist img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: blur(26px) saturate(0.92); }
+/* the picture at the top stays sharp at its size; its lowest 28 percent, as shown, fades into the copy behind
+   (a mask reads only opacity: the ink stands for opaque) */
+.plate { position: relative; height: 43.06vw; min-height: 480px; overflow: hidden; --shown: max(43.06vw, 480px); }
+.plate > img { position: absolute; left: 50%; top: 0; width: max(100%, 960px); aspect-ratio: 2; transform: translateX(-50%); object-fit: cover; object-position: 50% 70%;
+  -webkit-mask-image: linear-gradient(to bottom, var(--ink) 72%, transparent 100%); mask-image: linear-gradient(to bottom, var(--ink) 72%, transparent 100%);
+  -webkit-mask-size: 100% var(--shown); mask-size: 100% var(--shown); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; }
 .verdict { position: absolute; left: 56px; bottom: 44px; width: 560px; max-width: calc(100% - 112px); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
 .verdict h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: 58px; line-height: 1; }
 .card > .stamp { align-self: flex-start; border: 2px solid var(--ground); padding: 5px 12px; color: var(--ground); transform: rotate(-2deg); }
-.reckoning .body { padding: 56px 56px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 64px; align-items: start; max-width: 1440px; margin: 0 auto; }
+/* the sheet: the page less 48 px each side, 1,344 px at most, drawn 28 px up over the foot of the picture */
+.reckoning .body { padding: 56px 56px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 64px; align-items: start;
+  position: relative; width: min(calc(100% - 96px), 1344px); margin: -28px auto 72px;
+  background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.05); backdrop-filter: blur(20px) saturate(1.05);
+  border: 1px solid var(--glass-edge); border-radius: 3px; box-shadow: inset 0 2px 0 var(--glass-shine), 0 28px 70px var(--glass-shadow); }
 .reckoning .main { display: flex; flex-direction: column; gap: 40px; }
 .reckoning .lead { font-size: 22px; line-height: 1.5; }
 .reckoning .main section { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--ink); padding-top: 18px; }
@@ -1256,9 +1303,8 @@ h1:focus-visible { outline: none; box-shadow: none; }
 
 /* PHONE, 390 by 844 */
 @media (max-width: 700px) {
-  .home { min-height: 44px; padding: 0 14px; font-size: 17px; }
   .cover .ui { padding: 12px; }
-  .cover-card, .cover.right .cover-card { width: 100%; max-height: calc(100svh - 92px); align-self: stretch; padding: 16px 18px 18px; gap: 10px; }
+  .cover-card, .cover.right .cover-card { width: 100%; max-height: calc(100svh - 136px); align-self: stretch; padding: 16px 18px 18px; gap: 10px; }
   .cover-card .title { gap: 14px; }
   .cover-card h1 { font-size: var(--city-phone, 62px); }
   .cover-card .year { font-size: var(--city-year-phone, 34px); }
@@ -1272,7 +1318,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .cover-card .button, .stance-card .button { padding: 0 20px; }
   .cover-card .button:first-child { padding: 4px 12px; line-height: 1.2; }
 
-  .stance .ui { padding: 12px; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+  .stance .ui { padding: 12px; min-height: calc(100svh - 44px); display: flex; flex-direction: column; overflow: hidden; }
   .stance-head { width: 100%; max-width: none; padding: 11px 14px 12px; }
   .stance-head .title { gap: 12px; }
   .stance-head .year { font-size: 40px; }
@@ -1325,6 +1371,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .choice .speaker { font-size: 11px; letter-spacing: 0.12em; color: var(--soft); }
   .choice .line { border: 0; padding: 0; animation: none; --hand: 0.81; }
   .choice .vignette { width: 64px; height: 48px; }
+  .choice .was { position: static; height: 22px; margin: -1px -1px 6px; justify-content: flex-start; padding: 0 8px; align-self: stretch; grid-column: 1 / -1; }
 
   .codex-open .layer.l3 { visibility: hidden; }
   .codex { left: 0; right: 0; top: 64px; bottom: 0; width: auto; max-width: none; border-radius: 2px 2px 0 0; box-shadow: 0 -14px 40px var(--shade); }
@@ -1359,14 +1406,14 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .slip-news .parts .figs, .slip-news .parts .note { font-size: 12.5px; }
   .meanwhile .go { font-size: 16px; padding: 6px 16px; }
 
-  .plate { height: auto; min-height: 0; background: none; overflow: visible; }
-  .plate::before { content: ""; display: block; height: 300px; background: var(--ink); }
-  .plate > img { top: -40px; width: 720px; height: 360px; left: 50%; clip-path: inset(40px 0 20px 0); }
+  .plate { height: auto; min-height: 0; overflow: visible; }
+  .plate::before { content: ""; display: block; height: 300px; }
+  .plate > img { top: -40px; width: 720px; height: 360px; left: 50%; clip-path: inset(40px 0 20px 0); --shown: 300px; -webkit-mask-position: 0 40px; mask-position: 0 40px; }
   .reckoning { overflow-x: hidden; }
   .verdict { position: relative; left: auto; bottom: auto; width: auto; max-width: none; margin: -56px 16px 0; padding: 16px 18px 18px; gap: 10px; }
   .verdict h1 { font-size: 38px; }
   .card > .stamp { padding: 4px 10px; }
-  .reckoning .body { padding: 24px 24px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+  .reckoning .body { padding: 24px 24px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 28px; width: calc(100% - 24px); margin: 16px auto 32px; }   /* the sheet: 12 px each side, 16 px below the picture */
   .reckoning .lead { font-size: 17.5px; }
   .reckoning .body > section.room { gap: 8px !important; }
   .reckoning .body > section:not(.forces) { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--ink); padding-top: 14px; }
@@ -1400,3 +1447,136 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .folds .ends { display: flex; flex-direction: column; gap: 10px; padding: 10px 0 4px; font-size: 15px; line-height: 1.5; }
   .reckoning .go .button { padding: 6px 16px; }
 }
+
+/* 0 THE RUN BAR (prompt 16, section 1; reference/prompt16/runbar-and-window.css). Colours from the setting, none added:
+   ground --ink, text --ground, the dim words --dim, the hairline and the lower edge --line. The edge is drawn inside
+   the bar, so that every control in it is the full 44 px high. Pointed at, a control underlines its words. */
+.runbar { position: relative; z-index: 6; display: flex; align-items: stretch; height: 44px; padding: 0 28px 0 16px; background: var(--ink); box-shadow: inset 0 -1px 0 var(--line); color: var(--ground); font-size: 14.5px; line-height: 1; white-space: nowrap; }
+.runbar a, .runbar button { display: inline-flex; align-items: center; gap: 9px; padding: 0 14px; color: var(--ground); }
+.runbar a:hover, .runbar button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.rb-back svg { width: 8px; height: 14px; flex: none; }
+.rb-back { font-weight: 600; }
+.rb-to { font-weight: 400; color: var(--dim); }
+.rb-to::before { content: "·" / ""; margin-right: 9px; }
+.rb-rule { width: 1px; margin: 11px 6px; background: var(--line); }
+.rb-home { font-family: var(--small); font-weight: var(--small-weight); font-size: 18px; }
+.rb-where { display: inline-flex; align-items: center; padding: 0 6px; color: var(--dim); font-size: 13.5px; }
+.rb-gap { flex: 1; }
+.rb-lang { font-size: 13.5px; }
+/* the globe of the language control */
+.globe { position: relative; display: inline-block; flex: none; width: 15px; height: 15px; border: 1px solid currentColor; border-radius: 50%; }
+.globe::before { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 7px; margin-left: -4.5px; border: 1px solid currentColor; border-radius: 50%; }
+.globe::after { content: ""; position: absolute; left: -1px; right: -1px; top: 50%; border-top: 1px solid currentColor; }
+@media (max-width: 1080px) { .rb-where { display: none; } }
+@media (max-width: 860px) { .rb-to, .rb-rule { display: none; } }
+@media (max-width: 700px) {
+  .runbar { padding: 0 4px; font-size: 14px; }
+  .runbar a, .runbar button { padding: 0 11px; }
+  .rb-home { position: absolute; left: 50%; top: 0; height: 44px; transform: translateX(-50%); font-size: 17px; }
+}
+
+/* 8 THE LANGUAGE WINDOW (prompt 16, section 3): the atlas palette alone (settings.css, .langveil), the faces in languages.css */
+.langveil { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--win-veil); animation: fade 0.28s ease-out; }
+.langcard { width: 520px; max-width: 100%; max-height: 100%; overflow-y: auto; background: var(--win-card); color: var(--win-text); border: 10px solid var(--win-wood); box-shadow: 0 0 0 2px var(--win-gilt), 0 30px 80px var(--shade); padding: 30px 34px 34px; display: flex; flex-direction: column; gap: 22px; }
+.langcard .marks { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--win-line); }
+.langcard .marks .en { font-family: 'UnifrakturCook', 'UnifrakturMaguntia', serif; font-weight: 700; font-size: 54px; line-height: 1; }
+.langcard .marks .zh { display: flex; gap: 22px; align-items: baseline; font-size: 27px; letter-spacing: 0.06em; }
+.langcard .marks .zh span + span { padding-left: 22px; border-left: 1px solid var(--win-line); }
+.langcard h2 { font-size: 13px; letter-spacing: 0.14em; font-weight: 600; color: var(--win-label); text-align: center; }
+.langcard ul { display: flex; flex-direction: column; gap: 12px; }
+.langcard button { width: 100%; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; border: 1px solid var(--win-line); border-radius: 2px; background: var(--win-button); color: var(--win-text); }
+.langcard button .n { font-size: 22px; font-weight: 600; }
+.langcard button .t { font-size: 14px; color: var(--win-small); text-align: right; }
+.langcard button.on { border-color: var(--win-gilt); box-shadow: inset 0 0 0 1px var(--win-gilt); }
+.langcard button.on .t { color: var(--win-text); }
+.langcard button:hover { border-color: var(--win-text); }
+.langcard :focus-visible { outline-color: var(--win-text); box-shadow: 0 0 0 8px var(--win-card); }
+.langcard button.on:focus-visible { box-shadow: inset 0 0 0 1px var(--win-gilt), 0 0 0 8px var(--win-card); }
+@media (max-width: 700px) {
+  .langcard { border-width: 6px; padding: 22px 18px; gap: 18px; }
+  .langcard .marks .en { font-size: 44px; }
+  .langcard .marks .zh { font-size: 22px; gap: 14px; }
+  .langcard .marks .zh span + span { padding-left: 14px; }
+  .langcard button { min-height: 60px; padding: 0 16px; }
+  .langcard button .n { font-size: 20px; }
+  .langcard button .t { font-size: 13px; }
+}
+
+/* The faces of the two Chinese languages (prompt 16, section 5) and the language window's own small faces.
+
+   A browser loads a font file only when the page sets text in its face: the three files of a Chinese language only in
+   that language (about 1.4 MB for 繁體, 1.1 MB for 简体), and English none of them. The six small files of the window
+   (16 KB in all) serve the window and the language control in every language. Each file is declared for every weight,
+   so that no browser thickens a face by itself. A Chinese face stands first in each list and holds no Latin letters
+   or digits: years, gauge values and Latin words keep each setting's Latin face, and running Latin keeps Spectral.
+
+   The rules for a Chinese page follow reference/prompt16/zh-Hant-HK.css and zh-Hans.css, the rules the frames were made
+   with, which stood in a sheet loaded only in that language. Here they are scoped with :where(), which adds no weight,
+   so that each one meets the game's own rules exactly as it did there. In the game's own terms: --display takes the
+   title face, --small the heavy text face and body the regular text face (settings.css and base.css name the
+   variables; on an English page they are empty). */
+
+@font-face { font-family: "Hinge Title Hant"; src: url("fonts/zh-Hant-HK/title.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hinge Text Hant"; src: url("fonts/zh-Hant-HK/text-regular.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hinge Heavy Hant"; src: url("fonts/zh-Hant-HK/text-bold.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hinge Title Hans"; src: url("fonts/zh-Hans/title.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hinge Text Hans"; src: url("fonts/zh-Hans/text-regular.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hinge Heavy Hans"; src: url("fonts/zh-Hans/text-medium.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* the window shows both forms of Chinese in every language of the page */
+@font-face { font-family: "Window Title Hant"; src: url("fonts/window/title-hant.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Window Heavy Hant"; src: url("fonts/window/hant-bold.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Window Text Hant"; src: url("fonts/window/hant-regular.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Window Title Hans"; src: url("fonts/window/title-hans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Window Heavy Hans"; src: url("fonts/window/hans-medium.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Window Text Hans"; src: url("fonts/window/hans-regular.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* the three faces of each Chinese language */
+html[lang="zh-Hant-HK"] { --zh-title: "Hinge Title Hant"; --zh-text: "Hinge Text Hant"; --zh-heavy: "Hinge Heavy Hant"; }
+html[lang="zh-Hans"] { --zh-title: "Hinge Title Hans"; --zh-text: "Hinge Text Hans"; --zh-heavy: "Hinge Heavy Hans"; }
+html[lang="zh-Hant-HK"], html[lang="zh-Hans"] { --han-title: var(--zh-title), var(--zh-heavy),; --han-heavy: var(--zh-heavy),; --han-text: var(--zh-text),; }
+
+/* the atlas title: the wordmark in the title face in place of the blackletter */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .atlas h1 { font-family: var(--zh-title), var(--zh-heavy), serif; font-weight: 400; font-size: 66px; line-height: 1.05; letter-spacing: 0.06em; }
+@media (max-width: 700px) {
+  :where(html[lang="zh-Hant-HK"]) .atlas h1 { font-size: 48px; }
+  :where(html[lang="zh-Hans"]) .atlas h1 { font-size: 40px; }
+}
+/* Chinese has no capitals to space out: labels are 13 px with 0.08 em between characters */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .label { letter-spacing: 0.08em; font-size: 13px; }
+/* the heavy text face: headings of courses, labels, buttons, names, emphasis */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) strong,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) b,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .button,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) button,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .label,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .runbar,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .tile .place,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .tile .event { font-family: var(--zh-heavy), "Spectral", serif; }
+/* running Chinese takes more room between lines; a cover title of two lines more than Latin capitals need */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) p,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .intro,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .caption,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .page,
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .reader { line-height: 1.7; }
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .cover-card h1 { line-height: 1.15; }
+/* a Chinese name in the local language (Wuchang) follows the same faces */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) [lang="zh-Hant"] { font-family: var(--zh-heavy), serif; font-weight: 400; }
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .cover-card .own [lang="zh-Hant"] { font-family: var(--zh-title), var(--zh-heavy), serif; font-weight: 400; }
+/* the wordmark in the run bar */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .runbar a.rb-home { font-family: var(--zh-title), var(--zh-heavy), serif; font-size: 22px; letter-spacing: 0.06em; font-weight: 400; }
+@media (max-width: 700px) { :where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .runbar a.rb-home { font-size: 20px; } }
+
+/* the language control shows the name of the current language; the text faces are cut to the game's text, which does
+   not hold 繁體中文 or 简体中文, so the name takes the window's heavy faces, which do */
+.rb-lang [lang="zh-Hant-HK"], .lang-open [lang="zh-Hant-HK"] { font-family: "Window Heavy Hant", serif; }
+.rb-lang [lang="zh-Hans"], .lang-open [lang="zh-Hans"] { font-family: "Window Heavy Hans", serif; }
+
+/* the window: each language in its own faces */
+.langcard [lang="en"] { font-family: "Spectral", Georgia, serif; }
+.langcard [lang="zh-Hant-HK"] { font-family: "Window Heavy Hant", serif; }
+.langcard [lang="zh-Hans"] { font-family: "Window Heavy Hans", serif; }
+.langcard .marks .zh [lang="zh-Hant-HK"] { font-family: "Window Title Hant", serif; font-weight: 400; }
+.langcard .marks .zh [lang="zh-Hans"] { font-family: "Window Title Hans", serif; font-weight: 400; }
+.langcard button[lang="zh-Hant-HK"] .t { font-family: "Window Text Hant", serif; }
+.langcard button[lang="zh-Hans"] .t { font-family: "Window Text Hans", serif; }
+.langcard button[lang="en"] .t { font-family: "Spectral", Georgia, serif; }

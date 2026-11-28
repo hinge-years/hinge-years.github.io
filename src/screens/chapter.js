@@ -1,16 +1,17 @@
 // 4 Chapter: b-Main with the narration in a row as on b-Wuchang-Chapter, b-Phone-Chapter
 
-import { esc, cards, inSentence, speakerName } from "../format.js?v=e2c7e49";
-import { speakerFor } from "../content.js?v=e2c7e49";
-import { picture, pictureAlt } from "../catalogue.js?v=e2c7e49";
-import { stage } from "../scene.js?v=e2c7e49";
-import { panel } from "../forces.js?v=e2c7e49";
-import { line, isPicture } from "../speech.js?v=e2c7e49";
-import { letter } from "./parts.js?v=e2c7e49";
-import { S, T, fill } from "../strings.js?v=e2c7e49";
-import { LOOKS } from "../looks.js?v=e2c7e49";
+import { esc, cards, inSentence, speakerName } from "../format.js?v=02b6df1";
+import { speakerFor, chinesePage } from "../content.js?v=02b6df1";
+import { picture, pictureAlt } from "../catalogue.js?v=02b6df1";
+import { stage } from "../scene.js?v=02b6df1";
+import { panel } from "../forces.js?v=02b6df1";
+import { line, isPicture } from "../speech.js?v=02b6df1";
+import { letter } from "./parts.js?v=02b6df1";
+import { S, T, fill } from "../strings.js?v=02b6df1";
+import { LOOKS } from "../looks.js?v=02b6df1";
 
-export function chapter({ s, st, run, ch, phone }) {
+// was: on a chapter reopened from its Meanwhile, the course confirmed before (prompt 16, section 2)
+export function chapter({ s, st, run, ch, phone, was = null }) {
   const c = s.chapters[ch];
   const text = cards(c.txt);
   const ask = fill(T.what, { stance: inSentence(st.n) });
@@ -19,15 +20,16 @@ export function chapter({ s, st, run, ch, phone }) {
     const who = speakerFor(s.id, ch, i);
     const vignette = `<img class="vignette" src="${picture(s.id, `choice-${ch + 1}${"abc"[i]}`)}" alt="">`;
     const pic = isPicture(s.id, who) ? " pictured" : "";
-    const words = `<span class="option">${esc(o.t)}</span><span class="label speaker">${speakerName(who.speaker.name)}</span>`;
+    const words = `<span class="option">${esc(o.t)}</span><span class="label speaker">${speakerName(who.speaker.name, chinesePage())}</span>`;
     const id = `data-act="codex-choice" data-i="${i}" data-key="choice-${i}"`;
-    if (phone) return `<li><button type="button" class="card choice" ${id}>
+    const had = was === i ? " had" : "", band = was === i ? `<span class="was">${esc(S.earlierChoice)}</span>` : "";
+    if (phone) return `<li><button type="button" class="card choice${had}" ${id}>${band}
         <span class="bust"><img src="${picture(s.id, `npc-${who.n}-urging`)}" alt="" style="object-position:${LOOKS[s.id].busts[who.n - 1]}">${letter(i)}</span>
         <span class="words">${words}<span class="line${pic}">${line(s.id, who, "phone")}</span></span>
         ${vignette}</button></li>`;
     return `<li class="speaker-place" style="--turn:${i}">
         <span class="npc"><img class="neutral" src="${picture(s.id, `npc-${who.n}`)}" alt=""><img class="urging" src="${picture(s.id, `npc-${who.n}-urging`)}" alt="${esc(pictureAlt(s.id, `npc-${who.n}-urging`))}"></span>
-        <button type="button" class="card choice" ${id}>
+        <button type="button" class="card choice${had}" ${id}>${band}
           <span class="top">${letter(i)}${vignette}</span>${words}<span class="line${pic}">${line(s.id, who, "card")}</span>
         </button></li>`;
   }).join("");

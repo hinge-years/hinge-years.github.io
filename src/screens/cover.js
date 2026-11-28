@@ -1,10 +1,9 @@
 // 2 Setting cover: b-Cover, b-Phone-Cover
 
-import { esc, shortPlace, nativeName } from "../format.js?v=e2c7e49";
-import { stage } from "../scene.js?v=e2c7e49";
-import { home } from "./parts.js?v=e2c7e49";
-import { S, T, fill } from "../strings.js?v=e2c7e49";
-import { LOOKS } from "../looks.js?v=e2c7e49";
+import { esc, shortPlace, nativeName } from "../format.js?v=02b6df1";
+import { stage } from "../scene.js?v=02b6df1";
+import { S, T, fill } from "../strings.js?v=02b6df1";
+import { LOOKS } from "../looks.js?v=02b6df1";
 
 const title = (s) => (LOOKS[s.id].nativeTitle
   ? `<div class="title native"><span class="own">${nativeName(s.native, s.id)}</span><span class="latin"><span class="year">${s.year}</span><h1 tabindex="-1">${esc(s.place)}</h1></span></div>`
@@ -14,7 +13,6 @@ export function cover({ s, phone }) {
   return `<main class="screen cover ${LOOKS[s.id].cover}${LOOKS[s.id].nativeTitle ? " own-name" : ""}">
     ${stage(s.id, "cover", { y: 70 })}
     <div class="ui">
-      ${home()}
       <section class="card cover-card">
         <div class="label">${esc(s.event)}</div>
         ${title(s)}

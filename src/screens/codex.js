@@ -1,14 +1,14 @@
 // 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance. Readers see it as the dossier (prompt 15).
 
-import { esc, inSentence, shortPlace, speakerName } from "../format.js?v=e2c7e49";
-import { grain, preview } from "../engine.js?v=e2c7e49";
-import { speakerFor } from "../content.js?v=e2c7e49";
-import { picture } from "../catalogue.js?v=e2c7e49";
-import { previewBars } from "../forces.js?v=e2c7e49";
-import { line, isPicture } from "../speech.js?v=e2c7e49";
-import { diamonds, leverageWord, letter, p } from "./parts.js?v=e2c7e49";
-import { S, T, fill } from "../strings.js?v=e2c7e49";
-import { LOOKS } from "../looks.js?v=e2c7e49";
+import { esc, inSentence, shortPlace, speakerName } from "../format.js?v=02b6df1";
+import { grain, preview } from "../engine.js?v=02b6df1";
+import { speakerFor, chinesePage } from "../content.js?v=02b6df1";
+import { picture } from "../catalogue.js?v=02b6df1";
+import { previewBars } from "../forces.js?v=02b6df1";
+import { line, isPicture } from "../speech.js?v=02b6df1";
+import { diamonds, leverageWord, letter, p } from "./parts.js?v=02b6df1";
+import { S, T, fill } from "../strings.js?v=02b6df1";
+import { LOOKS } from "../looks.js?v=02b6df1";
 
 const part = (h, body) => `<section><h2 class="label">${esc(h)}</h2>${body}</section>`;
 const frame = (kind, body, go, big = "") => `<div class="veil" data-act="close-veil">${big}
@@ -28,7 +28,7 @@ export function decision({ s, st, run, ch, phone }, i) {
   const head = phone
     ? `<div class="head"><span class="bust">${bust(LOOKS[s.id].busts[who.n - 1])}${letter(i)}</span>${title}</div>`
     : `<div class="head">${letter(i)}${title}</div>
-       <div class="said">${bust("50% 4%")}<div><span class="label name">${speakerName(who.speaker.name)}</span>${isPicture(s.id, who) ? `<span class="pictured">${line(s.id, who, "codex")}</span>` : line(s.id, who, "codex")}</div><img class="vignette" src="${picture(s.id, `choice-${ch + 1}${"abc"[i]}`)}" alt=""></div>`;
+       <div class="said">${bust("50% 4%")}<div><span class="label name">${speakerName(who.speaker.name, chinesePage())}</span>${isPicture(s.id, who) ? `<span class="pictured">${line(s.id, who, "codex")}</span>` : line(s.id, who, "codex")}</div><img class="vignette" src="${picture(s.id, `choice-${ch + 1}${"abc"[i]}`)}" alt=""></div>`;
   const note = g === "n" ? p(S.neitherNote) : `<p><strong>${g === "f" ? S.withGrain : S.againstGrain}.</strong> ${g === "f" ? S.withNote : S.againstNote}</p>`;
   const body = head + part(S.background, p(o.bg)) + part(S.choiceMatters, p(o.m))
     + part(fill(T.forYou, { stance: inSentence(st.n) }), note + previewBars(s, run.values, preview(run.values, st, o)));
