@@ -796,6 +796,11 @@
   --win-label: #F0553A; --win-wood: #3A2C22; --win-gilt: #B9975B; --win-line: rgba(237,230,214,0.32);
 }
 
+/* the Code (prompt 21): the homepage's colours in every setting. The sheet carries the atlas block above (ground --top to
+   --ink, text --ground, small text and labels --dim, hairlines --line); the board inside it carries its own setting's.
+   The one colour of the author's that the atlas block lacks: a marked row, the text colour at 7 in 100. */
+.code { --code-row: rgba(237,230,214,0.07); }
+
 /* the ending page on ground glass (prompt 17): the author's colours, the same in every setting. The sheet's fill, its
    edge, the line inside its top edge and its shadow; on this screen the focus ring takes white where it took the pale ground */
 .reckoning {
@@ -1505,6 +1510,213 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .langcard button .t { font-size: 13px; }
 }
 
+/* 9 THE CODE (prompt 21). The author's prototype, reference/prompt21/reference/code-prototype.css, is the reference for the
+   measures; colours come from the homepage's palette, which the sheet carries (settings.css), and on the board from the
+   setting's own. */
+
+/* the book beside a group of numbers: 26 by 22, 12 px after the words and centred on their line (raised 0.12 em from the
+   middle of their small letters to the middle of the line), in their colour at 90 in 100; its target reaches 44 by 44. Pointed at or focused it rises 2 px and grows to 1.14; pressed it shrinks to 0.95 */
+.code-book { position: relative; top: -0.12em; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 22px; margin: -6px 0 -6px 12px; vertical-align: middle; color: inherit; opacity: 0.9; transition: opacity 0.14s ease-out; }
+.code-book::after { content: ""; position: absolute; inset: -11px -9px; }
+.code-book svg { display: block; transform-origin: 50% 85%; transition: transform 0.14s ease-out; }
+.code-book:hover, .code-book:focus-visible { opacity: 1; }
+.code-book:hover svg, .code-book:focus-visible svg { transform: translateY(-2px) scale(1.14); }
+.code-book:active svg { transform: scale(0.95); }
+.code-book:focus-visible, .reckoning .body .code-book:focus-visible { outline: none; box-shadow: none; }
+.code-book:focus-visible svg { outline: 2px solid currentColor; outline-offset: 3px; }
+/* a screen appears: after 1.2 s each book shivers once, the books of a screen 0.18 s apart (--d, main.js), and again 7 s
+   later; never once the Code has been opened in this browser. It turns about the foot of its spine */
+@keyframes shiver { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-9deg); } 38% { transform: rotate(8deg); } 58% { transform: rotate(-5deg); } 78% { transform: rotate(3deg); } }
+html:not(.code-known) .code-book svg { animation: shiver 0.7s ease-in-out var(--d, 1.2s), shiver 0.7s ease-in-out calc(var(--d, 1.2s) + 7s); }
+/* where a device asks for less motion, no shiver and no rise (base.css stops the movement): the book goes to full
+   strength and takes a hairline beneath it */
+@media (prefers-reduced-motion: reduce) {
+  .code-book:hover svg, .code-book:focus-visible svg, .code-book:active svg { transform: none; }
+  .code-book:hover, .code-book:focus-visible, .reckoning .body .code-book:focus-visible { box-shadow: 0 3px 0 -1.5px currentColor; }
+}
+/* where the books stand: in the gauges card's head after its name, the key kept at the right; on the stance card at the
+   end of the leverage row; in the slip's heading after its last diamond */
+.code-last { white-space: nowrap; }
+.forces header .code-book { align-self: center; top: 0; margin: -6px auto -6px 4px; }
+.stance-card .row .code-book { top: 0; }
+.slip-news h2 .code-book { top: 0; margin-left: -2px; }
+
+/* the sheet: over the whole page, scrolling within itself */
+html.code-open, html.code-open body { overflow: hidden; }
+.code-veil { position: fixed; inset: 0; z-index: 25; overflow-y: auto; overscroll-behavior: contain; }
+.code { position: relative; min-height: 100%; background: linear-gradient(var(--top), var(--ink)); color: var(--ground); }
+.code-close { position: fixed; top: 18px; right: 28px; z-index: 2; min-height: 40px; padding: 0 22px; font-size: 15px; }
+.code-page { max-width: 1000px; margin: 0 auto; padding: 36px 40px 80px; }
+/* the head: the emblem, the title as the homepage's wordmark, the label of the run or the setting */
+.code-head { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.code-head .head { display: flex; align-items: center; gap: 26px; }
+.code-head .emblem { flex: none; width: 76px; height: auto; margin-right: -6px; }
+.code-head h1 { font-family: 'UnifrakturCook', 'UnifrakturMaguntia', 'Old English Text MT', serif; font-weight: 700; font-size: 72px; line-height: 0.95; letter-spacing: 0.01em; }
+.code-head .label { align-self: flex-end; padding-bottom: 12px; color: var(--dim); }
+/* the six parts: a row of their names, then each with its number */
+.code-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; padding-top: 14px; }
+.code-nav button { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.code-nav button:hover, .code-nav button:focus-visible { color: var(--ground); }
+.code-nav .no { line-height: normal; }
+/* Close and the six names reach the design brief's 44 px for a touch without changing how they look; where the names
+   wrap on a wide window their rows stand far enough apart for it. On a phone they keep the prototype's 6 px between rows,
+   and their targets meet there */
+.code-close::after { content: ""; position: absolute; inset: -4px; }
+.code-nav { row-gap: 22px; }
+.code-nav button { position: relative; }
+.code-nav button::after { content: ""; position: absolute; inset: -11px -13px; }
+.code .no { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1px solid var(--line); color: var(--ground); font-size: 12.5px; font-weight: 500; line-height: 1.15; letter-spacing: 0; }
+.code-main { display: flex; flex-direction: column; gap: 54px; padding-top: 34px; }
+.code-main section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px; }
+.code-main h2 { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; line-height: 1.15; }
+.code-main p { max-width: 760px; font-size: 17px; line-height: 1.55; }
+.code-main p.why { font-size: 16px; }
+.code-main p.small { font-size: 14.5px; color: var(--dim); }
+/* figures in the face of the homepage's years */
+.code-values td, .code-sum td.res, .code-three td b, .code-main .keyline b, .code-letter { font-family: 'Bodoni Moda', Didot, serif; }
+.code table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.code thead th { font-size: 11.5px; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; text-align: left; vertical-align: top; }
+.code .icon { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; background: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.code .icon img { width: 18px; height: 18px; }
+.code .rowh { display: flex; align-items: center; gap: 10px; }
+.code .only-phone { display: none; }
+
+/* 1 · Values: the gauges card on paper, in its setting's colours */
+.code-board { background: var(--ground); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 0 0 1px var(--line); padding: 22px 28px 14px; }
+.code-board header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 6px; }
+.code-board header .label { color: var(--dim-paper); }
+.code-board .key { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dim-paper); }
+.code-board .recmark { display: inline-block; flex: none; width: 8px; height: 8px; margin: 0 4px 0 16px; border: 1.5px solid var(--ink); transform: rotate(45deg); }
+.code-values thead th { padding: 6px 0 8px; text-align: right; color: var(--dim-paper); border-bottom: 1px solid var(--ink); }
+.code-values thead th:first-child { width: 300px; }
+.code-values thead th.barcol { width: 180px; padding: 6px 28px 8px; }
+.code-values thead .ends { display: flex; justify-content: space-between; font-weight: 400; letter-spacing: 0; }
+.code-values tbody th { width: 300px; padding: 16px 0; text-align: left; vertical-align: top; font-size: 15.5px; font-weight: 500; line-height: 1.4; border-bottom: 1px solid var(--track); }
+.code-values tbody th .rowh { align-items: flex-start; gap: 12px; }
+.code-values tbody th b { display: block; font-size: 21px; font-weight: 500; line-height: 1.4; }
+.code-values tbody th small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--dim-paper); }
+.code-values td { padding: 16px 0 16px 18px; text-align: right; vertical-align: middle; font-size: 30px; line-height: 1.4; white-space: nowrap; border-bottom: 1px solid var(--track); }
+.code-values td.barcol { padding: 0 28px; }
+.code-values td.res { font-size: 40px; font-weight: 500; }
+.code-values td.rec, .code-values th.rec { color: var(--dim-paper); }
+.code-values td.rec { font-size: 24px; }
+.code-values tbody tr:last-child > * { border-bottom: 0; }
+.code .tri { margin-right: 0.18em; width: 0.6em; height: 0.52em; }
+.code .track { position: relative; display: block; width: 100%; height: 10px; }
+.code-board .recm { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border: 1.5px solid var(--ink); background: var(--ground); transform: rotate(45deg); }
+
+/* 2 · Leverage: five bars out of ×1.3, a hairline across them at ×1 */
+.code-lev { table-layout: fixed; }
+.code-lev thead th { padding: 0 0 4px; }
+.code-lev thead th:nth-child(1), .code-lev tbody th { width: 330px; }
+.code-lev thead th:nth-child(2), .code-lev td.d { width: 90px; }
+.code-lev thead th:nth-child(4), .code-lev td.x { width: 80px; }
+.code-lev thead th.barcol { width: 360px; padding: 0 28px 4px; }   /* 330, 90, 360 and 80, spread over the full width as on the prototype */
+.code-lev .scale { position: relative; display: block; height: 16px; }
+.code-lev .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 12px; line-height: 1.4; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--dim); }
+.code-lev tbody th { padding: 11px 16px 11px 0; text-align: left; vertical-align: top; font-size: 20px; font-weight: 500; line-height: 1.4; border-bottom: 1px solid var(--line); }
+.code-lev td { padding: 11px 0; vertical-align: middle; font-size: 15.5px; line-height: 1.4; border-bottom: 1px solid var(--line); }
+.code-lev td.barcol { padding: 0 28px; }
+.code-lev .track { background: var(--line); }
+.code-lev .track .fill { background: var(--ground); }
+.code-lev .track .one { position: absolute; top: -9px; bottom: -9px; width: 1px; background: var(--dim); }
+.code-lev td.x { text-align: right; font-size: 21px; font-weight: 500; }
+.code-lev tr.you > * { background: var(--code-row); }
+.code-lev tr.you th { font-weight: 600; }
+.code .tag { display: inline-block; margin-left: 10px; padding: 1px 7px; border: 1px solid var(--line); vertical-align: middle; font-size: 11px; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+.code-main p.why strong { font-weight: 600; }
+
+/* 3 · Course and 4 · Events: tables on the dark ground between two hairlines */
+.code-fig { display: flex; flex-direction: column; gap: 12px; padding: 14px 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.code-fig .cap { font-size: 13.5px; color: var(--dim); }
+.code-fig th, .code-fig td { padding: 9px 12px 9px 0; text-align: left; vertical-align: top; font-size: 15.5px; line-height: 1.4; font-weight: 400; border-bottom: 1px solid var(--line); }
+.code-fig tbody th { font-weight: 500; }
+.code-fig thead th { font-size: 11.5px; line-height: 1.4; font-weight: 600; }
+.code-sum td, .code-parts td { font-size: 20px; white-space: nowrap; }
+.code-sum td.res { font-size: 24px; }
+/* a chapter not yet decided: its three courses, each figure as written and the move */
+.code-three thead th { padding: 4px 0 8px; text-align: right; font-weight: 400; }
+.code-three thead th .icon, .code-parts thead th .icon { margin-right: 6px; vertical-align: middle; }
+.code-three tbody th { padding: 12px 12px 12px 0; font-size: 17px; font-weight: 400; border-top: 1px solid var(--line); }
+.code-three .rowh { align-items: baseline; gap: 12px; }
+.code-letter { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px solid var(--line); font-size: 15px; line-height: 1.4; }
+.code-three td { padding: 12px 0 12px 16px; text-align: right; white-space: nowrap; border-top: 1px solid var(--line); }
+.code-three td.g { text-align: left; font-size: 14px; color: var(--dim); }
+.code-three td .w { margin-right: 10px; font-size: 15px; color: var(--dim); }
+.code-three td b { font-size: 22px; font-weight: 500; }
+.code-main .keyline { padding-top: 10px; }
+.code-main .keyline .w { margin-right: 10px; font-size: 14px; }
+.code-main .keyline b { margin: 0 4px 0 14px; font-size: 16px; font-weight: 500; color: var(--ground); }
+/* the grains under it, the one that applied marked */
+.code-grains { margin-top: -1px; }
+.code-grains li { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; max-width: 760px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; color: var(--dim); }
+.code-grains b { font-size: 19px; font-weight: 500; color: var(--ground); }
+.code-grains strong { font-weight: 500; color: var(--ground); }
+.code-grains li.on { margin-left: -10px; padding-left: 10px; background: var(--code-row); color: var(--ground); }
+/* the events of a chapter: a weaker one with its figure as written struck through and its note */
+.code-parts thead th { white-space: nowrap; }
+.code-parts thead th .icon { margin-right: 8px; }
+.code-parts .note { display: block; max-width: 420px; margin-top: 3px; font-size: 13.5px; line-height: 1.4; font-weight: 400; color: var(--dim); }
+.code-parts s { font-size: 16px; color: var(--dim); text-decoration-thickness: 1px; }
+.code-parts tr.total > * { border-bottom: 0; border-top: 1px solid var(--ground); font-weight: 500; }
+
+/* 5 · Ending and 6 · Positions */
+.code-ends { list-style: none; counter-reset: ending; }
+.code-ends li { counter-increment: ending; display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.6; }
+.code-ends li::before { content: counter(ending); grid-row: 1 / 3; font-size: 22px; color: var(--dim); }
+.code-ends li > * { grid-column: 2; }
+.code-ends strong { font-size: 21px; font-weight: 400; }
+.code-ends .cond { font-size: 15px; font-weight: 600; color: var(--dim); }
+.code-ends li.on { margin-left: -10px; padding-left: 10px; background: var(--code-row); }
+.code-list { display: flex; flex-direction: column; gap: 4px; padding-left: 20px; font-size: 17px; line-height: 1.6; }
+.code-list li { max-width: 760px; padding-left: 18px; }
+
+@media (max-width: 700px) {
+  .code-close { top: 10px; right: 10px; min-height: 36px; }
+  .code-page { padding: 18px 16px 60px; }
+  .code-head .head { flex-wrap: wrap; gap: 6px; }
+  .code-head .emblem { width: 54px; margin-right: 8px; }
+  .code-head h1 { font-size: 52px; }
+  .code-head .label { order: -1; width: 100%; padding: 0 96px 0 0; }   /* clear of Close */
+  .code-nav { gap: 6px 16px; }
+  .code-nav button::after { inset: -3px -8px; }
+  .code-nav button { font-size: 11px; letter-spacing: 0.08em; }
+  .code .only-phone { display: block; }
+  .code .wide { display: none; }
+  .code tbody th .icon { display: none; }
+  /* Values: the figures alone, without bars, descriptions and icons */
+  .code-board { padding: 14px 14px 8px; }
+  .code-values .barcol, .code-values tbody th small { display: none; }
+  .code-values thead th { padding-left: 6px; font-size: 9.5px; letter-spacing: 0.04em; }
+  .code-values thead th:first-child, .code-values tbody th { width: auto; }
+  .code-values tbody th { font-size: 14px; }
+  .code-values tbody th b { font-size: 16px; }
+  .code-values td { padding-left: 8px; font-size: 19px; }
+  .code-values td.res { font-size: 22px; }
+  .code-values td.rec { font-size: 17px; }
+  /* Leverage: names, diamonds and multipliers */
+  .code-lev thead, .code-lev td.barcol { display: none; }
+  .code-lev tbody th { width: auto; font-size: 16px; }
+  .code-lev td.d { width: 80px; }
+  .code-lev td.x { width: 70px; }
+  .code-lev td { font-size: 14px; }
+  /* Course and Events */
+  .code-fig th, .code-fig td { padding-right: 8px; font-size: 14px; }
+  .code-sum td, .code-parts td { font-size: 17px; }
+  .code-sum td.res { font-size: 24px; }
+  .code-sum thead th { font-size: 10px; letter-spacing: 0.04em; }
+  .code-sum th:nth-child(3), .code-sum td:nth-child(3), .code-sum th:nth-child(4), .code-sum td:nth-child(4) { display: none; }
+  .code-three thead th .nm, .code-three td.g { display: none; }
+  .code-three tbody th { font-size: 15px; }
+  .code-three td { padding-left: 8px; padding-right: 0; }
+  .code-three td .w { display: block; margin: 0; }
+  .code-grains li { grid-template-columns: 48px 1fr; font-size: 14.5px; }
+  .code-parts thead th .nm { display: none; }
+  .code-parts thead th .icon { margin: 0; }
+  .code-parts td { font-size: 15px; white-space: normal; }
+  .code-parts s { display: block; font-size: 13px; }
+}
+
 /* The faces of the two Chinese languages (prompt 16, section 5) and the language window's own small faces.
 
    A browser loads a font file only when the page sets text in its face: the three files of a Chinese language only in
@@ -1583,3 +1795,6 @@ html[lang="zh-Hant-HK"], html[lang="zh-Hans"] { --han-title: var(--zh-title), va
 .langcard button[lang="zh-Hant-HK"] .t { font-family: "Window Text Hant", serif; }
 .langcard button[lang="zh-Hans"] .t { font-family: "Window Text Hans", serif; }
 .langcard button[lang="en"] .t { font-family: "Spectral", Georgia, serif; }
+
+/* the Code's title (prompt 21): 法典 in the title face of the mode, as the homepage's wordmark stands in it */
+:where(html[lang="zh-Hant-HK"], html[lang="zh-Hans"]) .code-head h1 { font-family: var(--zh-title), var(--zh-heavy), serif; font-weight: 400; line-height: 1.05; letter-spacing: 0.06em; }

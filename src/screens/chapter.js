@@ -1,14 +1,14 @@
 // 4 Chapter: b-Main with the narration in a row as on b-Wuchang-Chapter, b-Phone-Chapter
 
-import { esc, cards, inSentence, speakerName } from "../format.js?v=d36d576";
-import { speakerFor, chinesePage } from "../content.js?v=d36d576";
-import { picture, pictureAlt } from "../catalogue.js?v=d36d576";
-import { stage } from "../scene.js?v=d36d576";
-import { panel } from "../forces.js?v=d36d576";
-import { line, isPicture } from "../speech.js?v=d36d576";
-import { letter } from "./parts.js?v=d36d576";
-import { S, T, fill } from "../strings.js?v=d36d576";
-import { LOOKS } from "../looks.js?v=d36d576";
+import { esc, cards, inSentence, speakerName } from "../format.js?v=4dcdad1";
+import { speakerFor, chinesePage } from "../content.js?v=4dcdad1";
+import { picture, pictureAlt } from "../catalogue.js?v=4dcdad1";
+import { stage } from "../scene.js?v=4dcdad1";
+import { panel } from "../forces.js?v=4dcdad1";
+import { line, isPicture } from "../speech.js?v=4dcdad1";
+import { letter } from "./parts.js?v=4dcdad1";
+import { S, T, fill } from "../strings.js?v=4dcdad1";
+import { LOOKS } from "../looks.js?v=4dcdad1";
 
 // was: on a chapter reopened from its Meanwhile, the course confirmed before (prompt 16, section 2)
 export function chapter({ s, st, run, ch, phone, was = null }) {

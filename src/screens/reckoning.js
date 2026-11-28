@@ -1,12 +1,12 @@
 // 7 Reckoning: b-Reckoning, b-Phone-Reckoning; on ground glass since prompt 17: the ending's picture blurred behind the
 // whole page, and everything below the picture on one sheet of misty white
 
-import { esc, inSentence, shortPlace, runIn } from "../format.js?v=d36d576";
-import { outcome, room } from "../engine.js?v=d36d576";
-import { picture, pictureAlt } from "../catalogue.js?v=d36d576";
-import { panel } from "../forces.js?v=d36d576";
-import { p } from "./parts.js?v=d36d576";
-import { S, T, fill } from "../strings.js?v=d36d576";
+import { esc, inSentence, shortPlace, runIn } from "../format.js?v=4dcdad1";
+import { outcome, room } from "../engine.js?v=4dcdad1";
+import { picture, pictureAlt } from "../catalogue.js?v=4dcdad1";
+import { panel } from "../forces.js?v=4dcdad1";
+import { p, afterWords } from "./parts.js?v=4dcdad1";
+import { S, T, fill } from "../strings.js?v=4dcdad1";
 
 export function reckoning({ s, st, run, phone }) {
   const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;
@@ -29,10 +29,10 @@ export function reckoning({ s, st, run, phone }) {
   const mist = `<div class="mist" aria-hidden="true"><img src="${picture(s.id, `end-${out.k}`)}" alt=""></div>`;
   if (phone) return `<main class="reckoning">${mist}${verdict}<div class="body">
       ${p(out.txt, "lead")}${record}${forces}${fate}${roomSec}
-      <div class="folds">${fold(S.drove, drivers, true)}${fold(S.whyEnded, p(a.why))}${fold(S.differently, alts)}${fold(S.argue, p(a.debate))}${fold(S.everyWay, `<div class="ends">${ends}</div>`)}</div>
+      <div class="folds">${fold(S.drove, drivers, true)}${fold(S.whyEnded, p(a.why))}${fold(S.differently, alts)}${fold(S.argue, p(a.debate))}${fold(afterWords(S.everyWay, "ending", "endings"), `<div class="ends">${ends}</div>`)}</div>
       ${go}</div></main>`;
   return `<main class="reckoning">${mist}${verdict}<div class="body">
       <div class="main">${p(out.txt, "lead")}${record}${fate}${roomSec}${sec("", S.drove, drivers, "causes")}${sec("", S.whyEnded, p(a.why))}${sec("", S.differently, alts, "alts")}${sec("", S.argue, p(a.debate))}</div>
-      <aside>${forces}<section class="endings"><h2>${S.everyWay}</h2><div class="ends">${ends}</div></section>${go}</aside>
+      <aside>${forces}<section class="endings"><h2>${afterWords(S.everyWay, "ending", "endings")}</h2><div class="ends">${ends}</div></section>${go}</aside>
     </div></main>`;
 }

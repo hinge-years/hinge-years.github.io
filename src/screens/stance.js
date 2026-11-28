@@ -1,14 +1,14 @@
 // 3 Stance: b-Stance, b-Phone-Stance
 
-import { esc } from "../format.js?v=d36d576";
-import { stage } from "../scene.js?v=d36d576";
-import { picture } from "../catalogue.js?v=d36d576";
-import { diamonds, leverageLine } from "./parts.js?v=d36d576";
-import { S, T, fill } from "../strings.js?v=d36d576";
-import { LOOKS } from "../looks.js?v=d36d576";
+import { esc } from "../format.js?v=4dcdad1";
+import { stage } from "../scene.js?v=4dcdad1";
+import { picture } from "../catalogue.js?v=4dcdad1";
+import { diamonds, leverageLine, book } from "./parts.js?v=4dcdad1";
+import { S, T, fill } from "../strings.js?v=4dcdad1";
+import { LOOKS } from "../looks.js?v=4dcdad1";
 
 const card = (s, st) => `<section class="paper stance-card" aria-live="polite">
-    <div class="label row">${leverageLine(st)}</div>
+    <div class="label row">${leverageLine(st)}${book("leverage", "card")}</div>
     <h2>${esc(st.n)}</h2>
     <p class="who">${esc(st.d)}</p>
     <div class="buttons"><a class="button" href="#/${s.id}/${st.k}/0/chapter">${S.takeStance}</a><button type="button" class="button plain" data-act="codex-stance" data-k="${st.k}">${S.codex}</button></div>

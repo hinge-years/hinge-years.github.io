@@ -1,9 +1,10 @@
 // The balance of forces: the panel that stays on screen during chapters.
 
-import { esc, isChinese, listed } from "./format.js?v=d36d576";
-import { picture } from "./catalogue.js?v=d36d576";
-import { S, T, fill } from "./strings.js?v=d36d576";
-import { LOOKS } from "./looks.js?v=d36d576";
+import { esc, isChinese, listed } from "./format.js?v=4dcdad1";
+import { picture } from "./catalogue.js?v=4dcdad1";
+import { S, T, fill } from "./strings.js?v=4dcdad1";
+import { LOOKS } from "./looks.js?v=4dcdad1";
+import { book } from "./screens/parts.js?v=4dcdad1";
 
 // ▲ and ▼ are drawn as shapes, since no embedded face holds them; a hidden sign says the same to a screen reader
 export const mark = (d) => `<i class="tri ${d > 0 ? "up" : "down"}" aria-hidden="true"></i><span class="vh">${d > 0 ? "+" : "−"}</span>`;
@@ -12,7 +13,9 @@ const bar = (s, j, v) => `<span class="track" role="img" aria-label="${esc(fill(
 
 // mode: "chapter" shows the starting values, "meanwhile" the chapter's drift, "reckoning" starting values without icons.
 // A starting value stands after the small start mark, "| 60", so that it does not read as a second value; the word
-// "start" stands once, in the key at the head, the legend of the mark (prompt 20, the author's answer of 28 November)
+// "start" stands once, in the key at the head, the legend of the mark (prompt 20, the author's answer of 28 November).
+// After the name at the head stands the book that opens the Code at Values (prompt 21); on a phone a chapter and
+// Meanwhile hide the head, and the book with it
 export function panel(s, values, mode, drift) {
   const rows = s.meters.map((m, j) => {
     const side = mode === "meanwhile" ? (drift[j] ? `${mark(drift[j])} ${Math.abs(drift[j])}` : S.steady) : `<span class="tickmark"></span>${s.start[j]}`;
@@ -23,7 +26,7 @@ export function panel(s, values, mode, drift) {
     </li>`;
   }).join("");
   return `<section class="forces f-${mode}" aria-label="${S.forces}">
-    <header><span class="label">${S.forces}</span><span class="key"><span class="tickmark"></span>${S.start}</span></header>
+    <header><span class="label">${S.forces}</span>${book("values", "forces")}<span class="key"><span class="tickmark"></span>${S.start}</span></header>
     <ul>${rows}</ul>
     ${mode === "chapter" ? `<p class="legend"><span class="tickmark"></span>${LOOKS[s.id].redMark ? fill(T.redMark, { list: listed(s.start, isChinese(T.redMark)) }) : fill(T.startAt, { n: listed(s.start, isChinese(T.startAt)) })}</p>` : ""}
   </section>`;

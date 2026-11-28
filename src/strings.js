@@ -1,5 +1,5 @@
 // Interface labels. None of these is game text: each one stands on a design board, or, where no board
-// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 to 16, 19 and 20).
+// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 to 16 and 19 to 21).
 // test/strings.test.mjs checks that. {name} marks a value from the data. These are the English labels; another
 // language replaces them with its own (useStrings, prompt 16), and a label its file lacks stays in English.
 
@@ -70,6 +70,40 @@ export const S = {
   // prompt 20 (the author, 28 November 2026): the heading of the ending page's first section, and the word of the leverage line
   becamePeople: "What became of people in your position",
   leverageName: "Leverage",
+  // prompt 21 (the author, 28 November 2026): the Code. Its parts are Values, Leverage (leverageName), Course, Events,
+  // Ending and Positions; its Close is back, its gauges card takes forces and start, its board yourDecision
+  code: "Code",
+  codeValues: "Values",
+  codeCourse: "Course",
+  codeEvents: "Events",
+  codeEnding: "Ending",
+  codePositions: "Positions",
+  codeBefore: "Before",
+  codeYou: "You",
+  codeNow: "Now",
+  codeRecord: "Record",
+  codeRecordKey: "the record",
+  codeValuesLine: "A point is one hundredth of a gauge. Read a gauge against its start and against the record, where the events alone would have left it.",
+  codeLeverageLine: "Leverage multiplies every course of a position. At ×1 a course moves the gauges as written.",
+  codeAsWritten: "as written",
+  codeCourseLine: "A course is a further step by people in your position, added to the record.",
+  codeWritten: "As written",
+  codeMoves: "Moves by",
+  codeYourLeverage: "your leverage",
+  codeWith: "with the grain",
+  codeNeither: "neither with nor against",
+  codeAgainst: "against the grain",
+  codeEventsLine: "Events are the record. An event arrives weaker when an earlier course of yours removed one of its causes, or when people in your position made it and you chose otherwise.",
+  codeEndingLine: "The first ending whose conditions hold is yours. Otherwise the record.",
+  codeLater: "The conditions appear in numbers once you have finished a run in this setting.",
+  codeNoCondition: "The recorded course. No condition.",
+  codeAnd: ", and ",                   // between two gauge conditions
+  codeAndPath: "; and ",               // before the courses a path condition asks for
+  codeOr: " or ",                      // between those courses
+  codePositionsLine: "Five positions for each setting:",
+  codePosition1: "People the record shows acting.",
+  codePosition2: "None a ruler or a named leader.",
+  codePosition3: "They differ in reach.",
 };
 
 export const LEVERAGE = ["slight", "limited", "moderate", "considerable"];
@@ -99,6 +133,13 @@ export const T = {
   eventWeakenedByCourse: "Weakened by an earlier course: {course}",
   // prompt 16, section 6
   placeYear: "{place}, {year}",
+  // prompt 21: the Code
+  codeChapter: "Chapter {n}",
+  codeAtLeast: "{gauge} at {n} or more",
+  codeAtMost: "{gauge} at {n} or less",
+  codeCourseIn: "course {c} in chapter {n}",
+  codeCourseNot: "any course but {c} in chapter {n}",
+  codeDoor: "{code}: {part}",         // the spoken name of a book, "Code: Values"
 };
 
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);

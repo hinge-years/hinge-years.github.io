@@ -1,21 +1,23 @@
 // Start, screen addresses, and everything a player can press.
 
-import { useContent } from "./content.js?v=d36d576";
-import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=d36d576";
-import { where, confirmed } from "./address.js?v=d36d576";
-import { parallax, weather } from "./scene.js?v=d36d576";
-import { atlas } from "./screens/atlas.js?v=d36d576";
-import { cover } from "./screens/cover.js?v=d36d576";
-import { stanceScreen } from "./screens/stance.js?v=d36d576";
-import { chapter } from "./screens/chapter.js?v=d36d576";
-import { meanwhile } from "./screens/meanwhile.js?v=d36d576";
-import { reckoning } from "./screens/reckoning.js?v=d36d576";
-import { runbar } from "./screens/runbar.js?v=d36d576";
-import { languageWindow } from "./screens/window.js?v=d36d576";
-import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=d36d576";
-import { T, S, fill, useStrings, english } from "./strings.js?v=d36d576";
-import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=d36d576";
-import { at, RELEASE } from "./release.js?v=d36d576";
+import { useContent } from "./content.js?v=4dcdad1";
+import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=4dcdad1";
+import { where, confirmed } from "./address.js?v=4dcdad1";
+import { parallax, weather } from "./scene.js?v=4dcdad1";
+import { atlas } from "./screens/atlas.js?v=4dcdad1";
+import { cover } from "./screens/cover.js?v=4dcdad1";
+import { stanceScreen } from "./screens/stance.js?v=4dcdad1";
+import { chapter } from "./screens/chapter.js?v=4dcdad1";
+import { meanwhile } from "./screens/meanwhile.js?v=4dcdad1";
+import { reckoning } from "./screens/reckoning.js?v=4dcdad1";
+import { runbar } from "./screens/runbar.js?v=4dcdad1";
+import { languageWindow } from "./screens/window.js?v=4dcdad1";
+import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=4dcdad1";
+import { codeSheet } from "./screens/code.js?v=4dcdad1";
+import { CODE_PARTS } from "./screens/parts.js?v=4dcdad1";
+import { T, S, fill, useStrings, english } from "./strings.js?v=4dcdad1";
+import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=4dcdad1";
+import { at, RELEASE } from "./release.js?v=4dcdad1";
 
 const app = document.getElementById("app");
 const root = document.documentElement;
@@ -59,6 +61,8 @@ async function show({ keep: settled = false, focus = null } = {}) {
   if (ctx.s) await ready(ctx.s.id);
   ctx.phone = narrow.matches;
   codexFrom = null;
+  if (!settled) dropCode();                             // Back, a link: the Code goes with its screen, as a dossier does
+  if (ctx.view === "reckoning") finish(ctx.s.id);
   const key = focus || (settled ? document.activeElement?.dataset?.key : null);
   root.dataset.setting = ctx.s ? ctx.s.id : "atlas";
   root.dataset.view = ctx.view;
@@ -69,6 +73,7 @@ async function show({ keep: settled = false, focus = null } = {}) {
   if (key) app.querySelector(`[data-key="${key}"]`)?.focus();
   else if (!settled) { scrollTo(0, 0); app.querySelector("h1")?.focus({ preventScroll: true }); }
   bar();
+  stagger(app);
   for (const el of app.querySelectorAll(".intro")) if (el.scrollHeight > el.clientHeight + 1) el.tabIndex = 0;   // a scrolling text can be reached by keyboard
   if (ctx.s) weather(ctx.s.id, app);
 }
@@ -86,6 +91,7 @@ function openCodex(html, from) {
   app.classList.add("codex-open");
   const scroll = app.querySelector(".codex .scroll");
   if (scroll.scrollHeight > scroll.clientHeight + 1) scroll.tabIndex = 0;      // a long entry can be scrolled by keyboard
+  stagger(app.querySelector(".codex"));
   document.getElementById("codex-title").focus({ preventScroll: true });
 }
 function closeCodex() {
@@ -96,6 +102,63 @@ function closeCodex() {
   codexFrom = null;
 }
 const isOpen = () => app.classList.contains("codex-open");
+
+/* ── the Code (prompt 21) ──
+   A sheet over the whole page, outside #app, which is inert while it is open, as for the language window. The page
+   beneath neither scrolls nor changes, and the address stays. Close and Escape return focus to the book that was
+   touched; Back in the browser leaves the screen, and the Code with it (show). Two things are kept in the browser: that
+   the Code has been opened once (then no book shivers any more), and the settings whose ending page has been reached
+   (then the Code shows every ending's conditions). A browser that keeps nothing shows the first visit again. */
+const OPENED = "hinge-years.code-opened", FINISHED = "hinge-years.finished";
+const stored = (key) => { try { return JSON.parse(globalThis.localStorage?.getItem(key) ?? "null"); } catch { return null; } };
+const store = (key, value) => { try { globalThis.localStorage.setItem(key, JSON.stringify(value)); } catch { /* nothing is kept */ } };
+const finished = () => { const f = stored(FINISHED); return Array.isArray(f) ? f : []; };
+function finish(id) { const f = finished(); if (!f.includes(id)) store(FINISHED, [...f, id]); }
+if (stored(OPENED) === true) root.classList.add("code-known");
+// the books of a screen, or of a dossier, shiver one after another in the order they stand: 1.2 s, then 0.18 s apart
+function stagger(box) {
+  [...box.querySelectorAll(".code-book")].filter((b) => b.getClientRects().length).forEach((b, i) => b.style.setProperty("--d", `${(1.2 + 0.18 * i).toFixed(2)}s`));
+}
+let codeFrom = null;             // the book that opened the Code
+const codeOpen = () => Boolean(document.getElementById("code"));
+function openCode(el) {
+  if (codeOpen()) return;
+  codeFrom = el;
+  store(OPENED, true);
+  root.classList.add("code-known", "code-open");
+  document.body.insertAdjacentHTML("beforeend", codeSheet(ctx, { finished: finished().includes(ctx.s.id) }));
+  app.inert = true;
+  codeTo(CODE_PARTS.indexOf(el.dataset.part) + 1);
+  document.getElementById("code-title").focus({ preventScroll: true });
+}
+// the sheet scrolled to a part; Values is the first, under the head
+function codeTo(at) {
+  const sheet = document.getElementById("code"), part = at > 1 && sheet.querySelector(`#code-${at}`);
+  sheet.scrollTop = part ? part.getBoundingClientRect().top - sheet.getBoundingClientRect().top + sheet.scrollTop - parseFloat(getComputedStyle(part).scrollMarginTop || 0) : 0;
+}
+function dropCode() {
+  const sheet = document.getElementById("code");
+  if (!sheet) return;
+  sheet.remove();
+  root.classList.remove("code-open");
+  app.inert = false;
+}
+function closeCode() {
+  const from = codeFrom;
+  dropCode();
+  codeFrom = null;
+  // the book itself, or, where the screen beneath was drawn again in between (a window turned to a phone's width), the
+  // book in its place; where that one is hidden, the screen's title
+  const back = from?.isConnected ? from : app.querySelector(`[data-key="${from?.dataset.key}"]`);
+  back?.focus({ preventScroll: true });
+  if (!back || document.activeElement !== back) app.querySelector("h1")?.focus({ preventScroll: true });   // a book a phone hides
+}
+document.addEventListener("click", (ev) => {
+  const el = ev.target.closest("#code [data-act]");
+  if (!el) return;
+  if (el.dataset.act === "code-close") closeCode();
+  else if (el.dataset.act === "code-to") codeTo(+el.dataset.at);
+});
 
 /* ── the language window ── */
 let windowOpen = null;           // { first }: on a first visit it stays until a language is chosen
@@ -134,6 +197,8 @@ document.addEventListener("click", (ev) => {
 });
 
 const ACTS = {
+  // a book: opens the Code; in a fold of the ending page it neither opens nor closes the fold
+  code: (el, ev) => { ev.preventDefault(); openCode(el); },
   "codex-setting": (el) => openCodex(settingEntry(ctx), el),
   "codex-stance": (el) => openCodex(stanceEntry(ctx, el.dataset.k), el),
   "codex-choice": (el) => openCodex(decision(ctx, +el.dataset.i), el),
@@ -158,6 +223,10 @@ app.addEventListener("click", (ev) => {
 document.addEventListener("keydown", (ev) => {
   if (windowOpen) {
     if (ev.key === "Escape" && !windowOpen.first) { ev.preventDefault(); closeWindow(); app.querySelector('[data-key="language"]')?.focus(); }
+    return;
+  }
+  if (codeOpen()) {
+    if (ev.key === "Escape") { ev.preventDefault(); closeCode(); }
     return;
   }
   if (!isOpen()) return;
