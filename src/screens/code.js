@@ -6,13 +6,13 @@
 // "The position in hand" is the player's position in a run and the position in view on the stance screen; a cover has
 // none. "Played" is the number of chapters already decided.
 
-import { esc, inSentence, isChinese, runIn, times } from "../format.js?v=4dcdad1";
-import { clamp, effects, grain, outcome } from "../engine.js?v=4dcdad1";
-import { picture } from "../catalogue.js?v=4dcdad1";
-import { mark } from "../forces.js?v=4dcdad1";
-import { notes } from "./meanwhile.js?v=4dcdad1";
-import { CODE_PARTS, codePart, diamonds } from "./parts.js?v=4dcdad1";
-import { S, T, fill } from "../strings.js?v=4dcdad1";
+import { esc, inSentence, isChinese, runIn, times } from "../format.js?v=ca3e15e";
+import { clamp, effects, grain, outcome } from "../engine.js?v=ca3e15e";
+import { picture } from "../catalogue.js?v=ca3e15e";
+import { mark } from "../forces.js?v=ca3e15e";
+import { notes } from "./meanwhile.js?v=ca3e15e";
+import { CODE_PARTS, codePart, diamonds } from "./parts.js?v=ca3e15e";
+import { S, T, fill } from "../strings.js?v=ca3e15e";
 
 const GRAIN = { f: 1.3, n: 1, v: 0.6 };
 const grainWords = (g) => ({ f: S.codeWith, n: S.codeNeither, v: S.codeAgainst })[g];

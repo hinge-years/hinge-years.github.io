@@ -1,12 +1,12 @@
 // 7 Reckoning: b-Reckoning, b-Phone-Reckoning; on ground glass since prompt 17: the ending's picture blurred behind the
 // whole page, and everything below the picture on one sheet of misty white
 
-import { esc, inSentence, shortPlace, runIn } from "../format.js?v=4dcdad1";
-import { outcome, room } from "../engine.js?v=4dcdad1";
-import { picture, pictureAlt } from "../catalogue.js?v=4dcdad1";
-import { panel } from "../forces.js?v=4dcdad1";
-import { p, afterWords } from "./parts.js?v=4dcdad1";
-import { S, T, fill } from "../strings.js?v=4dcdad1";
+import { esc, inSentence, shortPlace, runIn } from "../format.js?v=ca3e15e";
+import { outcome, room } from "../engine.js?v=ca3e15e";
+import { picture, pictureAlt } from "../catalogue.js?v=ca3e15e";
+import { panel } from "../forces.js?v=ca3e15e";
+import { p, afterWords } from "./parts.js?v=ca3e15e";
+import { S, T, fill } from "../strings.js?v=ca3e15e";
 
 export function reckoning({ s, st, run, phone }) {
   const out = outcome(s, run.values, run.picks), hist = s.outcomes.find((o) => o.hist), a = s.analysis;

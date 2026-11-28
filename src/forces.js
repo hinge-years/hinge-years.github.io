@@ -1,10 +1,10 @@
 // The balance of forces: the panel that stays on screen during chapters.
 
-import { esc, isChinese, listed } from "./format.js?v=4dcdad1";
-import { picture } from "./catalogue.js?v=4dcdad1";
-import { S, T, fill } from "./strings.js?v=4dcdad1";
-import { LOOKS } from "./looks.js?v=4dcdad1";
-import { book } from "./screens/parts.js?v=4dcdad1";
+import { esc, isChinese, listed } from "./format.js?v=ca3e15e";
+import { picture } from "./catalogue.js?v=ca3e15e";
+import { S, T, fill } from "./strings.js?v=ca3e15e";
+import { LOOKS } from "./looks.js?v=ca3e15e";
+import { book } from "./screens/parts.js?v=ca3e15e";
 
 // ▲ and ▼ are drawn as shapes, since no embedded face holds them; a hidden sign says the same to a screen reader
 export const mark = (d) => `<i class="tri ${d > 0 ? "up" : "down"}" aria-hidden="true"></i><span class="vh">${d > 0 ? "+" : "−"}</span>`;

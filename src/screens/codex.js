@@ -1,14 +1,14 @@
 // 5 Codex: b-Codex, b-Phone-Codex. Three kinds: a decision, a setting, a stance. Readers see it as the dossier (prompt 15).
 
-import { esc, inSentence, speakerName, runIn } from "../format.js?v=4dcdad1";
-import { grain, preview } from "../engine.js?v=4dcdad1";
-import { speakerFor, chinesePage } from "../content.js?v=4dcdad1";
-import { picture } from "../catalogue.js?v=4dcdad1";
-import { previewBars } from "../forces.js?v=4dcdad1";
-import { line, isPicture } from "../speech.js?v=4dcdad1";
-import { leverageLine, letter, p, book, afterWords } from "./parts.js?v=4dcdad1";
-import { S, T, fill } from "../strings.js?v=4dcdad1";
-import { LOOKS } from "../looks.js?v=4dcdad1";
+import { esc, inSentence, speakerName, runIn } from "../format.js?v=ca3e15e";
+import { grain, preview } from "../engine.js?v=ca3e15e";
+import { speakerFor, chinesePage } from "../content.js?v=ca3e15e";
+import { picture } from "../catalogue.js?v=ca3e15e";
+import { previewBars } from "../forces.js?v=ca3e15e";
+import { line, isPicture } from "../speech.js?v=ca3e15e";
+import { leverageLine, letter, p, book, afterWords } from "./parts.js?v=ca3e15e";
+import { S, T, fill } from "../strings.js?v=ca3e15e";
+import { LOOKS } from "../looks.js?v=ca3e15e";
 
 // a part of an entry; code, the part of the Code whose book stands at the end of its heading (prompt 21)
 const part = (h, body, code = null) => `<section><h2 class="label">${code ? afterWords(h, code, "dossier") : esc(h)}</h2>${body}</section>`;

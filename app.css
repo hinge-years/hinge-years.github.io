@@ -1524,10 +1524,12 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .code-book:active svg { transform: scale(0.95); }
 .code-book:focus-visible, .reckoning .body .code-book:focus-visible { outline: none; box-shadow: none; }
 .code-book:focus-visible svg { outline: 2px solid currentColor; outline-offset: 3px; }
-/* a screen appears: after 1.2 s each book shivers once, the books of a screen 0.18 s apart (--d, main.js), and again 7 s
-   later; never once the Code has been opened in this browser. It turns about the foot of its spine */
+/* a screen appears, and a dossier opens: after 0.6 s each book shivers once, the books of a screen 0.18 s apart (--d,
+   main.js), every time. Until the Code has been opened in this browser they shiver again 7 s later; after that the first
+   shiver stays and the second stops (the addendum to prompt 21). It turns about the foot of its spine */
 @keyframes shiver { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-9deg); } 38% { transform: rotate(8deg); } 58% { transform: rotate(-5deg); } 78% { transform: rotate(3deg); } }
-html:not(.code-known) .code-book svg { animation: shiver 0.7s ease-in-out var(--d, 1.2s), shiver 0.7s ease-in-out calc(var(--d, 1.2s) + 7s); }
+.code-book svg { animation: shiver 0.7s ease-in-out var(--d, 0.6s); }
+html:not(.code-known) .code-book svg { animation: shiver 0.7s ease-in-out var(--d, 0.6s), shiver 0.7s ease-in-out calc(var(--d, 0.6s) + 7s); }
 /* where a device asks for less motion, no shiver and no rise (base.css stops the movement): the book goes to full
    strength and takes a hairline beneath it */
 @media (prefers-reduced-motion: reduce) {

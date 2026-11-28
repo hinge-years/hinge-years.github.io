@@ -1,23 +1,23 @@
 // Start, screen addresses, and everything a player can press.
 
-import { useContent } from "./content.js?v=4dcdad1";
-import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=4dcdad1";
-import { where, confirmed } from "./address.js?v=4dcdad1";
-import { parallax, weather } from "./scene.js?v=4dcdad1";
-import { atlas } from "./screens/atlas.js?v=4dcdad1";
-import { cover } from "./screens/cover.js?v=4dcdad1";
-import { stanceScreen } from "./screens/stance.js?v=4dcdad1";
-import { chapter } from "./screens/chapter.js?v=4dcdad1";
-import { meanwhile } from "./screens/meanwhile.js?v=4dcdad1";
-import { reckoning } from "./screens/reckoning.js?v=4dcdad1";
-import { runbar } from "./screens/runbar.js?v=4dcdad1";
-import { languageWindow } from "./screens/window.js?v=4dcdad1";
-import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=4dcdad1";
-import { codeSheet } from "./screens/code.js?v=4dcdad1";
-import { CODE_PARTS } from "./screens/parts.js?v=4dcdad1";
-import { T, S, fill, useStrings, english } from "./strings.js?v=4dcdad1";
-import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=4dcdad1";
-import { at, RELEASE } from "./release.js?v=4dcdad1";
+import { useContent } from "./content.js?v=ca3e15e";
+import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=ca3e15e";
+import { where, confirmed } from "./address.js?v=ca3e15e";
+import { parallax, weather } from "./scene.js?v=ca3e15e";
+import { atlas } from "./screens/atlas.js?v=ca3e15e";
+import { cover } from "./screens/cover.js?v=ca3e15e";
+import { stanceScreen } from "./screens/stance.js?v=ca3e15e";
+import { chapter } from "./screens/chapter.js?v=ca3e15e";
+import { meanwhile } from "./screens/meanwhile.js?v=ca3e15e";
+import { reckoning } from "./screens/reckoning.js?v=ca3e15e";
+import { runbar } from "./screens/runbar.js?v=ca3e15e";
+import { languageWindow } from "./screens/window.js?v=ca3e15e";
+import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=ca3e15e";
+import { codeSheet } from "./screens/code.js?v=ca3e15e";
+import { CODE_PARTS } from "./screens/parts.js?v=ca3e15e";
+import { T, S, fill, useStrings, english } from "./strings.js?v=ca3e15e";
+import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=ca3e15e";
+import { at, RELEASE } from "./release.js?v=ca3e15e";
 
 const app = document.getElementById("app");
 const root = document.documentElement;
@@ -107,7 +107,7 @@ const isOpen = () => app.classList.contains("codex-open");
    A sheet over the whole page, outside #app, which is inert while it is open, as for the language window. The page
    beneath neither scrolls nor changes, and the address stays. Close and Escape return focus to the book that was
    touched; Back in the browser leaves the screen, and the Code with it (show). Two things are kept in the browser: that
-   the Code has been opened once (then no book shivers any more), and the settings whose ending page has been reached
+   the Code has been opened once (then a book shivers once on each screen and not again 7 s later), and the settings whose ending page has been reached
    (then the Code shows every ending's conditions). A browser that keeps nothing shows the first visit again. */
 const OPENED = "hinge-years.code-opened", FINISHED = "hinge-years.finished";
 const stored = (key) => { try { return JSON.parse(globalThis.localStorage?.getItem(key) ?? "null"); } catch { return null; } };
@@ -115,9 +115,9 @@ const store = (key, value) => { try { globalThis.localStorage.setItem(key, JSON.
 const finished = () => { const f = stored(FINISHED); return Array.isArray(f) ? f : []; };
 function finish(id) { const f = finished(); if (!f.includes(id)) store(FINISHED, [...f, id]); }
 if (stored(OPENED) === true) root.classList.add("code-known");
-// the books of a screen, or of a dossier, shiver one after another in the order they stand: 1.2 s, then 0.18 s apart
+// the books of a screen, or of a dossier, shiver one after another in the order they stand: 0.6 s, then 0.18 s apart
 function stagger(box) {
-  [...box.querySelectorAll(".code-book")].filter((b) => b.getClientRects().length).forEach((b, i) => b.style.setProperty("--d", `${(1.2 + 0.18 * i).toFixed(2)}s`));
+  [...box.querySelectorAll(".code-book")].filter((b) => b.getClientRects().length).forEach((b, i) => b.style.setProperty("--d", `${(0.6 + 0.18 * i).toFixed(2)}s`));
 }
 let codeFrom = null;             // the book that opened the Code
 const codeOpen = () => Boolean(document.getElementById("code"));

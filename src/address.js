@@ -9,10 +9,10 @@
 //   #/paris1789/b/a/chapter/c       chapter 2 reopened after A, then C
 // Without a fifth part an address behaves as before prompt 16.
 
-import { setting, stance } from "./content.js?v=4dcdad1";
-import { play } from "./engine.js?v=4dcdad1";
-import { BUILT } from "./looks.js?v=4dcdad1";
-import { S, T, fill } from "./strings.js?v=4dcdad1";
+import { setting, stance } from "./content.js?v=ca3e15e";
+import { play } from "./engine.js?v=ca3e15e";
+import { BUILT } from "./looks.js?v=ca3e15e";
+import { S, T, fill } from "./strings.js?v=ca3e15e";
 
 const letters = (picks) => picks.map((i) => "abc"[i]).join("") || "0";
 

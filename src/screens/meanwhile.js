@@ -1,10 +1,10 @@
 // 6 Meanwhile: b-Meanwhile, b-Phone-Meanwhile. Under the news, the chapter's events in parts (prompt 14, section 4).
 
-import { esc } from "../format.js?v=4dcdad1";
-import { stage } from "../scene.js?v=4dcdad1";
-import { panel, mark } from "../forces.js?v=4dcdad1";
-import { letter, book, afterWords } from "./parts.js?v=4dcdad1";
-import { S, T, fill } from "../strings.js?v=4dcdad1";
+import { esc } from "../format.js?v=ca3e15e";
+import { stage } from "../scene.js?v=ca3e15e";
+import { panel, mark } from "../forces.js?v=ca3e15e";
+import { letter, book, afterWords } from "./parts.js?v=ca3e15e";
+import { S, T, fill } from "../strings.js?v=ca3e15e";
 
 // the gauges that move, "Government authority ▼ 4 · Soviet radicalism ▲ 2" (prompt 20); a weakened part's figures are
 // rounded to whole points. No event and no decision moves nothing, in any run (the author's count, 28 November, and a
