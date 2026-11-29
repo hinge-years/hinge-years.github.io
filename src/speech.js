@@ -1,10 +1,10 @@
 // A spoken line, shown the way the canvas shows it. Five forms: letters, clusters, words, picture, spoken.
 
-import { esc } from "./format.js?v=ca3e15e";
-import { handsOf, picture } from "./catalogue.js?v=ca3e15e";
-import { chinesePage } from "./content.js?v=ca3e15e";
-import { S } from "./strings.js?v=ca3e15e";
-import { LOOKS } from "./looks.js?v=ca3e15e";
+import { esc } from "./format.js?v=ddff05e";
+import { handsOf, picture } from "./catalogue.js?v=ddff05e";
+import { chinesePage } from "./content.js?v=ddff05e";
+import { S } from "./strings.js?v=ddff05e";
+import { LOOKS } from "./looks.js?v=ddff05e";
 
 const n2 = (x) => (x === undefined ? 0 : x);
 
@@ -31,6 +31,13 @@ export function line(id, who, where) {
   const en = chinesePage() ? ' lang="en"' : "";
   if (h?.kind === "picture") return `<img class="line-picture" src="${picture(id, `line-${key}`)}" lang="${LOOKS[id].lineLang}" alt="${esc(l.native)}">${under}`;
   if (!h || h.kind === "spoken") return `<span class="spoken-label">${S.spoken}</span><span class="spoken"${en}>${esc(l.en)}</span>${under}`;
+  // a hand that writes English (the speaker's own language, or the English the canvas shows for now) is set once in the
+  // body face on a phone's card and in the dossier, where a hand is hardest to read; the wide card keeps the hand
+  // (prompt 22, item 4.6 as the notes change it; upright, since the game has no italics, PROMPT.md rule 5)
+  if (!h.lang && (where === "phone" || where === "codex")) {
+    const print = `<span class="print"${en}>${esc(text)}</span>`;
+    return (h.card ? `<span class="slip" style="background:${h.card.background};color:${h.color || h.card.color}">${print}</span>` : print) + under;
+  }
   const style = `font-family:'${h.family}',cursive;font-weight:${h.weight};font-size:max(15px, ${h.size}px * var(--hand,1));font-size:max(15px, round(${h.size}px * var(--hand,1), 1px));line-height:${h.lineHeight}`;
   const hand = `<span class="hand" role="img" aria-label="${esc(text)}"${h.lang ? ` lang="${h.lang}"` : en}${h.dir ? ` dir="${h.dir}"` : ""} style="${style}">${ink(h, where === "codex" ? LOOKS[id].codexInk || 0 : 0)}</span>`;
   return (h.card ? `<span class="slip" style="background:${h.card.background};color:${h.color || h.card.color}">${hand}</span>` : hand) + under;

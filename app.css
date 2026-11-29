@@ -994,6 +994,9 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .choice .spoken-label { color: var(--dim); }
 .codex .spoken-label { color: var(--dim-paper); }
 .spoken { display: block; font-size: 16px; line-height: 1.4; }
+/* an English hand set once in the body face, on a phone's card and in the dossier (prompt 22, item 4.6) */
+.print { display: block; font-size: 16px; line-height: 1.4; }
+.print[lang="en"] { font-family: 'Spectral', Georgia, serif; }
 .line-picture { width: 100%; height: auto; border: 1px solid var(--line); }
 .pictured .reader { margin-top: 0; }
 .label [lang="zh-Hant"] { letter-spacing: 0.06em; font-size: 13px; font-weight: 600; }
@@ -1022,12 +1025,15 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .force .name { grid-area: name; font-size: 14px; line-height: 1.1; }
 .force .side { grid-area: side; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); white-space: nowrap; }
 .forces:not(.f-meanwhile) .side { display: flex; align-items: center; gap: 6px; }   /* "| 60": the start mark of the key, then the value (prompt 20) */
+.forces.f-meanwhile .side { word-spacing: 4px; }   /* the decision's move, then the events', "▲2 ▼6" (prompt 22) */
 .force .value { font-family: var(--small); font-weight: var(--value-weight, var(--small-weight)); font-size: 24px; text-align: right; }
 .track { grid-area: track; position: relative; display: block; height: 8px; background: var(--track); }
 .track .fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--gauge); }
 /* the mark is 2 px wide; inside the bar some settings give it a paper edge, as on the trial board */
 .track .tick { position: absolute; top: -3px; width: 4px; margin-left: -1px; height: calc(100% + 6px); background: linear-gradient(var(--mark), var(--mark)) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--mark-edge), var(--mark-edge)) 0 50% / 4px calc(100% - 6px) no-repeat; }
 .legend { display: none; }
+/* on Meanwhile the line under the gauges names the two figures in their order, at every width (prompt 22) */
+.forces.f-meanwhile .legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); }
 .forces.f-reckoning { border: 1px solid var(--ink); background: none; padding: 16px 18px 18px; }
 .forces.f-reckoning .icon { display: none; }
 .forces.f-reckoning .force { grid-template-columns: 1fr 40px; column-gap: 12px; }
@@ -1071,6 +1077,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .tile .year { font-family: 'Bodoni Moda', Didot, serif; font-size: 30px; line-height: 1; }
 .tile .place { font-size: 18px; }
 .tile .event { font-size: 13.5px; color: var(--dim); }
+.tile .found { font-size: 12.5px; color: var(--dim); }   /* "Finished · 2 of 3 endings found" (prompt 22, item 4.5) */
 .tile[href]:hover .frame, .tile[href]:focus-visible .frame { box-shadow: 0 0 0 2px var(--label); }
 .tile[href]:hover .place, .tile[href]:focus-visible .place { font-weight: 600; }
 .tile[aria-disabled] { cursor: default; }
@@ -1124,7 +1131,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .stance-head h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--stance-who); line-height: 1.1; }
 .stance-head p { font-size: 14.5px; line-height: 1.42; color: var(--soft); }
 .stance-card { width: var(--side); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 10px; }
-.stance-card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stance-card .row { display: flex; justify-content: flex-start; align-items: center; gap: 0; }   /* the book 12 px after the multiplier, not in the corner (prompt 22, item 3.4) */
 .stance-card .lev { display: flex; align-items: center; gap: 8px; }
 .stance-card .lev i { width: 9px; height: 9px; }
 .stance-card h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: var(--stance-name); line-height: 1.1; }
@@ -1145,6 +1152,8 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .chapter-title { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
 .chapter-title h1 { font-family: var(--display); font-weight: var(--display-weight); font-size: 32px; line-height: 1.08; }
 .chapter-title .ask { font-size: 14px; color: var(--dim); font-weight: 600; }
+.chapter-title .run-at { display: none; }   /* "Chapter 1 of 3": in the run bar above 1080 px, here below it (prompt 22, item 4.2) */
+@media (max-width: 1080px) { .chapter-title .run-at { display: block; } }
 .caption { padding: 11px 14px 12px; font-size: 14.5px; line-height: 1.4; animation: arrive 0.3s ease-out calc(0.4s * (var(--turn) + 1)) backwards; }
 .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: end; }
 .speaker-place { display: flex; align-items: flex-end; --at: calc(1.8s + 0.7s * var(--turn)); }
@@ -1157,6 +1166,7 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .choice .vignette { width: 112px; height: 84px; border: 1px solid var(--line); }
 .choice .option { font-family: var(--small); font-weight: var(--small-weight); font-size: 21px; line-height: 1.15; }
 .choice .speaker { color: var(--label); }
+.choice .grain { color: var(--label); margin-top: -6px; }   /* the course's grain in words, under the speaker (prompt 22, item 4.1) */
 .choice .line { display: block; border-top: 1px solid var(--line); padding-top: 8px; animation: fade 0.5s ease-out calc(var(--at) + 0.25s) backwards; }
 .choice .reader { color: var(--soft); }
 .choice .line.pictured { display: flex; flex-direction: column; gap: 10px; border: 0; padding-top: 2px; }
@@ -1268,6 +1278,13 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .reckoning .main h2 { font-family: var(--display); font-weight: var(--display-weight); font-size: 30px; line-height: 1.15; }
 .reckoning .main section p, .reckoning .main li { font-size: 17px; line-height: 1.6; }
 .reckoning .main ol.alts { list-style: decimal; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+/* the three decisions of the run (prompt 22, item 4.4): the chapter's title, the letter and course, the grain */
+.reckoning ol.path { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.reckoning ol.path li { display: flex; flex-direction: column; gap: 4px; }
+.reckoning ol.path .ch { font-size: 13.5px; line-height: 1.3; color: var(--dim-paper); }
+.reckoning ol.path .course { display: flex; gap: 10px; align-items: flex-start; font-size: 17px; line-height: 1.35; font-weight: 600; }
+.reckoning ol.path .letter { width: 26px; height: 26px; font-size: 17px; }
+.reckoning .main ol.path li, .reckoning ol.path li { font-size: 16px; line-height: 1.4; }
 .roombar { height: 14px; background: var(--track); display: flex; }
 .roombar i { background: var(--gauge); }
 .roomkey { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--dim-paper); }
@@ -1354,13 +1371,14 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .forces.f-chapter { position: sticky; top: 8px; z-index: 5; }
   .forces.f-chapter header, .forces.f-meanwhile header, .forces.f-chapter .icon, .forces.f-meanwhile .icon, .forces.f-chapter .side { display: none; }
   .forces.f-chapter ul, .forces.f-meanwhile ul { display: grid; grid-template-columns: auto 1fr 26px; column-gap: 10px; row-gap: 6px; }
-  .forces.f-meanwhile ul { grid-template-columns: auto 1fr 44px 26px; column-gap: 8px; }
+  .forces.f-meanwhile ul { grid-template-columns: auto 1fr auto 26px; column-gap: 8px; }
   .forces.f-chapter .force, .forces.f-meanwhile .force, .forces.f-chapter .mid, .forces.f-meanwhile .mid { display: contents; }
   .forces.f-chapter .name, .forces.f-meanwhile .name, .forces.f-chapter .track, .forces.f-meanwhile .track, .forces.f-meanwhile .side { grid-area: auto; }
   .forces.f-chapter .name, .forces.f-meanwhile .name { font-size: 13px; align-self: center; }
   .forces.f-chapter .track, .forces.f-meanwhile .track { height: 7px; align-self: center; }
   .forces.f-chapter .value, .forces.f-meanwhile .value { font-size: 18px; line-height: 1.1; }
   .forces.f-meanwhile .side { text-align: right; align-self: center; }
+  .legend .code-book { top: 0; margin-left: 6px; }   /* the phone's gauges card: its book at the end of the line under the gauges (prompt 22) */
   .legend { display: flex; align-items: center; gap: 6px; font-size: 11.5px; line-height: 1.1; color: var(--dim-paper); }
   .legend .tickmark { height: 11px; }
   .pager { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 15px; line-height: 1.4; }
@@ -1376,7 +1394,9 @@ h1:focus-visible { outline: none; box-shadow: none; }
   .bust .letter { position: absolute; left: -4px; top: -4px; width: 26px; height: 26px; font-size: 17px; }
   .choice .words { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .choice .option { font-size: 17px; }
-  .choice .speaker { font-size: 11px; letter-spacing: 0.12em; color: var(--soft); }
+  .choice .speaker, .choice .grain { font-size: 11px; letter-spacing: 0.12em; color: var(--soft); }
+  .choice .grain { margin-top: 0; }
+  .choice .print { font-size: 15px; line-height: 1.38; }
   .choice .line { border: 0; padding: 0; animation: none; --hand: 0.81; }
   .choice .vignette { width: 64px; height: 48px; }
   .choice .was { position: static; height: 22px; margin: -1px -1px 6px; justify-content: flex-start; padding: 0 8px; align-self: stretch; grid-column: 1 / -1; }
@@ -1469,13 +1489,15 @@ h1:focus-visible { outline: none; box-shadow: none; }
 .rb-rule { width: 1px; margin: 11px 6px; background: var(--line); }
 .rb-home { font-family: var(--small); font-weight: var(--small-weight); font-size: 18px; }
 .rb-where { display: inline-flex; align-items: center; padding: 0 6px; color: var(--dim); font-size: 13.5px; }
+.rb-step { display: inline-flex; align-items: center; padding: 0 6px 0 0; color: var(--dim); font-size: 13.5px; }   /* where the run stands (prompt 22, item 4.2) */
+.rb-step::before { content: "·" / ""; margin-right: 9px; }
 .rb-gap { flex: 1; }
 .rb-lang { font-size: 13.5px; }
 /* the globe of the language control */
 .globe { position: relative; display: inline-block; flex: none; width: 15px; height: 15px; border: 1px solid currentColor; border-radius: 50%; }
 .globe::before { content: ""; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 7px; margin-left: -4.5px; border: 1px solid currentColor; border-radius: 50%; }
 .globe::after { content: ""; position: absolute; left: -1px; right: -1px; top: 50%; border-top: 1px solid currentColor; }
-@media (max-width: 1080px) { .rb-where { display: none; } }
+@media (max-width: 1080px) { .rb-where, .rb-step { display: none; } }
 @media (max-width: 860px) { .rb-to, .rb-rule { display: none; } }
 @media (max-width: 700px) {
   .runbar { padding: 0 4px; font-size: 14px; }
@@ -1530,11 +1552,12 @@ h1:focus-visible { outline: none; box-shadow: none; }
 @keyframes shiver { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-9deg); } 38% { transform: rotate(8deg); } 58% { transform: rotate(-5deg); } 78% { transform: rotate(3deg); } }
 .code-book svg { animation: shiver 0.7s ease-in-out var(--d, 0.6s); }
 html:not(.code-known) .code-book svg { animation: shiver 0.7s ease-in-out var(--d, 0.6s), shiver 0.7s ease-in-out calc(var(--d, 0.6s) + 7s); }
-/* where a device asks for less motion, no shiver and no rise (base.css stops the movement): the book goes to full
-   strength and takes a hairline beneath it */
+/* where a device asks for less motion, no shiver and no rise (base.css stops the movement): the book carries a hairline
+   beneath it, at rest as well as pointed at or focused, since the hairline is then the only sign that it can be touched
+   (prompt 22, item 3.3); pointed at or focused it also goes to full strength */
 @media (prefers-reduced-motion: reduce) {
   .code-book:hover svg, .code-book:focus-visible svg, .code-book:active svg { transform: none; }
-  .code-book:hover, .code-book:focus-visible, .reckoning .body .code-book:focus-visible { box-shadow: 0 3px 0 -1.5px currentColor; }
+  .code-book, .code-book:hover, .code-book:focus-visible, .reckoning .body .code-book:focus-visible { box-shadow: 0 3px 0 -1.5px currentColor; }   /* at rest too (prompt 22, item 3.3) */
 }
 /* where the books stand: in the gauges card's head after its name, the key kept at the right; on the stance card at the
    end of the leverage row; in the slip's heading after its last diamond */

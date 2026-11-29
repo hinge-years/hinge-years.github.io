@@ -1,10 +1,10 @@
 // 6 Meanwhile: b-Meanwhile, b-Phone-Meanwhile. Under the news, the chapter's events in parts (prompt 14, section 4).
 
-import { esc } from "../format.js?v=ca3e15e";
-import { stage } from "../scene.js?v=ca3e15e";
-import { panel, mark } from "../forces.js?v=ca3e15e";
-import { letter, book, afterWords } from "./parts.js?v=ca3e15e";
-import { S, T, fill } from "../strings.js?v=ca3e15e";
+import { esc } from "../format.js?v=ddff05e";
+import { stage } from "../scene.js?v=ddff05e";
+import { panel, mark } from "../forces.js?v=ddff05e";
+import { letter, book, afterWords } from "./parts.js?v=ddff05e";
+import { S, T, fill } from "../strings.js?v=ddff05e";
 
 // the gauges that move, "Government authority ▼ 4 · Soviet radicalism ▲ 2" (prompt 20); a weakened part's figures are
 // rounded to whole points. No event and no decision moves nothing, in any run (the author's count, 28 November, and a
@@ -29,7 +29,7 @@ export function meanwhile({ s, st, run, picks, phone }) {
     <div class="ui">
       <div class="top">
         <section class="card decision"><div class="label">${afterWords(S.yourDecision, "course", "decision")}</div><div class="what">${letter(last.option)}<h1 tabindex="-1">${esc(o.t)}</h1></div>${phone ? "" : `<div class="change">${figures(s, last.effect)}</div>`}</section>
-        ${panel(s, run.values, "meanwhile", last.drift)}
+        ${panel(s, run.values, "meanwhile", last, phone)}
       </div>
       <div class="low">
         <section class="slip-news"><h2>${phone ? "" : '<i class="dia" aria-hidden="true"></i>'}${S.meanwhile}${phone ? "" : '<i class="dia" aria-hidden="true"></i>'}${book("events", "slip")}</h2><p>${esc(c.tide)}</p>${events(s, last.parts)}</section>

@@ -6,20 +6,19 @@
 // "The position in hand" is the player's position in a run and the position in view on the stance screen; a cover has
 // none. "Played" is the number of chapters already decided.
 
-import { esc, inSentence, isChinese, runIn, times } from "../format.js?v=ca3e15e";
-import { clamp, effects, grain, outcome } from "../engine.js?v=ca3e15e";
-import { picture } from "../catalogue.js?v=ca3e15e";
-import { mark } from "../forces.js?v=ca3e15e";
-import { notes } from "./meanwhile.js?v=ca3e15e";
-import { CODE_PARTS, codePart, diamonds } from "./parts.js?v=ca3e15e";
-import { S, T, fill } from "../strings.js?v=ca3e15e";
+import { esc, inSentence, isChinese, runIn, times } from "../format.js?v=ddff05e";
+import { clamp, effects, grain, outcome } from "../engine.js?v=ddff05e";
+import { picture } from "../catalogue.js?v=ddff05e";
+import { mark, tri } from "../forces.js?v=ddff05e";
+import { notes } from "./meanwhile.js?v=ddff05e";
+import { CODE_PARTS, codePart, diamonds } from "./parts.js?v=ddff05e";
+import { S, T, fill } from "../strings.js?v=ddff05e";
 
 const GRAIN = { f: 1.3, n: 1, v: 0.6 };
 const grainWords = (g) => ({ f: S.codeWith, n: S.codeNeither, v: S.codeAgainst })[g];
-// figures: a figure as written, "+4", "−4", "0"; a move as a triangle and its size, "▲2"; a share kept, "×0.46"
+// figures: a figure as written, "+4", "−4", "0"; a move as a triangle and its size, "▲2" (tri, forces.js); a share kept, "×0.46"
 const sign = (x) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "0");
 const tenth = (x) => Math.round(x * 10) / 10;
-const tri = (x) => (x ? `${mark(x)}${Math.abs(x)}` : "0");
 const share = (k) => `×${Math.round(k * 100) / 100}`;
 const icon = (s, j) => `<span class="icon"><img src="${picture(s.id, `force-${j + 1}`)}" alt=""></span>`;
 

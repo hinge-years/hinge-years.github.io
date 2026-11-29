@@ -1,23 +1,24 @@
 // Start, screen addresses, and everything a player can press.
 
-import { useContent } from "./content.js?v=ca3e15e";
-import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=ca3e15e";
-import { where, confirmed } from "./address.js?v=ca3e15e";
-import { parallax, weather } from "./scene.js?v=ca3e15e";
-import { atlas } from "./screens/atlas.js?v=ca3e15e";
-import { cover } from "./screens/cover.js?v=ca3e15e";
-import { stanceScreen } from "./screens/stance.js?v=ca3e15e";
-import { chapter } from "./screens/chapter.js?v=ca3e15e";
-import { meanwhile } from "./screens/meanwhile.js?v=ca3e15e";
-import { reckoning } from "./screens/reckoning.js?v=ca3e15e";
-import { runbar } from "./screens/runbar.js?v=ca3e15e";
-import { languageWindow } from "./screens/window.js?v=ca3e15e";
-import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=ca3e15e";
-import { codeSheet } from "./screens/code.js?v=ca3e15e";
-import { CODE_PARTS } from "./screens/parts.js?v=ca3e15e";
-import { T, S, fill, useStrings, english } from "./strings.js?v=ca3e15e";
-import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=ca3e15e";
-import { at, RELEASE } from "./release.js?v=ca3e15e";
+import { useContent } from "./content.js?v=ddff05e";
+import { useCatalogue, useHands, openSetting } from "./catalogue.js?v=ddff05e";
+import { where, confirmed } from "./address.js?v=ddff05e";
+import { outcome } from "./engine.js?v=ddff05e";
+import { parallax, weather } from "./scene.js?v=ddff05e";
+import { atlas } from "./screens/atlas.js?v=ddff05e";
+import { cover } from "./screens/cover.js?v=ddff05e";
+import { stanceScreen } from "./screens/stance.js?v=ddff05e";
+import { chapter } from "./screens/chapter.js?v=ddff05e";
+import { meanwhile } from "./screens/meanwhile.js?v=ddff05e";
+import { reckoning } from "./screens/reckoning.js?v=ddff05e";
+import { runbar } from "./screens/runbar.js?v=ddff05e";
+import { languageWindow } from "./screens/window.js?v=ddff05e";
+import { decision, settingEntry, stanceEntry } from "./screens/codex.js?v=ddff05e";
+import { codeSheet } from "./screens/code.js?v=ddff05e";
+import { CODE_PARTS } from "./screens/parts.js?v=ddff05e";
+import { T, S, fill, useStrings, english } from "./strings.js?v=ddff05e";
+import { LANGS, fromBrowser, fromLink, kept, keep, translate } from "./language.js?v=ddff05e";
+import { at, RELEASE } from "./release.js?v=ddff05e";
 
 const app = document.getElementById("app");
 const root = document.documentElement;
@@ -62,7 +63,8 @@ async function show({ keep: settled = false, focus = null } = {}) {
   ctx.phone = narrow.matches;
   codexFrom = null;
   if (!settled) dropCode();                             // Back, a link: the Code goes with its screen, as a dossier does
-  if (ctx.view === "reckoning") finish(ctx.s.id);
+  if (ctx.view === "reckoning") { finish(ctx.s.id); reached(ctx.s.id, outcome(ctx.s, ctx.run.values, ctx.run.picks).k); }
+  if (ctx.view === "atlas") ctx.found = found();
   const key = focus || (settled ? document.activeElement?.dataset?.key : null);
   root.dataset.setting = ctx.s ? ctx.s.id : "atlas";
   root.dataset.view = ctx.view;
@@ -109,11 +111,14 @@ const isOpen = () => app.classList.contains("codex-open");
    touched; Back in the browser leaves the screen, and the Code with it (show). Two things are kept in the browser: that
    the Code has been opened once (then a book shivers once on each screen and not again 7 s later), and the settings whose ending page has been reached
    (then the Code shows every ending's conditions). A browser that keeps nothing shows the first visit again. */
-const OPENED = "hinge-years.code-opened", FINISHED = "hinge-years.finished";
+const OPENED = "hinge-years.code-opened", FINISHED = "hinge-years.finished", ENDINGS = "hinge-years.endings";
 const stored = (key) => { try { return JSON.parse(globalThis.localStorage?.getItem(key) ?? "null"); } catch { return null; } };
 const store = (key, value) => { try { globalThis.localStorage.setItem(key, JSON.stringify(value)); } catch { /* nothing is kept */ } };
 const finished = () => { const f = stored(FINISHED); return Array.isArray(f) ? f : []; };
 function finish(id) { const f = finished(); if (!f.includes(id)) store(FINISHED, [...f, id]); }
+// the endings reached in this browser, for the atlas (prompt 22, item 4.5): { settingId: [ending keys] }
+const found = () => { const f = stored(ENDINGS); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; };
+function reached(id, k) { const f = found(), list = Array.isArray(f[id]) ? f[id] : []; if (!list.includes(k)) store(ENDINGS, { ...f, [id]: [...list, k] }); }
 if (stored(OPENED) === true) root.classList.add("code-known");
 // the books of a screen, or of a dossier, shiver one after another in the order they stand: 0.6 s, then 0.18 s apart
 function stagger(box) {

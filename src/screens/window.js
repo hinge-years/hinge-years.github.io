@@ -2,10 +2,10 @@
 // Each button is written in its own language, carries the line under the title in that language, and is marked with
 // that language for a screen reader. One button is marked: the language in use, or on a first visit the browser's.
 
-import { esc } from "../format.js?v=ca3e15e";
-import { LANGS, NAMES, TITLES } from "../language.js?v=ca3e15e";
-import { english } from "../strings.js?v=ca3e15e";
-import { dialogName } from "./runbar.js?v=ca3e15e";
+import { esc } from "../format.js?v=ddff05e";
+import { LANGS, NAMES, TITLES } from "../language.js?v=ddff05e";
+import { english } from "../strings.js?v=ddff05e";
+import { dialogName } from "./runbar.js?v=ddff05e";
 
 // taglines: the line under the title in each language, from each language's own file
 export function languageWindow({ marked, taglines }) {

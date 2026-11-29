@@ -1,9 +1,9 @@
 // 2 Setting cover: b-Cover, b-Phone-Cover
 
-import { esc, nativeName } from "../format.js?v=ca3e15e";
-import { stage } from "../scene.js?v=ca3e15e";
-import { S, T } from "../strings.js?v=ca3e15e";
-import { LOOKS } from "../looks.js?v=ca3e15e";
+import { esc, nativeName } from "../format.js?v=ddff05e";
+import { stage } from "../scene.js?v=ddff05e";
+import { S, T } from "../strings.js?v=ddff05e";
+import { LOOKS } from "../looks.js?v=ddff05e";
 
 const title = (s) => (LOOKS[s.id].nativeTitle
   ? `<div class="title native"><span class="own">${nativeName(s.native, s.id)}</span><span class="latin"><span class="year">${s.year}</span><h1 tabindex="-1">${esc(s.place)}</h1></span></div>`

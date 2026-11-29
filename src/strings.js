@@ -1,5 +1,5 @@
 // Interface labels. None of these is game text: each one stands on a design board, or, where no board
-// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 to 16 and 19 to 21).
+// shows it, in the first playable version, or in the author's own words in a prompt (prompts 14 to 16 and 19 to 22).
 // test/strings.test.mjs checks that. {name} marks a value from the data. These are the English labels; another
 // language replaces them with its own (useStrings, prompt 16), and a label its file lacks stays in English.
 
@@ -56,7 +56,7 @@ export const S = {
   roomLeft: "In this model, leaving the record takes consistent decisions from a position with enough reach, which is itself a claim about how much people in your position could alter.",   // prompt 20
   // prompt 14, section 4 (the author, 27 November 2026)
   eventWeakenedCarried: "In the record, people in your position made this event. You chose another course, so it is weaker here.",
-  stanceIsAPosition: "A stance stands for a position that many people shared. Each course you choose stands for a further step those people take together, beyond what the record holds.",
+  stanceIsAPosition: "A stance stands for a position many people shared. Each course you choose is a step those people could take together, added to what the record shows.",   // prompt 22, item 25
   // prompt 16, section 6 (the author, 27 November 2026): the run bar and a reopened choice
   barBack: "Back",
   toAllSettings: "All settings",
@@ -85,9 +85,9 @@ export const S = {
   codeRecordKey: "the record",
   codeValuesLine: "A point is one hundredth of a gauge. Read a gauge against its start and against the record, where the events alone would have left it.",
   codeLeverageLine: "Leverage multiplies every course of a position. At ×1 a course moves the gauges as written.",
-  codeAsWritten: "as written",
+  codeAsWritten: "base",            // prompt 22, item 27 (prompt 21: "as written")
   codeCourseLine: "A course is a further step by people in your position, added to the record.",
-  codeWritten: "As written",
+  codeWritten: "Base",              // prompt 22, item 27 (prompt 21: "As written")
   codeMoves: "Moves by",
   codeYourLeverage: "your leverage",
   codeWith: "with the grain",
@@ -104,6 +104,8 @@ export const S = {
   codePosition1: "People the record shows acting.",
   codePosition2: "None a ruler or a named leader.",
   codePosition3: "They differ in reach.",
+  // prompt 22 (the draft of 28 November as the notes of 29 November mark it): the ending page's path, section 4.4
+  yourPath: "Your path",
 };
 
 export const LEVERAGE = ["slight", "limited", "moderate", "considerable"];
@@ -140,6 +142,11 @@ export const T = {
   codeCourseIn: "course {c} in chapter {n}",
   codeCourseNot: "any course but {c} in chapter {n}",
   codeDoor: "{code}: {part}",         // the spoken name of a book, "Code: Values"
+  // prompt 22: where you are in the run (4.2), playing the same position again (4.4), the atlas remembers (4.5)
+  chapterOf: "Chapter {n} of {m}",
+  afterChapter: "After chapter {n}",
+  againStance: "Play again as {stance}",
+  found: "Finished · {n} of {m} endings found",
 };
 
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
